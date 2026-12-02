@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
   DialogActions,
   Button,
   Typography,
+  TextField,
 } from "@mui/material";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
@@ -23,11 +24,20 @@ const ConfirmDialog = ({
   message = "Are you sure?",
   confirmText = "Yes",
   cancelText = "No",
+  remark = false,
+  remarkLabel = "Remarks",
   onConfirm,
   onClose,
 }) => {
   const s = SEVERITY[severity] || SEVERITY.normal;
   const { Icon } = s;
+  const [remarkText, setRemarkText] = useState("");
+
+  useEffect(() => {
+    if (!open) setRemarkText("");
+  }, [open]);
+
+  const remarkMissing = remark && !remarkText.trim();
 
   return (
     <Dialog
@@ -77,6 +87,21 @@ const ConfirmDialog = ({
         >
           {message}
         </Typography>
+        {remark && (
+          <TextField
+            value={remarkText}
+            onChange={(e) => setRemarkText(e.target.value)}
+            label={remarkLabel}
+            required
+            multiline
+            minRows={2}
+            size="small"
+            fullWidth
+            autoFocus
+            style={{ marginTop: 10 }}
+            inputProps={{ maxLength: 250 }}
+          />
+        )}
       </DialogContent>
       <DialogActions
         style={{ justifyContent: "center", padding: "6px 16px 12px", gap: 8 }}
@@ -99,10 +124,11 @@ const ConfirmDialog = ({
         <Button
           variant="contained"
           size="small"
-          onClick={onConfirm}
+          onClick={() => onConfirm?.(remark ? remarkText.trim() : undefined)}
+          disabled={remarkMissing}
           style={{
             textTransform: "none",
-            background: s.color,
+            background: remarkMissing ? "#cbd5e1" : s.color,
             fontWeight: 600,
             minWidth: 64,
             padding: "2px 10px",

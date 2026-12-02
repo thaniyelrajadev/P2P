@@ -44,7 +44,7 @@ import {
   ArrowForwardIosSharp,
 } from "@mui/icons-material";
 import { modalActions } from "../../../store/modal-Slice";
-
+import UnplannedHeaderPopup from "./PopUp/UnplannedHeaderPopup";
 import { unitActions } from "../../../store/unit-slice";
 import BacklogPopup from "./PopUp/BacklogPopup";
 import loadBacklogTable from "./loadBacklogTable";
@@ -90,6 +90,7 @@ const EMPTY_STATS = {
   ncpRolls: 0,
   rewind: 0,
   rewindRolls: 0,
+  hasProduction: false,
 };
 
 const SUMMARY_SUM_KEYS = [
@@ -479,6 +480,20 @@ const ChildProductionAssigning = () => {
           ncpRolls: Number(item?.qcCompletedNcpRolls || 0),
           rewind: Number(item?.rewindWeightMt || 0),
           rewindRolls: Number(item?.rewindRolls || 0),
+          hasProduction: [
+            item?.totalWeightMt,
+            item?.plannedWeightMt,
+            item?.scheduledWeightMt,
+            item?.assignedWeightMt,
+            item?.bookedWeightMt,
+            item?.inQcWeightMt,
+            item?.qcCompletedPrimeWeightMt,
+            item?.qcCompletedNcpWeightMt,
+            item?.nonPrimeWeightMt,
+            item?.rewindWeightMt,
+            item?.assignedRolls,
+            item?.bookedRolls,
+          ].some((v) => Number(v || 0) > 0),
         };
       }
     });
@@ -586,10 +601,33 @@ const ChildProductionAssigning = () => {
     await fetchMonthlyWeight();
   };
 
- 
+  const handleShowUnplannedPopup = (e, item) => {
+    e.stopPropagation();
+    dispatch(
+      modalActions.showModalHandler({
+        selectedData: {
+          productionDate: item.dateKey,
+          plantId: Number(plantId),
+        },
+        modalWidth: "50%",
+        modalLeft: "25%",
+        selectedForm: (
+          <UnplannedHeaderPopup
+            selectedDate={item.dateKey}
+            plantId={plantId}
+            onCancel={() => dispatch(modalActions.hideModalHandler())}
+            saveDetails={handleSaveUnplannedHeader}
+            unplannedQuantity={item?.unplanned}
+          />
+        ),
+        showModal: true,
+      }),
+    );
+  };
 
   const handleShowBacklogPopup = (e, item) => {
     e.stopPropagation();
+    if (item.dateKey > formatLocalDate(new Date())) return;
     dispatch(
       modalActions.showModalHandler({
         selectedData: {
@@ -975,7 +1013,7 @@ const ChildProductionAssigning = () => {
         day: date.getDate(),
         weekday: date.getDay(),
         dateKey,
-        inResponse: Boolean(stats),
+        inResponse: Boolean(stats?.hasProduction),
         weight: s.total,
         planned: s.planned,
         scheduled: s.scheduled,
@@ -1077,7 +1115,7 @@ const ChildProductionAssigning = () => {
     const buckets = Array.from({ length: 12 }, () => []);
     Object.entries(dailyWeightMap).forEach(([key, stats]) => {
       const [y, m] = key.split("-").map(Number);
-      if (y === calendarYear && m >= 1 && m <= 12) {
+      if (y === calendarYear && m >= 1 && m <= 12 && stats.hasProduction) {
         buckets[m - 1].push(stats);
       }
     });
@@ -1222,7 +1260,7 @@ const ChildProductionAssigning = () => {
                       ? styles.statUnplanDone
                       : styles.statUnplanOpen,
                   )}
-                 
+                  onClick={(e) => handleShowUnplannedPopup(e, item)}
                   title="Click to create unplanned header"
                 >
                   <span className={styles.statUnplanLabel}>
@@ -1293,7 +1331,12 @@ const ChildProductionAssigning = () => {
             type="button"
             className={cx(styles.cardBtn, styles.cardBtnGhost)}
             onClick={(e) => handleShowBacklogPopup(e, item)}
-            title="View backlog for this date"
+            disabled={item.dateKey > todayKey}
+            title={
+              item.dateKey > todayKey
+                ? "Backlog not available for future dates"
+                : "View backlog for this date"
+            }
           >
             Backlog
             {item.backlog > 0 && (

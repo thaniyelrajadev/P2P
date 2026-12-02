@@ -15,9 +15,9 @@ import {
   //   DialogContent,
   //   DialogActions,
 } from "@mui/material";
-import LoadManageMaColumns from "./LoadManageMaColumns";
 import ConfirmDialog from "../../../Components/ConfirmDialog";
 import { useSelector } from "react-redux";
+import LoadManageMaColumns from "./LoadManageMaColumns";
 
 // const PLANT_ID = 1;
 
@@ -35,6 +35,9 @@ const ManageMa = () => {
   //   const [confirmOpen, setConfirmOpen] = useState(false);
 
   const [cancelRow, setCancelRow] = useState(null);
+  const [cancelOpen, setCancelOpen] = useState(false);
+  const [revokeRow, setRevokeRow] = useState(null);
+  const [revokeOpen, setRevokeOpen] = useState(false);
 
   const AlertHandler = useCallback(
     (alertContent, alertType) => {
@@ -122,16 +125,17 @@ const ManageMa = () => {
   //     setSelectedMaRows((prev) => (prev.length === sel.length ? [] : sel));
   //   };
 
-  const handleCancelMa = async () => {
+  const handleCancelMa = async (remark) => {
     const maNo = cancelRow?.manufacturingAdviceNo;
     const maStatusId = Number(cancelRow?.maStatusId);
-    setCancelRow(null);
+    setCancelOpen(false);
     if (!maNo || !maStatusId) return;
     setWaiting(true);
     try {
       const res = await post("/machineOrder/cancelMa", {
         maNos: [maNo],
         maStatusId,
+        closeRemark: remark,
         plantId: Number(plantId),
       });
       if (!response.ok) {
@@ -148,6 +152,32 @@ const ManageMa = () => {
       await fetchMaList(searchFilters);
     } catch (err) {
       AlertHandler("Failed to cancel MA.", "danger");
+    } finally {
+      setWaiting(false);
+    }
+  };
+
+  const handleRevokeMa = async () => {
+    const maNo = revokeRow?.manufacturingAdviceNo;
+    setRevokeOpen(false);
+    if (!maNo) return;
+    setWaiting(true);
+    try {
+      const res = await post("/machineOrder/revokeMa", {
+        maNos: [maNo],
+        plantId: Number(plantId),
+      });
+      if (!response.ok) {
+        AlertHandler(
+          typeof res === "string" && res ? res : "Failed to revoke MA.",
+          "danger",
+        );
+        return;
+      }
+      AlertHandler("MA revoked successfully.", "success");
+      await fetchMaList(searchFilters);
+    } catch (err) {
+      AlertHandler("Failed to revoke MA.", "danger");
     } finally {
       setWaiting(false);
     }
@@ -198,7 +228,7 @@ const ManageMa = () => {
         options: [
           { value: "", label: "All" },
           { value: "51", label: "Planned" },
-          { value: "52", label: "Scheduled" },
+          { value: "117", label: "Closed" },
         ],
       },
     ],
@@ -237,8 +267,18 @@ const ManageMa = () => {
           <NewTable
             title="Manage MA"
             customTitle={true}
-            cols={LoadManageMaColumns((row) => setCancelRow(row))}
-            // cols={LoadManageMaColumns(
+            cols={LoadManageMaColumns(
+              (row) => {
+                setCancelRow(row);
+                setCancelOpen(true);
+              },
+              (row) => {
+                setRevokeRow(row);
+                setRevokeOpen(true);
+              },
+            )}
+            // cols={LoadManageMaColumns((row) => setCancelRow(row))}
+            // cols={loadManageMaColumns(
             //   selectedMaRows,
             //   handleToggleMa,
             //      handleSelectAll,
@@ -286,13 +326,24 @@ const ManageMa = () => {
           )} */}
 
           <ConfirmDialog
-            open={cancelRow}
+            open={cancelOpen}
             severity="critical"
             title="Cancel MA"
-            message={`Cancel MA ${cancelRow?.manufacturingAdviceNo}? This cannot be undone.`}
+            message={`Cancel MA ${cancelRow?.manufacturingAdviceNo}? You can revoke it later from the Closed list.`}
             confirmText="Yes, Cancel"
+            remark
             onConfirm={handleCancelMa}
-            onClose={() => setCancelRow(null)}
+            onClose={() => setCancelOpen(false)}
+          />
+
+          <ConfirmDialog
+            open={revokeOpen}
+            severity="moderate"
+            title="Revoke MA"
+            message={`Revoke MA ${revokeRow?.manufacturingAdviceNo}? It will move back to Planned.`}
+            confirmText="Yes, Revoke"
+            onConfirm={handleRevokeMa}
+            onClose={() => setRevokeOpen(false)}
           />
         </div>
       </Paper>

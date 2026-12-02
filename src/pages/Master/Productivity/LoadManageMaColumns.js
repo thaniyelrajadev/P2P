@@ -4,6 +4,7 @@ const LoadManageMaColumns = (
   //   selected = [],
   //   onToggle,
   onCancel,
+  onRevoke,
   //   onSelectAll,
   //   allRows = [],
 ) => {
@@ -84,9 +85,30 @@ const LoadManageMaColumns = (
     {
       title: "Status",
       align: "center",
-      render: (r) => (
-        <span>{Number(r.maStatusId) === 52 ? "Scheduled" : "Planned"}</span>
-      ),
+      render: (r) =>
+        Number(r.maStatusId) === 117 ? (
+          <div style={{ lineHeight: 1.2 }}>
+            <span style={{ color: "#d32f2f", fontWeight: 700 }}>Closed</span>
+            {r.closeRemark && (
+              <div
+                title={r.closeRemark}
+                style={{
+                  maxWidth: 160,
+                  margin: "2px auto 0",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                  fontSize: "11px",
+                  color: "#64748b",
+                }}
+              >
+                ({r.closeRemark})
+              </div>
+            )}
+          </div>
+        ) : (
+          <span>Planned</span>
+        ),
     },
     {
       title: "Customer",
@@ -106,35 +128,72 @@ const LoadManageMaColumns = (
     {
       title: "Action",
       align: "center",
-      render: (r) => (
-        <button
-          type="button"
-          title="Cancel MA"
-          onClick={() => onCancel && onCancel(r)}
-          style={{
-            width: 20,
-            height: 20,
-            padding: 0,
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "#d32f2f",
-            border: "none",
-            borderRadius: "50%",
-            cursor: "pointer",
-            boxShadow: "0 2px 4px rgba(0,0,0,.3)",
-          }}
-        >
-          <svg width="12" height="12" viewBox="0 0 12 12">
-            <path
-              d="M2 2 L10 10 M10 2 L2 10"
-              stroke="#fff"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
-        </button>
-      ),
+      render: (r) =>
+        Number(r.maStatusId) === 117 ? (
+          <button
+            type="button"
+            title="Revoke MA"
+            onClick={() => onRevoke && onRevoke(r)}
+            style={{
+              width: 20,
+              height: 20,
+              padding: 0,
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background: "#2e7d32",
+              border: "none",
+              borderRadius: "50%",
+              cursor: "pointer",
+              boxShadow: "0 2px 4px rgba(0,0,0,.3)",
+            }}
+          >
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path
+                d="M3 5 H7.5 A2.5 2.5 0 0 1 7.5 10 H4"
+                stroke="#fff"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M5 2.5 L2.5 5 L5 7.5"
+                stroke="#fff"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        ) : (
+          <button
+            type="button"
+            title="Cancel MA"
+            onClick={() => onCancel && onCancel(r)}
+            style={{
+              width: 20,
+              height: 20,
+              padding: 0,
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background: "#d32f2f",
+              border: "none",
+              borderRadius: "50%",
+              cursor: "pointer",
+              boxShadow: "0 2px 4px rgba(0,0,0,.3)",
+            }}
+          >
+            <svg width="12" height="12" viewBox="0 0 12 12">
+              <path
+                d="M2 2 L10 10 M10 2 L2 10"
+                stroke="#fff"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
+        ),
     },
   ];
 };
