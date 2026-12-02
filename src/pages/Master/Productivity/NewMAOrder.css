@@ -1,0 +1,105 @@
+/* NewMAOrder.css */
+
+.nma-form { width: 100%; }
+
+.nma-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 16px;
+  margin-bottom: 18px;
+}
+
+.nma-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nma-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nma-required {
+  color: #dc2626;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.nma-input {
+  height: 34px;
+  padding: 0 10px;
+  font-size: 0.8rem;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.nma-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+.nma-input.nma-err {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+.nma-select { cursor: pointer; }
+
+.nma-err-msg {
+  font-size: 0.7rem;
+  color: #dc2626;
+  font-weight: 500;
+}
+
+/* Actions */
+.nma-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 4px;
+  padding-top: 14px;
+}
+
+.nma-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 18px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.nma-btn-save {
+  background: #2563eb;
+  color: #fff;
+}
+.nma-btn-save:hover { background: #1d4ed8; }
+
+.nma-btn-cancel {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1.5px solid #cbd5e1;
+}
+.nma-btn-cancel:hover { background: #e2e8f0; }
+
+@media (max-width: 480px) {
+  .nma-grid { grid-template-columns: 1fr; }
+}

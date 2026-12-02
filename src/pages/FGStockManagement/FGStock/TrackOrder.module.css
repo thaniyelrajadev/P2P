@@ -1,0 +1,145 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 0 24px;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 20px;
+}
+
+.panel {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  transition: transform 0.32s ease, opacity 0.32s ease;
+}
+
+
+.productPanel {
+  position: relative;
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Product table hides completely once a product is picked: pulled out of
+   layout flow so it can't leave blank space or a visual seam behind it. */
+.productPanelPushed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-40px);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: transform 0.32s ease, opacity 0.32s ease, visibility 0s 0.32s;
+}
+
+.orderPanel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.orderPanelVisible {
+  position: relative;
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.drilldownHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.backBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: #1b3a5c;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  margin-left: auto;
+}
+
+.backBtn:hover {
+  background: rgba(27, 58, 92, 0.08);
+}
+
+.drilldownTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1b3a5c;
+}
+
+.drilldownTitle span {
+  font-weight: 500;
+  color: #6b7280;
+  margin-left: 6px;
+}
+
+
+/* date */
+.dateField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ddd8ca;
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: #ffffff;
+  min-width: 150px;
+  height: 40px;
+  box-sizing: border-box;
+}
+
+.dateField:focus-within {
+  border-color: #1b3a5c;
+}
+
+.dateField input[type="date"] {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  font-family: inherit;
+  color: #333;
+  width: 100%;
+  padding: 0;
+}
+
+.dateField input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+.dateField input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.9;
+}
+
+.dateField input[type="date"]:invalid {
+  color: #9ca3af;
+}

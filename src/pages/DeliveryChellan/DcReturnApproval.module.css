@@ -1,0 +1,114 @@
+.container{
+    width:100%;
+    margin-bottom:1rem;
+  }
+  
+  .card{
+    background:white;
+    border-radius:8px;
+    padding:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+  }
+  
+  .header{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:15px;
+  }
+  
+  .actions{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:20px;
+  }
+  
+  .batchCard{
+    border:1px solid #e5e5e5;
+    border-radius:6px;
+    margin-bottom:18px;
+    padding:15px;
+    background:#fafafa;
+  }
+  
+  .batchHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  
+  .batchTable{
+    width:100%;
+    border-collapse:collapse;
+  }
+  
+  .batchTable th{
+    background:#f4f4f4;
+    padding:8px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+  }
+  
+  .batchTable td{
+    padding:8px;
+    border-bottom:1px solid #eee;
+  }
+  
+  .clickableQty{
+    color:#1976d2;
+    font-weight:600;
+    cursor:pointer;
+  }
+  
+  .clickableQty:hover{
+    text-decoration:underline;
+  }
+  
+  .inlineEdit{
+    display:flex;
+    gap:6px;
+    align-items:center;
+  }
+  
+  .editInput{
+    width:70px;
+    padding:4px;
+  }
+  
+  .editRow{
+    background:#fff9e6;
+  }
+  
+  .pending{
+    color:#ff9800;
+    font-weight:600;
+  }
+  
+  .approved{
+    color:#2e7d32;
+    font-weight:600;
+  }
+
+  .editPanel{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:#eef4ff;
+    padding:6px 10px;
+    border-radius:6px;
+    border:1px solid #d0dcff;
+  }
+  
+  .panelInput{
+    width:80px;
+    padding:4px 6px;
+    border:1px solid #ccc;
+    border-radius:4px;
+  }
+  
+  .panelInput:focus{
+    outline:none;
+    border-color:#1976d2;
+    box-shadow:0 0 3px rgba(25,118,210,0.3);
+  }

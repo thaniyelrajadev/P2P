@@ -1,0 +1,71 @@
+.tableWrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  width: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 13px;
+  border: 2px solid #dee2e6;
+  border-radius: 8px;
+  overflow: hidden;
+  color: #333;
+}
+
+.tableCell {
+  padding: 8px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.labelCell {
+  background-color: #f9f9f9;
+  border-right: 1px solid #dee2e6;
+}
+
+.valueCell {
+  background-color: #f1f3f5;
+  border-right: 1px solid #dee2e6;
+}
+
+.tableWrapper div:nth-child(4n) {
+  border-right: none; /* Remove last cell's right border in a row of 4 */
+}
+.fullWidthLabel {
+  grid-column: span 1;
+  padding: 8px;
+  background-color: #f9f9f9;
+  border-bottom: 1px solid #dee2e6;
+  border-right: 1px solid #dee2e6;
+}
+
+.fullWidthValue {
+  grid-column: span 3;
+  padding: 8px;
+  background-color: #f1f3f5;
+  border-bottom: 1px solid #dee2e6;
+}
+
+@media screen and (max-width: 768px) {
+  .fullWidthValue {
+    grid-column: span 1;
+  }
+}
+/* Responsive: 2 columns for smaller screens */
+@media screen and (max-width: 768px) {
+  .tableWrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tableWrapper div:nth-child(2n) {
+    border-right: none;
+  }
+}
+
+.noSpinner {
+  appearance: textfield;
+}
+
+.noSpinner::-webkit-inner-spin-button,
+.noSpinner::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

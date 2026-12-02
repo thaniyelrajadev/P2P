@@ -1,0 +1,73 @@
+/* components/LocationMiniPopup.module.css */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: transparent;
+}
+
+.popup {
+  position: fixed;
+  z-index: 56;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px -8px rgba(14, 42, 56, .35);
+  min-width: 220px;
+  max-width: 300px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.title {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-weight: 700;
+  color: var(--text-soft);
+  padding: 6px 8px 4px;
+}
+
+.row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: none;
+  border: 0;
+  padding: 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: left;
+  transition: background .12s ease;
+}
+
+.row:hover {
+  background: #EAF3F8;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.name svg {
+  width: 12px;
+  height: 12px;
+  color: var(--steel-dark);
+}
+
+.qty {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-soft);
+  white-space: nowrap;
+}

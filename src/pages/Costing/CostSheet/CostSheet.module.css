@@ -1,0 +1,12 @@
+.costSheetTitle {
+    background-color: #1f5156;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    color: white; /* Optional: to make the text more readable */
+  }

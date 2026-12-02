@@ -1,0 +1,108 @@
+.container {
+    width: 100%;
+    padding-right: 0em;
+    margin: 0em 0em 1em 0em;
+    padding: 0em 0em 1em 0em;
+    display: inline-block;
+  }
+
+
+  .btn{
+    margin-left: 0.2em;
+    width:max-content;
+    display: flex;
+    margin-top:.2em;
+    margin-bottom:.4em
+  }
+
+  .bookingMaincontainer{
+  width: 100%;
+  margin: 0em 0em 1em 0em;
+  padding: 0em 0em 1em 0em;
+  display: inline-block;
+  background: linear-gradient(to right, #cfcfcf, #cfcfcf);
+  min-height: 100vh;
+}
+.bookingContainer{
+  
+    padding-right: 0em;
+    margin: 0em 6em 1em 6em;
+    padding: 0em 0em 1em 0em;
+    
+}
+
+.iconContainer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: -40px; 
+}
+
+.waterDrop {
+  font-size: 32px;
+  position: relative;
+  right: 0;
+  cursor: pointer;
+}
+
+
+/* Responsive styling */
+@media (max-width: 768px) {
+  .waterDrop {
+    font-size: 24px;
+  }
+
+  .iconContainer {
+    justify-content: flex-end;
+    margin-top: -20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .waterDrop {
+    font-size: 20px;
+  }
+}
+
+.tableHeading {
+  background-color: #01495e; /* Bootstrap Primary Blue */
+  color: white;
+  font-weight: bold;
+  font-size: 22px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  padding: 10px 20px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  text-align: center;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.showFilter{
+  color: #555; 
+  font-size: 22px;
+   cursor: pointer;
+   position:absolute;
+   right:25px;
+   font-weight:bold;
+   transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.showFilter:hover{
+  transform: scale(1.3);
+}
+
+.searchBar{
+  width: 20%;
+  border-radius: 15px;
+  padding: 5px 15px;
+  font-size: 14px;
+  font-weight: normal;
+  border: none;
+  position: absolute;
+  bottom:5px;
+  left:20px;
+}
+
+.searchBar:focus{
+  outline: none;
+}

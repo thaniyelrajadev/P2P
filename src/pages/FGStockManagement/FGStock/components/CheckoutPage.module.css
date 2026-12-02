@@ -1,0 +1,252 @@
+
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* RL/BDL WT (KG) cell wrapper: qty inputs + static weight beneath */
+.wtCell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.staticWeight {
+  font-size: 12px;
+  color: #9a9488;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Customer cell */
+.customerCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.customerIcon {
+  display: inline-flex;
+  color: #7c8896;
+  flex-shrink: 0;
+}
+
+.customerName {
+  font-weight: 700;
+  color: #1c2b3a;
+}
+
+/* Order No. */
+.orderNo {
+  color: #3a4756;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Product cell */
+.productCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.productDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.productName {
+  font-weight: 700;
+  color: #1c2b3a;
+}
+
+/* Location cell */
+.locationCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.rackBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1.5px dashed #7fa8c9;
+  border-radius: 6px;
+  color: #2e6da4;
+  font-weight: 700;
+  font-size: 13px;
+  background: rgba(46, 109, 164, 0.04);
+}
+
+.locationSub {
+  font-size: 12px;
+  color: #9a9488;
+}
+
+/* Date cell */
+.dateCell {
+  color: #3a4756;
+  font-variant-numeric: tabular-nums;
+}
+
+/* RL/BDL/RAM cell */
+.ramCell {
+  font-variant-numeric: tabular-nums;
+  color: #1c2b3a;
+  white-space: nowrap;
+}
+
+/* RL/BDL WT (KG) qty cell */
+.qtyCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  color: #1c2b3a;
+  font-variant-numeric: tabular-nums;
+}
+
+.qtyLabel {
+  font-weight: 700;
+  color: #2e6da4;
+  margin-right: 2px;
+}
+
+.qtyDot {
+  margin: 0 4px;
+  color: #b7ae9e;
+}
+
+.qtyInput {
+  width: 34px;
+  padding: 2px 0;
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  text-align: center;
+  color: #1c2b3a;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+
+.qtyInput:focus {
+  outline: none;
+  border-bottom: 1px solid #2e6da4;
+}
+
+.qtyInput::-webkit-outer-spin-button,
+.qtyInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Checkout button */
+.checkoutBtn {
+  background: #2e6da4;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.checkoutBtn:hover {
+  background: #275c8c;
+}
+
+.checkoutBtn:active {
+  background: #204d78;
+}
+
+/* Approved badge shown in place of the Checkout button once checked out */
+.approvedBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(76, 175, 125, 0.12);
+  color: #2f9c63;
+}
+
+/* Toast notifications */
+.toastStack {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #1c2b3a;
+  color: #fff;
+  padding: 12px 14px 12px 12px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  min-width: 260px;
+  max-width: 360px;
+  pointer-events: auto;
+  animation: toastIn 0.25s ease-out;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toastIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #4caf7d;
+  flex-shrink: 0;
+}
+
+.toastMsg {
+  flex: 1;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.toastClose {
+  background: transparent;
+  border: none;
+  color: #9fb0c0;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+.toastClose:hover {
+  color: #fff;
+}

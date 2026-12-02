@@ -1,0 +1,76 @@
+.wizardContainer {
+    width: 100%;
+  }
+  
+  .stepper {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-bottom: 20px;
+  }
+  
+  .stepLineTrack {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #ddd;
+  }
+  
+  .stepLineOverlay {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    height: 3px;
+    background: #28a745;
+    transition: width 0.3s ease;
+  }
+  
+  .stepItem {
+    text-align: center;
+    flex: 1;
+    position: relative;
+  }
+  
+  .stepIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+  }
+  
+  .activeIcon {
+    background: #28a745;
+    color: white;
+  }
+  
+  .stepLabel {
+    font-size: 12px;
+    margin-top: 5px;
+  }
+  
+  .activeLabel {
+    font-weight: bold;
+  }
+  
+  .wizardCard {
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+  }
+  
+  .greenHeader {
+    background: #198754;
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+  }
+  
+  .stepContent {
+    padding: 20px;
+  }

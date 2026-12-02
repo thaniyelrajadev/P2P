@@ -1,0 +1,152 @@
+/* OVERLAY */
+
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+  
+    background:rgba(0,0,0,0.35);
+  
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  
+    z-index:10000;
+  }
+  
+  /* CARD */
+  
+  .box{
+    background:white;
+    padding:40px 55px;
+    border-radius:12px;
+  
+    text-align:center;
+  
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+  
+    animation:popup 0.25s ease;
+  }
+  
+  /* SUCCESS ANIMATION */
+  
+  .successAnimation{
+    width:90px;
+    margin:auto;
+  }
+  
+  /* SVG */
+  
+  .checkmark{
+    width:90px;
+    height:90px;
+    display:block;
+  }
+  
+  /* CIRCLE */
+  
+  .checkmarkCircle{
+    stroke:#198754;
+    stroke-width:3;
+    stroke-dasharray:166;
+    stroke-dashoffset:166;
+    animation:strokeCircle 0.6s ease forwards;
+  }
+  
+  /* TICK */
+  
+  .checkmarkCheck{
+    stroke:#198754;
+    stroke-width:4;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  
+    stroke-dasharray:48;
+    stroke-dashoffset:48;
+  
+    animation:strokeCheck 0.4s ease forwards;
+    animation-delay:0.6s;
+  }
+  
+  /* TEXT */
+  
+  .text{
+    margin-top:15px;
+    font-weight:600;
+    color:#198754;
+    font-size:15px;
+  }
+
+  .counter{
+    margin-top:6px;
+    font-size:13px;
+    color:#6c757d;
+  }
+  
+  /* ANIMATIONS */
+  
+  @keyframes strokeCircle{
+    to{
+      stroke-dashoffset:0;
+    }
+  }
+  
+  @keyframes strokeCheck{
+    to{
+      stroke-dashoffset:0;
+    }
+  }
+  
+  @keyframes popup{
+    from{
+      opacity:0;
+      transform:scale(0.9);
+    }
+    to{
+      opacity:1;
+      transform:scale(1);
+    }
+  }
+
+  /* ERROR SVG */
+.errorMark {
+    width: 90px;
+    height: 90px;
+    display: block;
+    margin: auto;
+  }
+  
+  /* ERROR CIRCLE */
+  .errorCircleSvg {
+    stroke: #dc3545;
+    stroke-width: 3;
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    animation: strokeCircleError 0.6s ease forwards;
+  }
+  
+  /* CROSS LINES */
+  .errorLine {
+    stroke: #dc3545;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 28;
+    stroke-dashoffset: 28;
+    animation: strokeCross 0.4s ease forwards;
+    animation-delay: 0.6s;
+  }
+  
+  /* ANIMATIONS */
+  @keyframes strokeCircleError {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  
+  @keyframes strokeCross {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }

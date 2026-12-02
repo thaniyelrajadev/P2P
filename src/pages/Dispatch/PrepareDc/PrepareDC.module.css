@@ -1,0 +1,323 @@
+.card {
+  display: flex;
+  margin: 0.5rem 0.5rem 0.5rem 0.5em;
+  box-shadow: 0px 0px 0px 0px rgb(190, 190, 190);
+  min-width: 100%;
+  max-height: fit-content;
+  border: none;
+  position: relative;
+}
+.wizardContainer {
+  font-family: Arial, sans-serif;
+  width: 100%;
+  padding: 2em 1em;
+  min-height: 100vh;
+  background: linear-gradient(to right, #e5eef7, #c3cfe2);
+  position: relative;
+}
+.wizardCard {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 0em;
+}
+.stepperWrap {
+  padding: 1em 2em 0 2em;
+}
+.stepper {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto 20px auto;
+}
+.stepLineTrack {
+  position: absolute;
+  top: 17px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #bcceda;
+  z-index: 0;
+}
+.stepLineOverlay {
+  position: absolute;
+  top: 17px;
+  left: 0;
+  height: 2px;
+  background-color: #00aaff;
+  z-index: 1;
+  transition: width 0.5s ease;
+  border-radius: 2px;
+}
+.stepItem {
+  flex: 1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+.stepIcon {
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #00aaff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  background-color: white;
+  color: #00aaff;
+  z-index: 3;
+}
+.activeIcon {
+  background-color: #00aaff;
+  color: white;
+}
+.stepLabel {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #000;
+}
+.activeLabel {
+  color: #00aaff;
+  font-size: 12px;
+  font-weight: bold;
+}
+.stepButtons {
+  text-align: center;
+  margin-top: 14px;
+  padding-bottom: 1em;
+}
+.stepButtons button {
+  padding: 10px 20px;
+  margin: 0 10px;
+  background-color: #00aaff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.stepButtons button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+.stepContent {
+  padding: 0 1.5em;
+}
+.stepContent h3 {
+  margin: 0 0 6px 0;
+}
+.greenHeader {
+  position: relative;
+  background-color: #00aaff;
+  color: white;
+  text-align: center;
+  padding: 0.35em 0em;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+.addIconInside {
+  position: absolute;
+  top: 8px;
+  right: 20px;
+  cursor: pointer;
+  font-size: 22px;
+  color: white;
+  transition: transform 0.2s;
+}
+.addIconInside:hover {
+  transform: scale(1.2);
+}
+.addIconTopRight {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  cursor: pointer;
+  font-size: 24px;
+  color: #007bff;
+  transition: transform 0.2s;
+}
+.addIconTopRight:hover {
+  transform: scale(1.2);
+}
+.disabledStep {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.disabledIcon {
+  color: grey !important;
+  border-color: #ccc !important;
+}
+.disabledLabel {
+  color: grey !important;
+}
+
+/* ---- form / table additions, same visual language as the base wizard ---- */
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7em 2em;
+  padding: 0.7em 0 0.5em 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+}
+.field label {
+  font-size: 0.85rem;
+  color: #333;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.field input,
+.field select,
+.field textarea {
+  border: none;
+  border-bottom: 1px solid #b9c5d0;
+  padding: 6px 2px;
+  font-size: 0.95rem;
+  outline: none;
+  background: transparent;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-bottom: 2px solid #00aaff;
+}
+.saveRow {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.3em 0 0.7em 0;
+}
+.saveRow button {
+  padding: 6px 20px;
+  background-color: #00aaff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  margin-bottom: 0.7em;
+  border: 1px solid #e3e8ee;
+  border-radius: 8px;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+}
+.table th {
+  background-color: #f3f7fb;
+  color: #1b2a38;
+  text-align: left;
+  padding: 7px 12px;
+  font-weight: 700;
+  border-bottom: 1px solid #e3e8ee;
+  white-space: nowrap;
+}
+.table td {
+  padding: 6px 12px;
+  border-bottom: 1px solid #eef2f6;
+  color: #333;
+}
+.table tr:last-child td {
+  border-bottom: none;
+}
+.table tbody tr:hover {
+  background-color: #f8fbfe;
+}
+.emptyRow {
+  text-align: center;
+  color: #93a2b0;
+  font-style: italic;
+  padding: 18px !important;
+}
+.totalRow td {
+  font-weight: 700;
+  background-color: #f3f7fb;
+}
+
+.assignInput {
+  border: none;
+  border-bottom: 1px solid #b9c5d0;
+  padding: 4px 2px;
+  font-size: 0.88rem;
+  width: 110px;
+  outline: none;
+  background: transparent;
+}
+.assignInput:focus {
+  border-bottom: 2px solid #00aaff;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.badgeRed {
+  background-color: #fde8e8;
+  color: #d92d2d;
+  border: 1px solid #f5b5b5;
+}
+.badgeGreen {
+  background-color: #e6f7ec;
+  color: #1e9e4c;
+  border: 1px solid #a8e3bd;
+}
+.approveBtn {
+  padding: 5px 14px;
+  border: none;
+  border-radius: 4px;
+  background-color: #d92d2d;
+  color: white;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.approveBtn:hover {
+  opacity: 0.9;
+}
+
+.approveIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.approveIconRed {
+  background-color: #d92d2d;
+}
+.approveIconRed:hover {
+  background-color: #b81f1f;
+}
+.approveIconGreen {
+  background-color: #1e9e4c;
+  cursor: default;
+}

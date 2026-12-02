@@ -1,0 +1,132 @@
+import React from 'react';
+import * as BsIcons from 'react-icons/bs'
+import * as FaIcons from 'react-icons/fa'
+import {AiOutlinePullRequest,AiOutlineReconciliation} from 'react-icons/ai'
+import {FaDailymotion} from 'react-icons/fa'
+// This is the table constant/settings which needed to render table elements
+
+export const ProdTable = (showFormHandler,actions) => {
+  
+  return [
+    {
+      title: 'Unit',
+      align:'left',
+      //val:"productQuantity",
+      render: rowData => {
+        return <span>{rowData.unit}</span>;
+      },
+    },
+    {
+      title: 'Company',
+      align:'left',
+      //val:"productQuantity",
+      render: rowData => {
+        return <span>{rowData.company}</span>;
+      },
+    },
+   
+    {
+      title: 'Date',
+      align:'left',
+      //val:"productQuantity",
+      render: rowData => {
+        return <span>{rowData.date}</span>;
+      },
+    },
+    {
+      title: 'MA Number',
+      align:'left',
+      //val:"productQuantity",
+      render: rowData => {
+        return <span>{rowData.ordNumber}</span>;
+      },
+    },
+    {
+      title: 'Product Name',
+      align:'left',
+      //val:"gsm",
+      render: rowData => {
+        return <span>{rowData.productName }</span>;
+      
+      },
+    },
+    {
+      title: (
+        <>
+           GSM
+        </>
+      ),
+      align:'center',
+      
+      render: rowData => {
+        return (
+        
+        <> <span
+        onClick={showFormHandler(rowData,actions[1])} style={{ marginLeft: '5px',
+          color:"blue",cursor:"pointer" }}>{rowData.gsm}</span> </>
+        )
+      },
+    },
+ 
+    {
+      title: (
+        <>
+         SZ A
+        </>
+      ),
+      align:'center',
+      
+      render: rowData => {
+        return (
+        
+        <> <span
+        onClick={showFormHandler(rowData,actions[1])} style={{ marginLeft: '5px',
+          color:"blue",cursor:"pointer" }}>{rowData.sizeA}</span></>
+        )
+      },
+    },
+    {
+      title: (
+        <>
+         SZ B
+        </>
+      ),
+      align:'center',
+      
+      render: rowData => {
+        return (
+        
+        <> <span
+        onClick={showFormHandler(rowData,actions[1])} style={{ marginLeft: '5px',
+        color:"blue",cursor:"pointer" }}>{rowData.sizeB}</span></> )
+      },
+    },
+    {
+      title: 'Ord Qty',
+      align:'center',
+      
+      render: rowData => {
+        return (
+        
+        <span>{rowData.orderQty}</span>
+        )
+      },
+    },
+    {
+      title: 'FG Qty',
+      align:'center',
+      
+      render: rowData => {
+        return (
+        
+        <span style={{cursor:"pointer",color:"blue"}} onClick={showFormHandler(rowData,"fgqty")}>{rowData.fgQty}</span>
+        )
+      },
+    }
+ 
+     
+    ];
+  };
+  
+  export default ProdTable;
+  

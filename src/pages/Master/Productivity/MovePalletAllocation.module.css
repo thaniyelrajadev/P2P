@@ -1,0 +1,153 @@
+.container{
+    width:100%;
+    min-height:100vh;
+    padding:16px 20px;
+    background:#f5f7fb;
+    box-sizing:border-box;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:16px;
+}
+
+.header h2{
+    margin:0;
+    font-size:28px;
+    font-weight:600;
+    color:#1d4fa3;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.tableWrapper{
+    width:100%;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+.table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:auto;
+}
+
+.table thead tr{
+    background:#1d4fa3;
+}
+
+.table th{
+    color:#fff;
+    padding:12px 10px;
+    font-size:14px;
+    font-weight:600;
+    text-align:center;
+    white-space:nowrap;
+}
+
+.table td{
+    padding:10px 8px;
+    font-size:14px;
+    text-align:center;
+    border-bottom:1px solid #ececec;
+    white-space:nowrap;
+}
+
+.table tbody tr:hover{
+    background:#f8fbff;
+}
+
+.completedRow{
+    background:#edf8ee;
+}
+
+.completedRow:hover{
+    background:#edf8ee;
+}
+
+/* Dropdown */
+
+.table select{
+    width:100%;
+    min-width:100px;
+    padding:6px 8px;
+    font-size:13px;
+    border:1px solid #d0d0d0;
+    border-radius:5px;
+    background:#fff;
+    outline:none;
+}
+
+.table select:disabled{
+    background:#f2f2f2;
+}
+
+/* Status */
+
+.pending{
+    color:#ef6c00;
+    font-weight:600;
+    font-size:13px;
+}
+
+.completed{
+    color:#2e7d32;
+    font-weight:600;
+    font-size:13px;
+}
+
+/* Buttons */
+
+.checkBtn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    width:110px;
+    padding:8px 10px;
+    border:none;
+    border-radius:6px;
+    background:#1976d2;
+    color:#fff;
+    font-size:13px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.checkBtn:hover{
+    background:#1565c0;
+}
+
+.completedBtn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    width:110px;
+    padding:8px 10px;
+    border:none;
+    border-radius:6px;
+    background:#2e7d32;
+    color:#fff;
+    font-size:13px;
+    cursor:not-allowed;
+}
+
+/* Responsive */
+
+@media (max-width:1200px){
+
+    .container{
+        padding:12px;
+        overflow-x:auto;
+    }
+
+    .table{
+        min-width:1150px;
+    }
+}

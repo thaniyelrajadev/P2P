@@ -1,0 +1,77 @@
+/* FormFields.module.css */
+.fieldRow {
+  margin-bottom: 9px;
+}
+.fieldRow label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: #4a5268;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.fieldRow select,
+.fieldRow input,
+.fieldRow textarea {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid #d7dbe3;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: #fff;
+  color: #1c2333;
+  outline: none;
+  box-sizing: border-box;
+}
+.fieldRow select:focus,
+.fieldRow input:focus,
+.fieldRow textarea:focus {
+  border-color: #22304a;
+  box-shadow: 0 0 0 3px rgba(34, 48, 74, 0.1);
+}
+.fieldRow textarea {
+  resize: vertical;
+  min-height: 40px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.autoBox {
+  background: #f4e3cd;
+  border: 1px solid #e8c99a;
+  border-radius: 7px;
+  padding: 6px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+}
+.autoBox .lbl {
+  font-size: 10.5px;
+  color: #8a5a17;
+  font-weight: 600;
+}
+.autoBox .num {
+  font-family: 'Courier New', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #c8791f;
+}
+.autoBox .formula {
+  font-family: 'Courier New', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  color: #a5793a;
+  margin-top: 1px;
+}

@@ -1,0 +1,14 @@
+.row {
+    display: flex;
+    align-items: center;
+    padding: 6px 0;
+}
+
+.labelCell {
+    width: 150px;
+    font-weight: 600;
+}
+
+.valueCell {
+    flex: 1;
+}

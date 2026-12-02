@@ -1,0 +1,331 @@
+import React, { useState } from 'react';
+import * as FaIcons from 'react-icons/fa'
+
+const userType = localStorage.userType;
+export const DiscountMasterTable = (showFormHandler, disableEdit = true, data = [], reqHist = []) => {
+
+  return [
+    ...(data.length > 0 ? [{
+      title: 'Discount Basis',
+      align: 'left',
+      render: rowData => {
+        return <span>{rowData?.requestDiscountBasis?.discountBasis}</span>;
+      }
+    },
+    {
+      title: 'Discount Type',
+      align: 'left',
+      render: rowData => {
+        return <span>{rowData?.discountTypeMaster?.discountType}</span>;
+      }
+    },
+    ...((data[0]?.requestDiscountBasis?.discountBasis === "Percentage Based Discount" && ["Standard Discount", "Qty Based Discount"].includes(data[0]?.discountTypeMaster?.discountType)) ? [{
+      title: 'Disc. %',
+      align: 'right',
+      render: rowData => {
+        return <span>{rowData.discountPercentage}</span>;
+      }
+    }] : []),
+    ...((data[0]?.requestDiscountBasis?.discountBasis === "Per MT Based Discount" && ["Standard Discount", "Qty Based Discount"].includes(data[0]?.discountTypeMaster?.discountType)) ? [{
+      title: 'DPMT',
+      align: 'right',
+      render: rowData => {
+        return <span>{rowData.discountPerMt}</span>;
+      }
+    }] : []),
+    ...((["Standard Discount", "Qty Based Discount"].includes(data[0]?.discountTypeMaster?.discountType)) ? [{
+      title: 'SVL',
+      align: 'right',
+      render: rowData => {
+        return <span>{rowData.specificVolumeLimit}</span>;
+      }
+    }] : []),
+    {
+      title: 'Disc. Mode',
+      align: 'left',
+      render: rowData => {
+        return <span style={{ textWrap: "nowrap" }}>{rowData.discountMode}</span>;
+      }
+    },
+    {
+      title: 'Product',
+      align: 'left',
+      render: (rowData) => {
+        const items = rowData?.quality || [];
+        return (
+          rowData?.includesAllProducts === "Yes" ? <span style={{ textWrap: "nowrap" }}>All Products</span> : <span>
+            {items.map((item, index) => (
+              <span key={index} style={{ whiteSpace: "nowrap" }}>
+                {item.label}
+                {index < items.length - 1 && ","} {/* Add comma except last */}
+                <br />
+              </span>
+            ))}
+          </span>
+        );
+      },
+    },
+    {
+      title: 'GSM Range',
+      align: 'center',
+      render: rowData => {
+        const items = rowData?.gsmRanges || [];
+        return (
+          rowData?.includesAllGsm === "Yes" ? <span style={{ textWrap: "nowrap" }}>All GSM</span> : <span>
+            {items.map((item, index) => (
+              <span key={index} style={{ whiteSpace: "nowrap" }}>
+                {item}
+                {index < items.length - 1 && ","} {/* Add comma except last */}
+                <br />
+              </span>
+            ))}
+          </span>
+        );
+
+        // return <span>{rowData?.gsmRange?.split(",")?.map(item =>
+        //   <><span>{item}</span><br /></>
+        // )}</span>
+      },
+    },
+    ...((["Slab Based Discount", "Qty Based Discount"].includes(data[0]?.discountTypeMaster?.discountType)) ? [{
+      title: 'MMQ',
+      align: 'right',
+      render: rowData => {
+        return <span>{rowData.minimumMonthlyQty}</span>;
+      }
+    },
+    ] : []),
+    ...((data[0]?.discountTypeMaster?.discountType === "Slab Based Discount") ? [{
+      title: 'Slab Type',
+      align: 'left',
+      render: rowData => {
+        return <span>{rowData?.slabType}</span>
+      },
+    },
+    {
+      title: 'Slab',
+      align: 'center',
+      render: rowData => {
+        const items = rowData?.slabEntries || [];
+        return (
+          items.length > 0 ? <span
+          >
+            {items.map((item, index) => (
+              <span key={index} style={{
+                whiteSpace: "nowrap"
+              }}>
+                {item}
+                {index < items.length - 1 && ","} {/* Add comma except last */}
+                <br />
+              </span>
+            ))}
+          </span> : <span></span>
+        );
+      },
+    },
+    ] : []),
+    // ...(userType !== "ClientUser" ? [{
+    //   title: 'Remarks',
+    //   align: 'left',
+    //   render: rowData => {
+    //     return <TooltipWrapper text={rowData?.remarks} />;
+    //   }
+    // }] : [
+      {
+        title: <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Remarks&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>,
+        align: 'left',
+        render: rowData => {
+          return <span>{rowData?.remarks}</span>
+        }
+      }
+    // ])
+      , {
+      title: 'Next Review Date',
+      align: 'center',
+      render: rowData => {
+        return <span>{rowData?.nextReviewDate ? new Date(rowData?.nextReviewDate)?.toLocaleDateString("en-GB") : ""}</span>;
+      }
+    },
+    ...(!disableEdit ? [
+      {
+        title: 'History',
+        align: 'center',
+        render: rowData => {
+          const isDisabled = reqHist?.length === 0;
+          return (
+            <FaIcons.FaHistory
+              style={{
+                cursor: isDisabled ? "default" : "pointer",
+                opacity: isDisabled ? 0.5 : 1
+              }}
+              onClick={!isDisabled ? showFormHandler(rowData, "History") : undefined}
+            />
+          );
+        },
+      }
+    ] : [{
+      title: 'Edit',
+      align: 'center',
+      render: rowData => {
+        return <FaIcons.FaEdit style={{ cursor: "pointer" }} onClick={showFormHandler(rowData, "Edit")}></FaIcons.FaEdit>
+      },
+    }]),
+    ]
+
+      :
+
+      [
+        {
+          title: 'Discount Basis',
+          align: 'left',
+          render: rowData => {
+            return <span>{rowData?.requestDiscountBasis?.discountBasis}</span>;
+          }
+        },
+        {
+          title: 'Discount Type',
+          align: 'left',
+          render: rowData => {
+            return <span>{rowData?.discountTypeMaster?.discountType}</span>;
+          }
+        },
+        {
+          title: 'Disc. Mode',
+          align: 'left',
+          render: rowData => {
+            return <span style={{ textWrap: "nowrap" }}>{rowData?.discountMode}</span>;
+          }
+        },
+        {
+          title: 'Product',
+          align: 'left',
+          render: (rowData) => {
+            const items = rowData?.quality || [];
+            return (
+              rowData?.includesAllProducts === "Yes" ? <span style={{ textWrap: "nowrap" }}>All Products</span> : <span>
+                {items.map((item, index) => (
+                  <span key={index} style={{ whiteSpace: "nowrap" }}>
+                    {item.label}
+                    {index < items.length - 1 && ","} {/* Add comma except last */}
+                    <br />
+                  </span>
+                ))}
+              </span>
+            );
+          },
+        },
+        {
+          title: 'GSM Range',
+          align: 'center',
+          render: rowData => {
+            const items = rowData?.gsmValues || [];
+            return (
+              rowData?.includesAllGsm === "Yes" ? <span style={{ textWrap: "nowrap" }}>All GSM</span> : <span>
+                {items.map((item, index) => (
+                  <span key={index} style={{ whiteSpace: "nowrap" }}>
+                    {item}
+                    {index < items.length - 1 && ","} {/* Add comma except last */}
+                    <br />
+                  </span>
+                ))}
+              </span>
+            );
+          },
+        },
+        ...(userType !== "ClientUser" ? [{
+          title: 'Remarks',
+          align: 'left',
+          render: rowData => {
+            return <TooltipWrapper text={rowData?.remarks} />;
+          }
+        }] : [
+          {
+            title: 'Remarks',
+            align: 'left',
+            render: rowData => {
+              return <span>{rowData?.remarks}</span>
+            }
+          }]),
+        {
+          title: 'Next Review Date',
+          align: 'center',
+          render: rowData => {
+            return <span>{rowData?.nextReviewDate ? new Date(rowData?.nextReviewDate)?.toLocaleDateString("en-GB") : ""}</span>;
+          }
+        },
+        ...(!disableEdit ? [
+          {
+            title: 'History',
+            align: 'center',
+            render: rowData => {
+              const isDisabled = reqHist?.length === 0;
+              return (
+                <FaIcons.FaHistory
+                  style={{
+                    cursor: isDisabled ? "default" : "pointer",
+                    opacity: isDisabled ? 0.5 : 1
+                  }}
+                  onClick={!isDisabled ? showFormHandler(rowData, "History") : undefined}
+                />
+              );
+            },
+          }
+        ] : [{
+          title: 'Edit',
+          align: 'center',
+          render: rowData => {
+            return <FaIcons.FaEdit style={{ cursor: "pointer" }} onClick={showFormHandler(rowData, "Edit")}></FaIcons.FaEdit>
+          },
+        }]),
+      ]),
+  ];
+};
+
+
+const TooltipWrapper = ({ text }) => {
+
+  const [showTooltip, setShowTooltip] = useState(false);
+  const MAX_LENGTH = 30; // ?? max visible length and tooltip line length
+
+  // Function to split text into chunks of MAX_LENGTH characters
+  const splitTextIntoLines = (str, maxLength) => {
+    const regex = new RegExp(`.{1,${maxLength}}`, 'g');
+    return str.match(regex) || [];
+  };
+
+  return (
+    <div
+      onMouseEnter={() => setShowTooltip(true)}
+      onMouseLeave={() => setShowTooltip(false)}
+      style={{ position: 'relative', display: 'inline-block' }}
+    >
+      {/* Preview only 30 characters */}
+      <span>{text && text.length > MAX_LENGTH ? `${text.substring(0, MAX_LENGTH)}...` : text}</span>
+
+      {/* Full text tooltip in lines of 30 chars */}
+      {showTooltip && text && (
+        <div style={tooltipStyle}>
+          {splitTextIntoLines(text, MAX_LENGTH).map((line, index) => (
+            <div key={index}>{line}</div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+// Tooltip style
+const tooltipStyle = {
+  position: 'absolute',
+  left: '50%',
+  transform: 'translateX(-50%)',
+  backgroundColor: '#333',
+  color: '#fff',
+  padding: '5px',
+  borderRadius: '4px',
+  whiteSpace: 'nowrap',
+  zIndex: 1000,
+};
+
+export default DiscountMasterTable
+

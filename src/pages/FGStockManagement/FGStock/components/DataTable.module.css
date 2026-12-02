@@ -1,0 +1,322 @@
+/* components/DataTable.module.css */
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.tableScroll table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.tableScroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--ink-2);
+  color: #DCEAF1;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  text-align: left;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--ink);
+  white-space: nowrap;
+}
+
+.numCol {
+  text-align: right;
+}
+
+.tableScroll tbody td {
+  padding: 12px 16px;
+  font-size: 13.5px;
+  color: var(--text);
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: middle;
+}
+
+.tableScroll tbody tr {
+  transition: background .12s ease;
+}
+
+.tableScroll tbody tr:nth-child(even) {
+  background: #FBFAF6;
+}
+
+.tableScroll tbody tr.clickable {
+  cursor: pointer;
+}
+
+.tableScroll tbody tr.clickable:hover {
+  background: #EAF3F8;
+}
+
+.tableScroll tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===== toolbar ===== */
+.dtToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+
+.dtToolbarSearch {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #EAF3F8;
+  border: 1.5px solid rgba(46, 125, 166, .35);
+  border-radius: 7px;
+  padding: 7px 12px;
+  max-width: 340px;
+  box-shadow: 0 1px 2px rgba(46, 125, 166, .12);
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+.dtToolbarSearch:focus-within {
+  border-color: var(--steel);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(46, 125, 166, .14);
+}
+
+.dtToolbarSearch svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--steel-dark);
+  opacity: .9;
+}
+
+.dtToolbarSearch input {
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  width: 100%;
+  color: var(--text);
+}
+
+.dtToolbarSearch input::placeholder {
+  color: #6E93A6;
+}
+
+.dtToolbarIcons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.iconBtn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.iconBtn:hover {
+  border-color: var(--steel);
+}
+
+/* ===== sortable / searchable headers ===== */
+.dtThInner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.dtThLeft {
+  justify-content: flex-start;
+}
+
+.dtSortBtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+}
+
+.dtSortArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: .55;
+}
+
+.dtSortArrow svg {
+  width: 12px;
+  height: 12px;
+}
+
+.dtSortArrow.active {
+  opacity: 1;
+  color: #fff;
+}
+
+.dtColSearchBtn {
+  background: none;
+  border: 0;
+  padding: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  color: inherit;
+  opacity: .6;
+}
+
+.dtColSearchBtn:hover,
+.dtColSearchBtn.active {
+  opacity: 1;
+}
+
+.dtColSearchBtn svg {
+  width: 11px;
+  height: 11px;
+}
+
+.dtColSearchInput {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #fff;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.dtColSearchInput::placeholder {
+  color: #9FC0D2;
+}
+
+/* ===== pagination ===== */
+.dtPagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+
+.dtRpp {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.dtRpp select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  padding: 5px 24px 5px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.dtRange {
+  font-size: 12px;
+  color: var(--text-soft);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.dtNav {
+  display: flex;
+  gap: 4px;
+}
+
+.dtPageBtn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.dtPageBtn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.dtPageBtn:not(:disabled):hover {
+  border-color: var(--steel);
+}
+
+.dtPageBtn svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ===== fullscreen mode ===== */
+.dtFullscreen {
+  position: fixed;
+  inset: 16px;
+  z-index: 60;
+  background: var(--surface);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 64px -12px rgba(14, 42, 56, .5);
+  overflow: hidden;
+}
+
+.dtFullscreen .tableScroll {
+  flex: 1;
+}
+
+/* ===== totals row ===== */
+.dtTotalRow td {
+  background: var(--line-soft);
+  font-weight: 700;
+  color: var(--ink);
+  border-top: 1.5px solid var(--line);
+}

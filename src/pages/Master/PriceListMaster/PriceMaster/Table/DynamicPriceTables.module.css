@@ -1,0 +1,73 @@
+.tableWrapper {
+    margin-bottom: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden; /* no scroll here, handled below */
+    position: relative;
+  }
+  
+  .tableHeader {
+    background: #00aaff; /* blue */
+    color: white;
+    font-weight: 600;
+    padding: 10px 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  
+  /* Table container with body scroll */
+  .tableContainer {
+    max-height: 300px;   /* adjust as needed */
+    overflow-y: auto;    /* only body scrolls vertically */
+    overflow-x: auto;    /* horizontal scroll if many columns */
+  }
+  
+  .table {
+    width: max-content;   /* expands to fit all columns */
+    min-width: 100%;
+    border-collapse: collapse;
+    background: white;
+  }
+  
+  .table thead th {
+    position: sticky;
+    top: 0;              /* keep table header visible */
+    z-index: 5;
+    background: #f3f4f6;
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    text-align: center;
+    font-weight: 500;
+  }
+  
+  .table td {
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  
+  .table tr:nth-child(even) {
+    background: #fafafa;
+  }
+  
+  /* Flexible text box */
+  .inputBox {
+    min-width: 10ch;
+    max-width: 20ch;
+    width: auto;
+    padding: 4px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    text-align: center;
+    font-family: monospace;
+    box-sizing: content-box;
+  }
+  
+  .inputBox:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 4px rgba(37,99,235,0.5);
+  }
+  

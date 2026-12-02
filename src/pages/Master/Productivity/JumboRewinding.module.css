@@ -1,0 +1,250 @@
+.container {
+    background: #f5f7fb;
+    min-height: 100vh;
+    width: 100%;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.pageHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.topLeftHeaderGroup {
+    display: flex;
+    align-items: center; 
+    gap: 32px;
+    width: 100%;
+}
+
+.headerTitle {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1976d2;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+.inputSearchWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Horizontal Row Flexbox for compact input matching */
+.searchActionRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.jumboRollInput {
+    width: 240px;
+    background-color: #ffffff;
+    border-radius: 4px;
+    margin: 0 !important;
+}
+
+/* Matches with standard padding of the custom mini TextField */
+.searchButton {
+    height: 38.5px; 
+    text-transform: none !important;
+    font-weight: 600 !important;
+    padding: 0 16px !important;
+}
+
+.jumboPrototypeShortcuts {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #666;
+}
+
+.shortcutBadge {
+    background: #e3f2fd;
+    color: #1565c0;
+    padding: 2px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: bold;
+    border: 1px solid #bbdefb;
+    transition: all 0.15s ease-in-out;
+}
+
+.shortcutBadge:hover {
+    background: #1976d2;
+    color: #ffffff;
+    border-color: #1976d2;
+}
+
+/* Replaced searchCard with a production style status ribbon strip */
+.statusInfoStrip {
+    background: #ffffff;
+    border-left: 4px solid #1976d2;
+    padding: 10px 16px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+}
+
+.fallbackCard {
+    padding: 32px;
+    text-align: center;
+    color: #6c757d;
+    background-color: #ffffff;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.sectionsList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.maHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: white;
+    border-left: 6px solid #1976d2;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+
+.maLeft {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.maNo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1976d2;
+}
+
+.maProduct {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+}
+
+.setNoIndicator {
+    font-size: 13px;
+    color: #666;
+    font-weight: bold;
+    margin-top: 2px;
+}
+
+.maRight {
+    display: flex;
+    gap: 40px;
+}
+
+.maRight div {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.maRight span {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 4px;
+}
+
+.maRight strong {
+    font-size: 18px;
+    color: #222;
+}
+
+.maAction {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 20px;
+}
+
+/* Enhanced Responsive Layout Breakpoints */
+@media (max-width: 900px) {
+    .pageHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .topLeftHeaderGroup {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .searchActionRow {
+        width: 100%;
+    }
+    .jumboRollInput {
+        flex-grow: 1;
+    }
+    .maHeader {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+    .maRight {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    .maAction {
+        margin-left: 0;
+    }
+}
+/* table */
+.tableContainer{
+    margin-top:20px;
+    background:#fff;
+    border-radius:8px;
+    overflow:hidden;
+}
+
+.maTable{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.maTable th{
+    background:#1976d2;
+    color:#fff;
+    padding:12px;
+    text-align:center;
+}
+
+.maTable td{
+    padding:12px;
+    border:1px solid #e0e0e0;
+    text-align:center;
+}
+
+.maTable tbody tr:nth-child(even){
+    background:#fafafa;
+}
+
+.maTable tbody tr:hover{
+    background:#f4f9ff;
+}
+
+.maTable td:last-child{
+    white-space:nowrap;
+}
+
+.maTable .MuiIconButton-root{
+    margin:0 4px;
+}

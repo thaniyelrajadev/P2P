@@ -1,0 +1,585 @@
+.cutter-dashboard {
+  padding: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+}
+
+.dashboard-header {
+  margin-bottom: 14px;
+}
+
+.dashboard-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.dashboard-header h2 {
+  font-size: 1.4rem;
+  margin: 0;
+  color: #212529;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ===================== TOP CONTROL BAR ===================== */
+.top-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 10px 14px;
+  align-items: flex-end;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 150px;
+}
+
+.scan-group {
+  flex: 1;
+  min-width: 260px;
+}
+
+.control-group label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #6c757d;
+  letter-spacing: 0.02em;
+}
+
+.control-group label strong {
+  color: #0d6efd;
+}
+
+.control-select {
+  padding: 7px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  font-size: 0.83rem;
+  background-color: #fff;
+  color: #212529;
+}
+
+.control-select:disabled {
+  background-color: #f1f3f5;
+  color: #adb5bd;
+}
+
+.scan-input-wrapper {
+  display: flex;
+  gap: 8px;
+}
+
+.scan-text-input {
+  flex: 1;
+  padding: 7px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  font-size: 0.83rem;
+  min-width: 140px;
+}
+
+.scan-text-input:disabled {
+  background-color: #f1f3f5;
+}
+
+.confirm-scan-btn {
+  display: flex;
+  align-items: center;
+  background-color: #0d6efd;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.confirm-scan-btn:disabled {
+  background-color: #adb5bd;
+  cursor: not-allowed;
+}
+
+/* ===================== PANEL / MACHINE TABLE ===================== */
+.panel-section {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border: 1px solid #dee2e6;
+  margin-top: 10px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.machine-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.machine-table thead th {
+  background-color: #f1f3f5;
+  text-align: left;
+  padding: 10px 14px;
+  color: #495057;
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid #dee2e6;
+  white-space: nowrap;
+}
+
+.machine-table tbody tr {
+  cursor: pointer;
+  border-bottom: 1px solid #f1f3f5;
+  transition: background-color 0.12s ease-in-out;
+}
+
+.machine-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.machine-table tbody tr:hover {
+  background-color: #f8fafd;
+}
+
+.machine-table td {
+  padding: 10px 14px;
+  vertical-align: middle;
+}
+
+.machine-row-selected {
+  background-color: #eaf3ff !important;
+  box-shadow: inset 3px 0 0 #0d6efd;
+}
+
+.machine-row-locked {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.machine-id-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.machine-id-badge {
+  background: #212529;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.machine-row-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #212529;
+  white-space: nowrap;
+}
+
+.machine-row-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: #495057;
+}
+
+.machine-row-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+/* Icon color accents */
+.icon-blue { color: #0d6efd; }
+.icon-orange { color: #e8590c; }
+.icon-red { color: #dc3545; }
+.icon-amber { color: #f0a500; }
+.icon-green { color: #198754; }
+
+.cell-dash {
+  color: #ced4da;
+  font-weight: 700;
+}
+
+.job-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.job-chip {
+  background: #f1f9ff;
+  color: #0d6efd;
+  border: 1px solid #bde0fe;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
+.job-chip-more {
+  font-size: 0.7rem;
+  color: #868e96;
+  padding: 3px 4px;
+}
+
+.status-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-ready {
+  background: #eef6ee;
+  color: #2b8a3e;
+}
+
+.status-assigned {
+  background: #fff4e6;
+  color: #e8590c;
+}
+
+.book-icon-btn {
+  background: #f1f3f5;
+  border: 1px solid #dee2e6;
+  color: #adb5bd;
+  border-radius: 5px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+.book-icon-btn-active {
+  background: #e7f5ff;
+  border-color: #bde0fe;
+  color: #0d6efd;
+}
+
+.book-icon-btn-active:hover {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.book-icon-btn:disabled {
+  cursor: not-allowed;
+}
+
+.empty-state {
+  color: #868e96;
+  font-size: 0.83rem;
+  text-align: center;
+  padding: 28px 10px;
+}
+
+/* ===================== JOB CARD PAGE ===================== */
+.jobcard-page {
+  background: transparent;
+  border-radius: 8px;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  color: #495057;
+  padding: 7px 14px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: #e9ecef;
+}
+
+.action-icons-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.print-icon-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid #bde0fe;
+  color: #0d6efd;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 7px 12px;
+  border-radius: 5px;
+}
+
+.print-icon-btn:hover {
+  background: #e7f5ff;
+}
+
+.lock-toggle-btn {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 7px 10px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lock-toggle-btn:hover {
+  background-color: #f1f3f5;
+}
+
+/* ===================== JOB CARD  CENTERED DOCUMENT-STYLE FORM ===================== */
+.job-form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+}
+
+.job-form-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  padding: 26px 34px 22px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.job-form-ribbon {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0d6efd;
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  padding: 5px 18px;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(13,110,253,0.35);
+}
+
+.job-form-header {
+  margin-top: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.job-form-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #212529;
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.02em;
+}
+
+.job-form-sub {
+  margin-top: 5px;
+  font-size: 0.74rem;
+  color: #868e96;
+}
+
+.job-form-sub span {
+  margin: 0 4px;
+  color: #ced4da;
+}
+
+.job-form-barcode-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px dashed #dee2e6;
+}
+
+.barcode-svg {
+  height: 32px;
+  width: 190px;
+}
+
+.barcode-caption {
+  margin-top: 7px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: #495057;
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+
+.job-form-section {
+  margin-top: 14px;
+  text-align: left;
+}
+
+.job-form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0d6efd;
+  margin-bottom: 9px;
+}
+
+.job-form-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #eef1f4;
+}
+
+.job-form-cells {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.form-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border: 1px solid #eef1f4;
+  border-radius: 6px;
+  padding: 7px 8px;
+  background: #fbfcfd;
+  text-align: center;
+}
+
+.form-cell-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #adb5bd;
+  letter-spacing: 0.03em;
+}
+
+.form-cell-value {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #212529;
+  word-break: break-word;
+}
+
+.fv-blue { color: #0d6efd; }
+.fv-green { color: #198754; }
+.fv-orange { color: #e67e22; }
+
+.job-form-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #eef1f4;
+  font-size: 0.68rem;
+  color: #adb5bd;
+  text-align: right;
+}
+
+.finish-btn {
+  width: 100%;
+  margin-top: 16px;
+  background-color: #e8f5e9;
+  color: #1b5e20;
+  border: 1px solid #c8e6c9;
+  padding: 11px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.finish-btn:hover {
+  background-color: #2e7d32;
+  color: #fff;
+}
+
+.finish-btn:disabled {
+  cursor: not-allowed;
+}
+
+.btn-success-flash {
+  background-color: #2e7d32 !important;
+  color: #fff !important;
+}
+
+.row-completing {
+  opacity: 0.45;
+  transition: all 0.6s ease;
+}
+
+@media (max-width: 900px) {
+  .top-control-bar { flex-direction: column; align-items: stretch; }
+  .job-form-cells { grid-template-columns: repeat(2, 1fr); }
+  .machine-row-meta { flex-direction: column; gap: 4px; }
+}
+
+@media (max-width: 560px) {
+  .dashboard-header-top { flex-wrap: wrap; }
+  .job-form-cells { grid-template-columns: 1fr; }
+  .job-form-card { padding: 20px 18px 18px; }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  .printable-jobcards-deck, .printable-jobcards-deck * { visibility: visible; }
+  .printable-jobcards-deck {
+    position: absolute; left: 0; top: 0; width: 100%;
+    display: flex !important;
+  }
+  .job-form-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none;
+    margin-bottom: 12px;
+  }
+  .print-icon-btn, .back-btn, .lock-toggle-btn { display: none !important; }
+}

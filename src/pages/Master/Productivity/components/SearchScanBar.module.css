@@ -1,0 +1,45 @@
+.scanBar {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #d7dbe3;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 1px 0 rgba(20, 28, 44, 0.03);
+}
+
+.scanBar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  font-family: 'Courier New', ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 8px 10px;
+  background: transparent;
+  color: #1c2333;
+}
+
+.scanBar input::placeholder {
+  color: #9aa1b0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.scanIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: #22304a;
+  color: #fff;
+  flex: none;
+}
+
+.scanHint {
+  font-size: 11px;
+  color: #4a5268;
+  margin-top: 6px;
+  padding-left: 4px;
+}

@@ -1,0 +1,48 @@
+/* components/ProductsTable.module.css */
+
+.prodCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prodSwatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.prodName {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prodMeta {
+  font-size: 11px;
+  color: var(--text-soft);
+  margin-top: 1px;
+}
+
+.cellval {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.chev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--line-soft);
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+
+.chev svg {
+  width: 11px;
+  height: 11px;
+}

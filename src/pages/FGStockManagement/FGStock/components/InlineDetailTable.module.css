@@ -1,0 +1,36 @@
+/* components/InlineDetailTable.module.css */
+
+.locFilterChipRow {
+  padding: 12px 18px 0;
+}
+
+.locFilterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  background: #EAF3F8;
+  border: 1.4px dashed var(--steel-dark);
+  border-radius: 99px;
+  padding: 6px 8px 6px 12px;
+}
+
+.locFilterChip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(31, 93, 128, .12);
+  color: var(--steel-dark);
+  cursor: pointer;
+}
+
+.locFilterChip button svg {
+  width: 9px;
+  height: 9px;
+}

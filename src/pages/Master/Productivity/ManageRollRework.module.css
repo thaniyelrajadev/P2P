@@ -1,0 +1,248 @@
+.container {
+    padding: 20px 16px;
+    background: #f7f8fa;
+    min-height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.pageHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.headerTitle {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: #1a1a1a;
+    margin-bottom: 12px !important;
+}
+
+.inputSearchWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.searchActionRow {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.jumboRollInput {
+    width: 240px;
+    background: #fff;
+}
+
+.searchButton {
+    text-transform: none !important;
+    border-radius: 6px !important;
+}
+
+.jumboPrototypeShortcuts {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #666;
+}
+
+.shortcutBadge {
+    background: #eef0f3;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.shortcutBadge:hover {
+    background: #e0e3e8;
+}
+
+.fallbackCard {
+    padding: 24px;
+    text-align: center;
+    color: #888;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    border: 1px solid #ececec;
+}
+
+/* Sliding screens: screen 1 = roll table, screen 2 = MA table (full width) */
+.slideViewport {
+    overflow: hidden;
+    width: 100%;
+    margin-top: 18px;
+}
+
+.slideTrack {
+    display: flex;
+    width: 200%;
+    transition: transform 0.35s ease;
+}
+
+.slidePanel {
+    width: 50%;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    padding-right: 4px;
+}
+
+.maScreenHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.backButton {
+    background: #f2f2f2 !important;
+}
+
+.maScreenTitle {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #1a1a1a;
+}
+
+.tableContainer {
+    overflow-x: hidden;
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #ececec;
+    background: #fff;
+}
+
+.rollTable,
+.maTable {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+
+.rollTable thead tr,
+.maTable thead tr {
+    background: #3a3e46;
+}
+
+.rollTable th,
+.maTable th {
+    text-align: left;
+    padding: 6px 4px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rollTable td,
+.maTable td {
+    padding: 4px 4px;
+    border-top: 1px solid #f0f0f0;
+    /* color: #333; */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rollBadge {
+    /* background: #eef0f3; */
+    padding: 3px 8px;
+    /* border-radius: 6px; */
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.shiftCell {
+    font-weight: 700;
+}
+
+.rollTable td .MuiIconButton-root,
+.maTable td .MuiIconButton-root {
+    padding: 4px !important;
+}
+
+.rollTable td .MuiSvgIcon-root,
+.maTable td .MuiSvgIcon-root {
+    font-size: 18px !important;
+}
+
+/* Tighten up the MUI select fields used inline in table cells (Status/Machine) */
+.maTable td .MuiInputBase-root {
+    font-size: 12.5px;
+}
+
+.maTable td .MuiInputBase-input {
+    padding: 4px 6px !important;
+}
+
+.deckleSizeCell {
+    cursor: pointer;
+    border-bottom: 1px dashed #1976d2;
+    color: #1976d2;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.deckleSizeCell:hover {
+    opacity: 0.75;
+}
+
+.deckleSourceList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    background: #f5f7fb;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.deckleDraggableChip {
+    padding: 8px 14px;
+    background: #e3f2fd;
+    border: 1px solid #1976d2;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #1565c0;
+    cursor: grab;
+    user-select: none;
+}
+
+.deckleDraggableChip:active {
+    cursor: grabbing;
+}
+
+.deckleDropZone {
+    min-height: 60px;
+    border: 2px dashed #90caf9;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: #fbfdff;
+}
+
+.deckleDropZoneEmpty {
+    color: #9aa4b2;
+    font-size: 13px;
+}
+.maTable th:nth-child(9),
+.maTable td:nth-child(9) {
+    padding-right: 16px;
+}
+
+.maTable th:nth-child(10),
+.maTable td:nth-child(10) {
+    padding-left: 15px;
+}

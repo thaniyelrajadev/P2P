@@ -1,0 +1,74 @@
+/* components/SummaryCards.module.css */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 0;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: max-height .25s ease, opacity .2s ease, transform .2s ease, margin .2s ease;
+}
+
+.summary.open {
+  max-height: 400px;
+  opacity: 1;
+  transform: translateY(0);
+  margin-bottom: 14px;
+}
+
+.sumCard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 13px 16px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.tag {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 3px;
+}
+
+.unit {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.sub {
+  font-size: 11px;
+  color: var(--text-soft);
+  margin-top: 2px;
+}
+
+.accent {
+  background: var(--ink);
+}
+
+.accent .tag {
+  color: #9FC0D2;
+}
+
+.accent .val {
+  color: #fff;
+}
+
+.accent .sub {
+  color: #8FADBD;
+}

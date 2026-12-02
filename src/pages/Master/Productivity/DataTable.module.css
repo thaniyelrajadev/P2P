@@ -1,0 +1,127 @@
+.table-responsive {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+.dt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.dt-table thead th {
+  position: sticky;
+  top: 0;
+  background-color: #1a1d2e;
+  text-align: left;
+  padding: 14px 12px;
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.dt-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #f1f3f5;
+  color: #333;
+}
+
+.dt-row {
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.dt-row:hover {
+  background-color: #f8f9fa;
+}
+
+.no-data {
+  text-align: center;
+  color: #adb5bd;
+  padding: 32px !important;
+}
+.table-responsive {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+.dt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.dt-table thead th {
+  position: sticky;
+  top: 0;
+  background-color: #1a3a52;
+  text-align: left;
+  padding: 14px 12px;
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.dt-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #f1f3f5;
+  color: #333;
+}
+
+.dt-row {
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.dt-row:hover {
+  background-color: #f8f9fa;
+}
+
+.no-data {
+  text-align: center;
+  color: #adb5bd;
+  padding: 32px !important;
+}
+
+/* Compact variant for nested/mini tables */
+.dt-table-compact {
+  font-size: 0.82rem;
+}
+
+.dt-table-compact thead th {
+  padding: 10px 8px;
+}
+
+.dt-table-compact td {
+  padding: 10px 8px;
+  white-space: nowrap;
+}
+
+
+
+.dt-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.dt-table tbody td {
+  background-color: transparent;
+}
+
+
+
+/* Row becomes the positioning parent */
+.dt-progress-row {
+  position: relative;
+}

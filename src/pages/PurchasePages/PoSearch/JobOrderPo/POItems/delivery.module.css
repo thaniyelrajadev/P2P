@@ -1,0 +1,28 @@
+.btn{
+    margin-top: 20px;
+}
+
+.btnEx{
+    margin-left: 0.2em;
+    width:max-content;
+    display: flex;
+    margin-top:px;
+}
+
+.entryMaincontainer{
+    width: 100%;
+    margin: 0em 0em 1em 0em;
+    padding: 0em 0em 1em 0em;
+    display: inline-block;
+    background: linear-gradient(to right, #cfcfcf, #cfcfcf);
+    min-height: 100vh;
+  }
+
+
+.bookingContainer{
+  
+    padding-right: 0em;
+    margin: 0em 6em 1em 6em;
+    padding: 0em 0em 1em 0em;
+    
+}

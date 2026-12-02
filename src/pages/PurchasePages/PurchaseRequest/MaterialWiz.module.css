@@ -1,0 +1,126 @@
+.wizardContainer {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(to right, #e5eef7, #c3cfe2);
+}
+
+.stepper {
+  max-width: 100%;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.stepLineTrack {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #bcceda;
+}
+
+.stepLineOverlay {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  height: 2px;
+  background: #00aaff;
+}
+
+.stepItem {
+  text-align: center;
+  z-index: 2;
+}
+
+.stepIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #00aaff;
+  background: #92d3f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activeIcon {
+  background: #00aaff;
+  color: white;
+}
+
+.stepLabel {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.activeLabel {
+  color: #00aaff;
+}
+
+.wizardCard {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+.greenHeader {
+  background: #00aaff;
+  color: white;
+  padding: 12px 16px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  position: relative;
+  /* important */
+}
+
+.headerTitle {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.generateIconInside {
+  margin-left: auto;
+  /* pushes icon to right */
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.stepContent {
+  padding: 20px;
+}
+
+.btnEx{
+  margin-left: 0.2em;
+  width:max-content;
+  display: flex;
+  margin-top:10px;
+}
+
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  background: #f1f7fb;
+}
+
+.table th,
+.table td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.previewRow {
+  padding: 8px;
+  border-bottom: 1px dashed #ccc;
+}

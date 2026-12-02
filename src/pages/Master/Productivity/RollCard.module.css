@@ -1,0 +1,506 @@
+/* RollCard.module.css */
+
+.rc-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 99999;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+}
+
+.rc-backdrop-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.roll-card {
+  position: relative;
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  margin: 0;
+  height: 100vh;
+  max-height: 100vh;
+  background: #ffffff;
+  box-shadow: none;
+  border-left: none;
+  border-radius: 0;
+  transform: translateX(100%);
+  opacity: 1;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  flex-shrink: 0;
+  overflow: hidden;
+  z-index: 99999;
+}
+
+.roll-card.open {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* ============================================================
+   Embedded variant
+   ============================================================ */
+.roll-card-embedded {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-y: hidden;
+}
+
+.rc-embedded-empty {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #adb5bd;
+  font-size: 0.9rem;
+  padding: 24px;
+  background: #fbfbfc;
+  border: 1px dashed #dee2e6;
+  border-radius: 8px;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.rc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 2px solid #212529;
+  padding: 14px 20px 10px;
+  flex-shrink: 0;
+}
+
+.rc-header-titlegroup {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rc-back {
+  background: #f1f3f5;
+  border: 1px solid #dee2e6;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #495057;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 0.15s;
+}
+
+.rc-back:hover {
+  background: #e9ecef;
+  border-color: #adb5bd;
+  color: #212529;
+}
+
+.rc-eyebrow {
+  margin: 0 0 2px 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #495057;
+}
+
+.rc-title {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #212529;
+}
+
+.rc-title span {
+  font-family: monospace;
+  font-weight: 700;
+  color: #212529;
+  margin-left: 6px;
+}
+
+.rc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.rc-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f3f5;
+  border: 1px solid #ced4da;
+  color: #495057;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.rc-print:hover {
+  background: #e9ecef;
+  color: #212529;
+}
+
+.rc-close {
+  background: #f1f3f5;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #495057;
+  font-size: 0.85rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.rc-close:hover {
+  background: #e9ecef;
+  color: #212529;
+}
+
+/* ============================================================
+   Body / Content (Scrollable)
+   ============================================================ */
+.rc-body {
+  padding: 10px 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.rc-details-table,
+.rc-set-table,
+.rc-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.74rem;
+  margin-bottom: 12px;
+}
+
+.rc-details-table th,
+.rc-details-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #f1f3f5;
+  text-align: left;
+}
+
+.rc-details-table th {
+  width: 20%;
+  color: #868e96;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.64rem;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.rc-details-table td {
+  color: #212529;
+  font-weight: 500;
+}
+
+.rc-set-table th,
+.rc-items-table th {
+  background: #f1f3f5;
+  color: #495057;
+  font-weight: 600;
+  padding: 6px 8px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.rc-set-table td,
+.rc-items-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #f1f3f5;
+  color: #212529;
+}
+
+.rc-total-cell {
+  font-weight: 700;
+  color: #212529;
+}
+
+.rc-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #212529;
+  margin: 0 0 6px;
+}
+
+.rc-mono {
+  font-family: monospace;
+  font-size: 0.72rem;
+}
+
+.rc-empty-row {
+  text-align: center;
+  color: #adb5bd;
+  padding: 12px !important;
+}
+
+/* Print footer note */
+.rc-print-footer {
+  padding: 8px 20px 12px;
+  text-align: right;
+  font-size: 0.66rem;
+  color: #adb5bd;
+  border-top: 1px dashed #e9ecef;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   QC Mode: Remarks, Status Dropdown, and Action Buttons
+   ============================================================ */
+.rc-qc-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.rc-qc-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.rc-qc-col-remarks,
+.rc-qc-col-status {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rc-qc-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  resize: vertical;
+  color: #1e293b;
+  outline: none;
+  background: #ffffff;
+}
+
+.rc-qc-textarea:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+}
+
+.rc-qc-hint {
+  margin: 6px 0 0 0;
+  font-size: 0.72rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.rc-status-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.rc-status-select:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+}
+
+.rc-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding-bottom: 12px;
+}
+
+.rc-btn-cancel {
+  background-color: #64748b;
+  color: #ffffff;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.rc-btn-cancel:hover {
+  background-color: #475569;
+}
+
+.rc-btn-save {
+  background-color: #0284c7;
+  color: #ffffff;
+  border: none;
+  padding: 9px 22px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.rc-btn-save:hover:not(:disabled) {
+  background-color: #0369a1;
+}
+
+.rc-btn-save:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ============================================================
+   Print Media
+   ============================================================ */
+@media print {
+  :global(body *) {
+    visibility: hidden;
+  }
+  .roll-card,
+  .roll-card *,
+  .roll-card-embedded,
+  .roll-card-embedded * {
+    visibility: visible;
+  }
+  .rc-backdrop {
+    position: static;
+    background: none;
+    padding: 0;
+    display: block;
+    overflow: visible;
+  }
+  .roll-card,
+  .roll-card-embedded {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    box-shadow: none;
+    border-radius: 0;
+    transform: none;
+    opacity: 1;
+    overflow: visible;
+  }
+  .rc-header-actions,
+  .rc-back,
+  .rc-qc-section {
+    display: none !important;
+  }
+  .rc-details-table,
+  .rc-set-table,
+  .rc-items-table {
+    page-break-inside: avoid;
+  }
+  .rc-items-table tr {
+    page-break-inside: avoid;
+  }
+}
+
+/* ============================================================
+   Mobile Responsiveness
+   ============================================================ */
+@media (max-width: 640px) {
+  .rc-backdrop {
+    padding: 0;
+  }
+  .roll-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    border-radius: 0;
+    min-height: 100vh;
+  }
+  .rc-header {
+    padding: 12px 16px 10px;
+  }
+  .rc-body {
+    padding: 10px 16px 20px;
+  }
+  .rc-details-table th {
+    width: 26%;
+  }
+  .rc-qc-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Deckle instruction - highlighted for production operators */
+.rc-dcom-label {
+  background-color: #dbeafe !important;
+  color: #1e40af !important;
+  font-size: 0.85rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.3px;
+  border: 1px solid #93c5fd !important;
+  padding: 9px 12px !important;
+}
+
+.rc-dcom-value {
+  background-color: #eff6ff !important;
+  color: #1d4ed8 !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  border: 1px solid #93c5fd !important;
+  padding: 9px 12px !important;
+  letter-spacing: 0.5px;
+}
+
+/* Keep the deckle instruction readable when printing */
+@media print {
+  .rc-dcom-label,
+  .rc-dcom-value {
+    color: #000000 !important;
+    background-color: #e5e7eb !important;
+    border: 1px solid #333333 !important;
+    font-weight: 800 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

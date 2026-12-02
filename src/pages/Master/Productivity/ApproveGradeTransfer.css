@@ -1,0 +1,279 @@
+.gt-container {
+  width: 100%;
+  background-color: #f5f7fa;
+  padding: 20px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  min-height: 100vh;
+  position: relative;
+}
+
+.gt-header {
+  margin-bottom: 20px;
+}
+
+.gt-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gt-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f4c89;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.5px;
+}
+
+.gt-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.gt-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-width: 260px;
+  color: #9ca3af;
+}
+
+.gt-search-box:focus-within {
+  border-color: #0f4c89;
+  box-shadow: 0 0 0 3px rgba(15, 76, 137, 0.12);
+}
+
+.gt-search-input {
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #374151;
+  width: 100%;
+  background: transparent;
+}
+
+/* ---- Sliding wrapper (single source of truth, no duplicates) ---- */
+.gt-table-wrapper {
+  position: relative;
+  overflow: hidden;
+  min-height: 560px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+/* Wrapper */
+.gt-table-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+/* This slides BOTH pages */
+.gt-slide-wrapper {
+    display: flex;
+    width: 200%;
+    transition: transform .45s ease;
+}
+
+/* Slide when transfer page opens */
+.gt-slide-wrapper.open {
+    transform: translateX(-50%);
+}
+
+/* Each page */
+.gt-slide-page {
+    width: 50%;
+    flex: 0 0 50%;
+    /* padding: 20px; */
+    box-sizing: border-box;
+}
+
+.gt-transfer-page {
+  padding: 20px;
+  background: #fff;
+}
+.gt-transfer-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.gt-transfer-title{
+    margin:0;
+    font-size:20px;
+    font-weight:700;
+    color:#1f2937;
+}
+
+.gt-back-btn {
+  border: none;
+  background: #0f4c89;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.gt-back-btn:hover {
+  background: #0c3b69;
+}
+
+.gt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 1200px;
+}
+
+.gt-table-head {
+  background-color: #1a3a52;
+  color: #ffffff;
+  position: sticky;
+  top: 0;
+}
+
+.gt-th {
+  padding: 16px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  border-right: 1px solid #0f4c89;
+}
+
+.gt-tr {
+  border-bottom: 1px solid #e5e7eb;
+  transition: background-color 0.4s ease;
+}
+
+.gt-tr:hover {
+  background-color: #f9fafb;
+}
+
+.gt-tr-flash {
+  background-color: #ecfdf5;
+}
+
+.gt-td {
+  padding: 14px 12px;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.gt-td-strong {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.gt-ref-badge {
+  background-color: #fef9c3;
+  color: #713f12;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.gt-act-wgt {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 4px;
+  color: #404246;
+  font-size: 12px;
+}
+
+.gt-status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #c6f6d5;
+  color: #22543d;
+  border: 1px solid #9ae6b4;
+}
+
+.gt-approved {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #d1fae5;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.gt-action-cell {
+  text-align: center;
+}
+
+.gt-transfer-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  background-color: #10b981;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.gt-transfer-btn:hover {
+  background-color: #0ea271;
+  transform: translateY(-1px);
+}
+
+.gt-confirm-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: #10b981;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.25s;
+}
+
+.gt-confirm-btn:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+
+.gt-confirm-btn.selected,
+.gt-confirm-btn:disabled {
+  background: #16a34a;
+  cursor: default;
+  opacity: 0.9;
+}
+
+.gt-empty-state {
+  padding: 30px 10px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 13px;
+  border: 1px dashed #e5e7eb;
+  border-radius: 8px;
+  white-space: normal;
+}

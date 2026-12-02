@@ -1,0 +1,65 @@
+.stepper {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+  }
+  
+  /* track line */
+  .track {
+    position: absolute;
+    top: 22px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #bcceda;   /* same as DC stepper */
+  }
+  
+  /* progress line */
+  .progress {
+    position: absolute;
+    top: 22px;
+    left: 0;
+    height: 2px;
+    background: #00aaff;   /* same blue */
+    transition: width 0.3s ease;
+  }
+  
+  .stepItem {
+    text-align: center;
+    cursor: pointer;
+    z-index: 2;
+  }
+  
+  /* icon circle */
+  .icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #92d3f1;     /* light blue like DC */
+    border: 2px solid #00aaff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.3s ease;
+  }
+  
+  /* active icon */
+  .activeIcon {
+    background: #00aaff;
+    color: white;
+  }
+  
+  /* label */
+  .label {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #555;
+  }
+  
+  /* active label */
+  .activeLabel {
+    color: #00aaff;
+    font-weight: 600;
+  }

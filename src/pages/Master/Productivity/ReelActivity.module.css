@@ -1,0 +1,411 @@
+
+.dashboardColumn.dashboardColumn {
+  flex-direction: column;
+  overflow-y: auto;
+  height: auto;
+}
+
+.masterPanelFull.masterPanelFull {
+  width: 100%;
+}
+
+.tableCardFull.tableCardFull {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ---------- Header: search + filter ---------- */
+.headerActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.searchIcon {
+  margin-right: 4px;
+}
+
+.filterToggleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  background: #fff;
+  cursor: pointer;
+}
+
+.filterToggleBtnActive {
+  background: #e9ecef;
+}
+
+/* ---------- Filter popup ---------- */
+.filterPopup {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  padding: 16px;
+  width: 260px;
+  z-index: 20;
+}
+
+.filterForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filterLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #495057;
+}
+
+.filterInput {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  margin-top: 4px;
+}
+
+.filterActions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.filterBtnClear {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  background: #fff;
+  cursor: pointer;
+}
+
+.filterBtnApply {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: none;
+  background: #0d6efd;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ---------- Scanned child reel info ---------- */
+.showFullListLink {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ---------- Status column ---------- */
+.statusSelect {
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  font-size: 12px;
+  outline: none;
+}
+
+.statusAdd {
+  color: #0d6efd;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Colour scheme per status (declared after .statusBadge so it overrides the border) */
+.statusPrime {
+  background: #e6f4ea;
+  color: #1e7e34;
+  border: 1px solid #b7e1c2;
+}
+
+.statusNcp {
+  background: #fdecea;
+  color: #c0392b;
+  border: 1px solid #f5c6cb;
+}
+
+.statusHold {
+  background: #fff8e1;
+  color: #946200;
+  border: 1px solid #ffe08a;
+}
+
+.statusGradeTransfer {
+  background: #e7ecfd;
+  color: #3b4fc4;
+  border: 1px solid #c3cdf7;
+}
+
+.statusStockLot {
+  background: #f1e6fd;
+  color: #7a3bc4;
+  border: 1px solid #dcc3f7;
+}
+
+.statusDefault {
+  background: #eef1f4;
+  color: #495057;
+  border: 1px solid #dee2e6;
+}
+
+/* ---------- Reel QC (273): remarks icon button ---------- */
+.qcRemarksBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid #dee2e6;
+  background: #fff;
+  color: #868e96;
+  cursor: pointer;
+  padding: 0;
+}
+
+.qcRemarksBtnActive {
+  border: 1px solid #b6d4fe;
+  background: #e7f1ff;
+  color: #0d6efd;
+}
+
+/* ---------- Unsupported / missing activity id message ---------- */
+.unsupportedBox {
+  padding: 16px;
+  color: #c0392b;
+  font-size: 14px;
+}
+
+/* ---------- Reel QC (273): QC Remarks popup ---------- */
+@keyframes remarksFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes remarksPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.qcOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 38, 58, 0.55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: remarksFadeIn 0.15s ease-out;
+}
+
+.qcModal {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  width: min(480px, 92vw);
+  overflow: hidden;
+  animation: remarksPop 0.18s ease-out;
+}
+
+/* Header (same navy as the table header) */
+.qcHeader {
+  background: linear-gradient(135deg, #12263a, #1c3a56);
+  color: #fff;
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qcHeaderTitleWrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qcHeaderIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.qcTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.qcSubtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.qcClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+}
+
+.qcClose:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Body */
+.qcBody {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qcFieldRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qcFieldLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6c757d;
+}
+
+.qcReelPill {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0d6efd;
+  background: #e7f1ff;
+  border: 1px solid #b6d4fe;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.qcTextarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  font-size: 13px;
+  color: #212529;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.qcTextarea:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+.qcTextareaMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #6c757d;
+}
+
+/* Footer */
+.qcFooter {
+  background: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.qcFooterActions {
+  display: flex;
+  gap: 8px;
+}
+
+.qcBtnClear {
+  border: none;
+  background: transparent;
+  color: #c0392b;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.qcBtnClear:hover {
+  text-decoration: underline;
+}
+
+.qcBtnCancel {
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+  background: #fff;
+  color: #212529;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.qcBtnCancel:hover {
+  background: #f8f9fa;
+}
+
+.qcBtnSave {
+  padding: 7px 18px;
+  border-radius: 8px;
+  border: none;
+  background: #0d6efd;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qcBtnSave:hover {
+  background: #0b5ed7;
+}

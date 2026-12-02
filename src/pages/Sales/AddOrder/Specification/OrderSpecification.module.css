@@ -1,0 +1,41 @@
+.container {
+    width: 100%;
+    padding-right: 0em;
+    margin: 0em 0em 1em 0em;
+    padding: 0em 0em 1em 0em;
+    display: inline-block;
+  }
+
+.responsiveTable {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 2px solid #dee2e6;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: Segoe UI, sans-serif;
+  font-size: 14px;
+  color: #333;
+  border-collapse: collapse;
+   margin-right: 5px;
+}
+
+.labelCell {
+  padding: 10px 16px;
+  border-right: 1px solid #dee2e6;
+  border-bottom: 1px solid #dee2e6;
+  background-color: #f9f9f9;
+  overflow: hidden;
+}
+
+.valueCell {
+  padding: 10px 16px;
+  border-bottom: 1px solid #dee2e6;
+  background-color: #f1f3f5;
+  overflow: hidden;
+}
+
+@media (max-width: 950px) {
+  .responsiveTable {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

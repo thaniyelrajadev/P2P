@@ -1,0 +1,374 @@
+.container{
+    width:100%;
+    min-height:100vh;
+    padding:24px;
+    background:#f5f7fb;
+    font-family:"Segoe UI",sans-serif;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.header h4{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0;
+    color:#1b365d;
+}
+
+.searchBox{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:320px;
+    background:#fff;
+    border:1px solid #d9d9d9;
+    border-radius:8px;
+    padding:10px 14px;
+}
+
+.searchBox input{
+    width:100%;
+    border:none;
+    outline:none;
+    font-size:14px;
+    background:none;
+}
+
+/* ================= TABLE ================= */
+
+.tableWrapper,
+.matchCard{
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 4px 14px rgba(0,0,0,.08);
+    margin-bottom:24px;
+}
+
+.matchCard{
+    padding:20px;
+}
+
+.matchCard h4{
+    margin:0 0 15px;
+    color:#0d6efd;
+}
+
+.table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.table thead{
+    background:#203b66;
+    color:#fff;
+}
+
+.table th,
+.table td{
+    padding:13px;
+    text-align:center;
+    border-bottom:1px solid #ececec;
+    font-size:14px;
+}
+
+.table tbody tr:hover{
+    background:#f8fbff;
+}
+
+/* ================= BUTTONS ================= */
+
+.allocateBtn,
+.saveBtn,
+.printButton{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:none;
+    cursor:pointer;
+    border-radius:6px;
+    color:#fff;
+}
+
+.allocateBtn{
+    background:#0d6efd;
+    padding:8px 15px;
+}
+
+.allocateBtn:hover{
+    background:#084fb7;
+}
+
+.saveBtn{
+    background:#198754;
+    padding:11px 24px;
+}
+
+.saveBtn:hover{
+    background:#157347;
+}
+
+.printButton{
+    width:100%;
+    padding:12px;
+    background:#198754;
+    font-size:15px;
+}
+
+.printButton:hover{
+    background:#157347;
+}
+
+/* ================= TOP ================= */
+
+.topBar{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:22px;
+}
+
+.backBtn{
+    background:#6c757d;
+    color:#fff;
+    border:none;
+    padding:6px 10px;
+    border-radius:6px;
+    cursor:pointer;
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.backBtn:hover{
+    background:#555d64;
+}
+
+.infoCard{
+    background:#fff;
+    padding:18px;
+    border-radius:10px;
+    box-shadow:0 4px 14px rgba(0,0,0,.08);
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:24px;
+}
+
+/* ================= ALLOCATION ================= */
+
+.allocatePanel{
+    background:#fff;
+    border-radius:10px;
+    padding:20px;
+    display:flex;
+    gap:20px;
+    align-items:flex-end;
+    box-shadow:0 4px 14px rgba(0,0,0,.08);
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.field label{
+    font-weight:600;
+}
+
+.field select{
+    width:220px;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    outline:none;
+}
+
+/* ================= STICKER ================= */
+
+.finalizedLabelOverlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.labelCard{
+    width:420px;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 15px 45px rgba(0,0,0,.28);
+}
+
+.profileHeader{
+    background:#1d3557;
+    color:#fff;
+    padding:14px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.profileHeader h4{
+    margin:0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.closeBtn{
+    border:none;
+    background:none;
+    color:#fff;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.labelContent{
+    padding:18px;
+}
+
+/* -------- Compact Location -------- */
+
+.locationCard{
+    text-align:center;
+    margin-bottom:14px;
+}
+
+.locationNumber{
+    font-size:24px;
+    font-weight:700;
+    color:#1565c0;
+    line-height:30px;
+}
+
+.locationCard span{
+    display:block;
+    margin-top:2px;
+    color:#666;
+    font-size:14px;
+}
+
+/* -------- Sticker Table -------- */
+
+.detailsSection{
+    border-top:1px solid #ddd;
+    border-bottom:1px solid #ddd;
+    padding:10px 0;
+}
+
+.detailTable{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.detailTable td{
+    border:1px solid #ddd;
+    padding:9px;
+    font-size:14px;
+}
+
+.detailTable td:first-child{
+    width:120px;
+    background:#f7f7f7;
+    font-weight:600;
+}
+
+/* -------- Barcode -------- */
+
+.barcodeSection{
+    text-align:center;
+    margin:18px 0;
+}
+
+/* ================= PRINT ================= */
+
+@media print{
+
+    body *{
+        visibility:hidden;
+    }
+
+    .labelCard,
+    .labelCard *{
+        visibility:visible;
+    }
+
+    .labelCard{
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+        box-shadow:none;
+    }
+
+    .closeBtn,
+    .printButton{
+        display:none;
+    }
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:991px){
+
+    .header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .searchBox{
+        width:100%;
+    }
+
+    .infoCard{
+        grid-template-columns:1fr;
+    }
+
+    .allocatePanel{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .field,
+    .field select{
+        width:100%;
+    }
+
+    .labelCard{
+        width:95%;
+    }
+
+}
+.selectField {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+}
+
+.derivedField {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #475569;
+  cursor: not-allowed;
+}

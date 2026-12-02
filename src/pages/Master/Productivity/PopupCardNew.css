@@ -1,0 +1,161 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* -- Variables (mirror NewTable.css) -- */
+:root {
+  --pc-primary:       #2563eb;
+  --pc-primary-h:     #1d4ed8;
+  --pc-primary-light: #eff6ff;
+  --pc-primary-ring:  rgba(37, 99, 235, 0.18);
+
+  --pc-head-bg:       #1e293b;
+  --pc-head-bg2:      #0f172a;
+  --pc-head-fg:       #f1f5f9;
+  --pc-head-accent:   #3b82f6;
+
+  --pc-bg:            #ffffff;
+  --pc-surface:       #f8fafc;
+  --pc-border:        #e2e8f0;
+  --pc-border-md:     #cbd5e1;
+
+  --pc-txt:           #0f172a;
+  --pc-txt-2:         #475569;
+  --pc-txt-3:         #94a3b8;
+
+  --pc-shadow:        0 4px 24px rgba(0, 0, 0, 0.13), 0 1.5px 6px rgba(0, 0, 0, 0.07);
+  --pc-r:             10px;
+  --pc-r-sm:          6px;
+  --pc-font:          'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* -- Backdrop -- */
+.pc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  /* background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px); */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: pc-fade-in 0.18s ease;
+}
+
+@keyframes pc-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* -- Card -- */
+.pc-card {
+  font-family: var(--pc-font);
+  background: var(--pc-bg);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-r);
+  box-shadow: var(--pc-shadow);
+  width: 100%;
+  max-width: 750px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: pc-slide-up 0.22s ease;
+}
+
+@keyframes pc-slide-up {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+
+/* -- Header -- */
+.pc-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  height: 48px;
+  background: var(--pc-head-bg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Left accent bar  mirrors the table header's visual weight */
+.pc-header-bar {
+  width: 3px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--pc-head-accent);
+  flex-shrink: 0;
+}
+
+.pc-title {
+  flex: 1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--pc-head-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Close button */
+.pc-close {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--pc-r-sm);
+  cursor: pointer;
+  color: var(--pc-head-fg);
+  opacity: 0.75;
+  transition: all 0.18s;
+}
+.pc-close svg {
+  width: 13px;
+  height: 13px;
+}
+.pc-close:hover {
+  opacity: 1;
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+  transform: scale(1.08);
+}
+
+/* -- Body -- */
+.pc-body {
+  padding: 20px 18px;
+  overflow-y: auto;
+  flex: 1;
+  background: var(--pc-bg);
+}
+
+/* -- Scrollbar inside body -- */
+.pc-body::-webkit-scrollbar { width: 5px; }
+.pc-body::-webkit-scrollbar-track { background: transparent; }
+.pc-body::-webkit-scrollbar-thumb {
+  background: var(--pc-border-md);
+  border-radius: 10px;
+}
+.pc-body::-webkit-scrollbar-thumb:hover { background: var(--pc-txt-3); }
+
+/* -- Responsive -- */
+@media (max-width: 560px) {
+  .pc-card {
+    max-width: 100%;
+    max-height: 95vh;
+    border-radius: var(--pc-r-sm);
+  }
+  .pc-body {
+    padding: 14px 12px;
+  }
+}

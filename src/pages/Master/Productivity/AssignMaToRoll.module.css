@@ -1,0 +1,424 @@
+.flow {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+}
+
+.compactTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.compactTitle span,
+.typePill,
+.displayField span {
+  color: #667085;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.compactTitle strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #182238;
+  font-size: 13px;
+}
+
+.typeGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.typeButton {
+  min-height: 88px;
+  padding: 14px;
+  border: 1px solid #c7d7fe;
+  border-radius: 8px;
+  color: #1d4ed8;
+  background: #eff6ff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.typeButton.mix {
+  color: #9a3412;
+  border-color: #fed7aa;
+  background: #fff7ed;
+}
+
+.typeButton span,
+.typeButton strong {
+  display: block;
+}
+
+.typeButton span {
+  margin-bottom: 6px;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.typeButton strong {
+  font-size: 12px;
+}
+
+.existingPanel,
+.pendingPanel {
+  padding: 12px;
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sectionHead h3 {
+  margin: 0;
+  color: #182238;
+  font-size: 14px;
+}
+
+.sectionHead span {
+  min-width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #2457d6;
+  background: #eef4ff;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.mappedList {
+  display: grid;
+  gap: 8px;
+}
+
+.mappedRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 7px;
+  background: #f8fafc;
+}
+
+.mappedRow strong,
+.mappedRow span {
+  display: block;
+}
+
+.mappedRow strong {
+  color: #172033;
+  font-size: 13px;
+}
+
+.mappedRow span {
+  margin-top: 2px;
+  color: #667085;
+  font-size: 12px;
+}
+
+.mappedRow svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.topLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.backButton {
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 6px;
+  color: #344054;
+  background: #eef2f6;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.backButton svg,
+.sliderNav svg,
+.addButton svg,
+.pendingChips svg,
+.successIcon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.typePill {
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: #0f6049;
+  background: #e8f7f1;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(170px, 1fr) 140px 110px;
+  gap: 8px;
+}
+
+.filters input,
+.filters select,
+.entryGrid input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  color: #172033;
+  background: #fff;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.maCard,
+.rollCard {
+  border: 1px solid #d9e3f0;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.maCard header,
+.rollCard header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  color: #fff;
+  background: #21304d;
+}
+
+.maCard header span,
+.rollCard header span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.maCard header strong,
+.rollCard header strong {
+  font-size: 17px;
+}
+
+.displayGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  background: #f8fafc;
+}
+
+.displayField {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #e4e7ec;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.displayField strong {
+  display: block;
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #182238;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.entryGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+}
+
+.entryGrid label {
+  display: grid;
+  gap: 6px;
+  color: #475467;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.addButton {
+  width: calc(100% - 24px);
+  height: 40px;
+  margin: 0 12px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: #2457d6;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.sliderNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.sliderNav button {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  color: #344054;
+  background: #eef2f6;
+  cursor: pointer;
+}
+
+.sliderNav button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.sliderNav span {
+  min-width: 70px;
+  color: #475467;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.pendingChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pendingChips span {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px 0 10px;
+  border-radius: 999px;
+  color: #344054;
+  background: #eef2f6;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pendingChips button {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  color: #667085;
+  background: #fff;
+  cursor: pointer;
+}
+
+.rollCardScreen {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.successIcon {
+  width: 42px;
+  height: 42px;
+  margin: 6px auto 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #18805f;
+  background: #e8f7f1;
+}
+
+.rollCard > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  background: #f8fafc;
+}
+
+.emptyText {
+  margin: 0;
+  padding: 18px;
+  border: 1px dashed #d0d5dd;
+  border-radius: 8px;
+  color: #98a2b3;
+  text-align: center;
+}
+
+@media (max-width: 620px) {
+  .typeGrid,
+  .filters,
+  .displayGrid,
+  .entryGrid,
+  .rollCard > div {
+    grid-template-columns: 1fr;
+  }
+
+  .compactTitle {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .compactTitle strong {
+    white-space: normal;
+  }
+}

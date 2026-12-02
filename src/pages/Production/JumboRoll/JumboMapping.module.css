@@ -1,0 +1,292 @@
+/* ================= CONTAINER ================= */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 14px;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: #f3f5f7;
+  color: #1f2937;
+}
+
+/* ================= HEADER ================= */
+.headerBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: 0.3px;
+}
+
+/* ================= SEARCH ================= */
+.searchInputWrapper {
+  position: relative;
+}
+
+.searchInputWrapper input {
+  height: 38px;
+  width: 220px;
+  padding: 0 12px 0 34px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.searchInputWrapper input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ================= SECTION ================= */
+.section {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* ================= TABLE ================= */
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 650px;
+}
+
+.table thead th {
+  background: #f9fafb;
+  color: #374151;
+  font-weight: 600;
+  padding: 10px 8px;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.table td {
+  padding: 8px;
+  border-bottom: 1px solid #f1f1f1;
+  text-align: center;
+  color: #374151;
+}
+
+.table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.table tbody tr:hover {
+  background: #eff6ff;
+  cursor: pointer;
+}
+
+.activeRow {
+  background: #dbeafe !important;
+}
+
+/* ================= GRID ================= */
+.setGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* ================= GROUP CARD ================= */
+.groupCard {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.groupCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* ================= GROUP HEADER ================= */
+.groupHeader {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.groupInfo {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+/* ================= SELECTION BAR ================= */
+.selectionBar {
+  padding: 10px 14px;
+  background: #f9fafb;
+  border-bottom: 1px solid #ececec;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.qtyInput {
+  width: 75px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.qtyInput:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* ================= SET CARD ================= */
+.setCard {
+  padding: 10px;
+}
+
+.setHeader {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+/* ================= ACTION BAR ================= */
+.actionBar {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ================= BUTTONS ================= */
+.mapBtn,
+.reviewBtn {
+  border: none;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mapBtn {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: white;
+}
+
+.reviewBtn {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+}
+
+.mapBtn:hover,
+.reviewBtn:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+.mapBtn:disabled,
+.reviewBtn:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ================= INFO ================= */
+.weightInfo {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.errorText {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+/* ================= BACK ================= */
+.backBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ================= REVIEW ================= */
+.reviewHeader {
+  margin-bottom: 10px;
+}
+
+.reviewHeader h4 {
+  font-size: 14px;
+  color: #111827;
+  margin: 0;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .setGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .actionBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mapBtn,
+  .reviewBtn {
+    width: 100%;
+  }
+
+  .searchInputWrapper input {
+    width: 100%;
+  }
+}

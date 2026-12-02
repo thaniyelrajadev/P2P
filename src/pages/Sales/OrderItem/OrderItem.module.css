@@ -1,0 +1,241 @@
+/* .container {
+  width: 100%;
+  padding-right: 0em;
+  margin: 0em 0em 1em 0em;
+  padding: 0em 0em 1em 0em;
+  display: inline-block;
+}
+
+.cancel {
+  position: absolute;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  right: 20px;
+  padding: 2px 8px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.cancel:hover {
+  transform: scale(1.2);
+}
+
+.border{
+   border-radius: 1rem 1rem 1rem 1rem;
+  transition: box-shadow 0.3s ease-in-out;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  height: 94%;
+  background-color: white;
+}
+
+.border:hover{
+   box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+
+.customLine::before {
+  background: black;
+  width: 2px;
+  height: 350px;
+}
+
+.title{
+  background-color: #01495e;
+  color:white;
+  text-align: center;
+  border-radius: 1rem 1rem 0 0; 
+  padding: 10px;
+  width: 100%;
+}
+
+@media only screen and (min-width: 350px) and (max-width: 387px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 600px;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .topReduce{
+    margin-top: 15px;
+  }
+}
+
+
+@media only screen and (min-width:388px) and (max-width: 638px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 450px;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .topReduce{
+    margin-top: 15px;
+  }
+}
+
+
+@media only screen and (min-width: 639px) and (max-width: 767px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 410px;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .topReduce{
+    margin-top: 15px;
+  }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 928px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 480px;
+  }
+}
+
+
+@media only screen and (min-width: 929px) and (max-width: 1166px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 400px;
+  }
+} */
+ .container {
+  width: 100%;
+  padding-right: 0em;
+  margin: 0em 0em 1em 0em;
+  padding: 0em 0em 1em 0em;
+  display: inline-block;
+}
+
+.cancel {
+  position: absolute;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  right: 20px;
+  padding: 2px 8px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.cancel:hover {
+  transform: scale(1.2);
+}
+
+.border{
+   border-radius: 1rem 1rem 1rem 1rem;
+  transition: box-shadow 0.3s ease-in-out;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  background-color: white;
+  height: 94%;
+}
+
+.border:hover{
+   box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+.customLine::before {
+  background: black;
+  width: 2px;
+  height: 350px;
+}
+
+.title{
+  background-color: #01495e;
+  color:white;
+  text-align: center;
+  border-radius: 1rem 1rem 0 0; 
+  padding: 10px;
+  width: 100%;
+}
+
+@media only screen and (min-width: 350px) and (max-width: 387px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 600px;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .topReduce{
+    margin-top: 15px;
+  }
+}
+
+
+@media only screen and (min-width:388px) and (max-width: 638px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 450px;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .topReduce{
+    margin-top: 15px;
+  }
+}
+
+
+@media only screen and (min-width: 639px) and (max-width: 767px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 410px;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .topReduce{
+    margin-top: 15px;
+  }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 928px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 480px;
+  }
+}
+
+
+@media only screen and (min-width: 929px) and (max-width: 1166px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 400px;
+  }
+}

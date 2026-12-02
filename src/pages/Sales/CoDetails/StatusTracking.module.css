@@ -1,0 +1,389 @@
+/* .container {
+  width: 100%;
+  padding-right: 0em;
+  margin: 0em 0em 1em 0em;
+  padding: 0em 0em 1em 0em;
+  display: inline-block;
+}
+
+.cancel {
+  position: absolute;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  right: 20px;
+  padding: 2px 8px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.cancel:hover {
+  transform: scale(1.2);
+}
+
+.border{
+   border-radius: 1rem 1rem 1rem 1rem;
+  transition: box-shadow 0.3s ease-in-out;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  background-color: white;
+  height: 94%;
+}
+
+.border:hover{
+   box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+.customLine::before {
+  background: black;
+  width: 2px;
+  height: 350px;
+}
+
+.title{
+  background-color: #01495e;
+  color:white;
+  text-align: center;
+  border-radius: 1rem 1rem 0 0; 
+  padding: 10px;
+  width: 100%;
+}
+
+@media only screen and (min-width: 350px) and (max-width: 387px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 600px;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .topReduce{
+    margin-top: 15px;
+  }
+}
+
+
+@media only screen and (min-width:388px) and (max-width: 638px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 450px;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .topReduce{
+    margin-top: 15px;
+  }
+}
+
+
+@media only screen and (min-width: 639px) and (max-width: 767px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 410px;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .topReduce{
+    margin-top: 15px;
+  }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 928px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 480px;
+  }
+}
+
+
+@media only screen and (min-width: 929px) and (max-width: 1166px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 400px;
+  }
+} */
+
+/* This is For Recent Changes=================================================================>*/
+/*
+.container {
+    width: 100%;
+    padding-right: 0em;
+    margin: 0em 0em 1em 0em;
+    padding: 0em 0em 1em 0em;
+    display: inline-block;
+  }
+
+.cancel {
+  position: absolute;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  right: 20px;
+  padding: 2px 8px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.cancel:hover {
+  transform: scale(1.2);
+}
+
+.border{
+   border-radius: 1rem 1rem 1rem 1rem;
+  transition: box-shadow 0.3s ease-in-out;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  background-color: rgb(246, 246, 246);
+  height:95%;
+
+}
+
+.border:hover{
+   box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+.customLine::before {
+  background: black;
+  width: 2px;
+  height: 280px;
+}
+
+.title{
+  background-color: #01495e;
+  color:white;
+  text-align: center;
+  border-radius: 1rem 1rem 0 0; 
+  padding: 10px;
+  width: 100%;
+}
+
+.customContent {
+  width: 90% !important;
+  height: 70px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+
+@media only screen and (min-width: 350px) and (max-width: 387px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 600px;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .topReduce{
+    margin-top: 15px;
+  }
+}
+
+
+@media only screen and (min-width:388px) and (max-width: 638px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 450px;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .topReduce{
+    margin-top: 15px;
+  }
+}
+
+
+@media only screen and (min-width: 639px) and (max-width: 767px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 410px;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .topReduce{
+    margin-top: 15px;
+  }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 928px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 480px;
+  }
+}
+
+
+@media only screen and (min-width: 929px) and (max-width: 1166px) {
+  .customLine::before {
+    background: black;
+    width: 2px;
+    height: 400px;
+  }
+}
+  */
+
+  /*Latest Css Changes*/
+/* .statusWrapper {
+  background: #f0f0f0;
+  padding: 10px 20px 10px 20px;
+  border-radius: 25px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+}
+
+.statusWrapper:hover{
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+} */
+ .statusWrapper {
+  background: #f0f0f0;
+  padding: 10px 20px 10px 20px;
+  border-radius: 25px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.statusWrapper:hover {
+  box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+}
+
+.title {
+  font-weight: bold;
+  width: 100%;
+  margin-bottom: 18px;
+  font-size: 15px;
+  text-align: center;
+  background-color: #28a745;
+  color: white;
+  border-radius: 25px;
+  padding: 10px 5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.trackingContainer {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 10px;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  margin-bottom: 10px;
+  transition: transform 0.3s;
+}
+
+.step:hover {
+  transform: translateX(5px);
+}
+
+.iconWrapper {
+ 
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: white;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  /* flex-shrink: 0; */
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* .iconBooked { background-color: #ff6b6b; }
+.iconPlanned { background-color: #6bc1ff; }
+.iconProduced { background-color: #6bff95; }
+.iconConverted { background-color: #ffd36b; }
+.iconDispatched { background-color: #c56bff; } */
+
+.stepContent {
+  margin-left: 35px;
+  flex: 1;
+  padding-left: 10px;
+  background: transparent;
+  border-left: 2px solid transparent;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.stepContent h5 {
+  margin: 0 0 3px 0;
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.stepContent p {
+  margin: 1.5px 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.stepContent .kgs {
+  font-weight: bold;
+  color: #000;
+}
+
+.completed {
+  font-weight: bold;
+  /* animation: blink 1.5s infinite; */
+}
+
+/* @keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0.5; }
+} */
+
+.verticalLine {
+  position: absolute;
+  left: 28px;
+  top: 56px;
+  width: 2px;
+  height: calc(100% - 30px);
+  background-color: black;
+  border-radius: 4px;
+  animation: grow 1s ease forwards;
+}
+
+@keyframes grow {
+  0% { height: 0; }
+  100% { height: calc(100% - 30px); }
+}
+
+.activeStep .iconWrapper {
+  box-shadow: 0 0 12px rgba(0,0,0,0.3);
+  transform: scale(1.2);
+}
+
+.activeStep .stepContent {
+  border-left: 2px solid #28a745;
+}

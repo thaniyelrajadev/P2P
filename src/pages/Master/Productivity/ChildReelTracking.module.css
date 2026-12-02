@@ -1,0 +1,274 @@
+.wrapper {
+    width: 100%;
+    font-family: Arial, sans-serif;
+}
+
+.tableCard {
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 18px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.heading {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #212529;
+}
+
+.searchBox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    background: #f8f9fa;
+    min-width: 240px;
+}
+
+.searchIcon {
+    color: #868e96;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.searchInput {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 13px;
+    color: #212529;
+    width: 100%;
+}
+
+.emptyState {
+    text-align: center;
+    padding: 22px 14px !important;
+    color: #868e96;
+    font-style: italic;
+}
+
+.tableResponsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.reelTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.reelTable thead {
+    background: #f8f9fa;
+}
+
+.reelTable th {
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 600;
+    color: #495057;
+    border-bottom: 1px solid #e9ecef;
+    white-space: nowrap;
+}
+
+.reelTable td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f1f3f5;
+    color: #212529;
+    white-space: nowrap;
+}
+
+.tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #eef1f4;
+    color: #495057;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.statusPill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eef1f4;
+    color: #495057;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.iconBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #ced4da;
+    background: #ffffff;
+    color: #0d6efd;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.iconBtn:hover {
+    background: #e7f1ff;
+    border-color: #0d6efd;
+}
+
+.scheduleBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    background: #0d6efd;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.scheduleBtn:hover:not(:disabled) {
+    background: #0b5ed7;
+}
+
+.scheduleBtn:disabled {
+    background: #e6f4ea;
+    color: #1e7e34;
+    cursor: default;
+}
+
+/* Tracking modal */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modalCard {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px 26px;
+    width: 340px;
+    max-width: 90vw;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.modalHeader h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #212529;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.closeBtn {
+    border: none;
+    background: transparent;
+    color: #495057;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.timelineItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #adb5bd;
+}
+
+.timelineDone {
+    color: #212529;
+}
+
+.timelineCurrent {
+    font-weight: 700;
+    color: #0d6efd;
+}
+
+.timelineIconDone {
+    color: #198754;
+    flex-shrink: 0;
+}
+
+.timelineIconPending {
+    color: #dee2e6;
+    font-size: 10px;
+    flex-shrink: 0;
+}
+.timelineHeader {
+    display: grid;
+    grid-template-columns: 1fr 90px;
+    align-items: center;
+    padding: 12px 18px;
+    background: #f4f6f9;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.timelineItem {
+    display: grid;
+    grid-template-columns: 1fr 90px;
+    align-items: center;
+    padding: 14px 18px;
+}
+
+.timelineLeft {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timelineQty {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.headerQty {
+    text-align: right;
+}
+
+.headerStatus {
+    text-align: left;
+}

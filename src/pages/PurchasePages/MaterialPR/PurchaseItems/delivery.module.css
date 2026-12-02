@@ -1,0 +1,11 @@
+.btn{
+    margin-top: 60px;
+    padding-top: 60px;
+}
+
+.btnEx{
+    margin-left: 0.2em;
+    width:max-content;
+    display: flex;
+    margin-top:10px;
+}

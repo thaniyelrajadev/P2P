@@ -1,0 +1,68 @@
+/* styles/variables.css  global tokens, resets & tiny cross-cutting utilities.
+   Import this ONCE at the app root (e.g. in index.jsx / main.jsx). Everything
+   else in the app uses CSS Modules and reads these custom properties. */
+
+:root {
+  --ink: #0E2A38;
+  --ink-2: #15394A;
+  --ink-3: #1C4A60;
+  --paper: #F5F2EA;
+  --surface: #FFFFFF;
+  --line: #DBD5C6;
+  --line-soft: #EAE5D9;
+  --text: #182226;
+  --text-soft: #5B6B72;
+  --steel: #2E7DA6;
+  --steel-dark: #1F5D80;
+
+  --age-0: #3F8F5D;
+  --age-1: #7FA23E;
+  --age-2: #C9A227;
+  --age-3: #D98A2B;
+  --age-4: #D9642B;
+  --age-5: #C43E3E;
+  --age-6: #7E1E2B;
+
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(14, 42, 56, .06), 0 8px 24px -12px rgba(14, 42, 56, .18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, rgba(14, 42, 56, .055) 1px, transparent 0);
+  background-size: 22px 22px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+a,
+button,
+[tabindex] {
+  outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--steel);
+  outline-offset: 2px;
+}

@@ -1,0 +1,48 @@
+/* Ensure the dashboard and its elements take up the full screen */
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100vh;
+    width: 100vw;
+    padding: 0;
+    margin: 0;
+    background-color: white; /* Set the background to white */
+}
+
+.chart-container {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+    flex-wrap: wrap; /* Allow wrapping */
+}
+
+.pie-chart-container,
+.bar-chart-container {
+    width: 45%;
+    max-width: 500px;
+    margin: 20px;
+    height: auto; /* Ensure it adjusts based on content */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: white; /* Set the background to white for each container */
+}
+
+.table-container {
+    width: 90%;
+    margin: 20px auto;
+}
+
+@media (min-width: 768px) {
+    .chart-container {
+        flex-direction: row;
+    }
+    .pie-chart-container,
+    .bar-chart-container {
+        height: auto; /* Adjust height as needed for larger screens */
+    }
+}

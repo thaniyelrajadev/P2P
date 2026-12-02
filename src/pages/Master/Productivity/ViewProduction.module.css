@@ -1,0 +1,366 @@
+
+.container {
+  background: #f5f7fb;
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px 24px 28px 24px;
+}
+
+/* ======================================
+   Header
+====================================== */
+
+.headerTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1976d2;
+  margin: 0 0 16px 0 !important;
+  line-height: 1.2 !important;
+}
+
+/* ======================================
+   Search Card + Batch filter
+====================================== */
+
+.searchCard {
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.searchFieldsGroup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.batchFilterField {
+  width: 200px;
+}
+
+/* ======================================
+   Batch Table
+====================================== */
+
+.tableWrapper {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+.batchTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.batchTable thead {
+  background: #1976d2;
+}
+
+.batchTable th {
+  color: #fff;
+  padding: 14px 16px;
+  font-size: 12.5px;
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.batchTable td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #eef0f3;
+  text-align: center;
+  font-size: 14px;
+  color: #333;
+}
+
+.batchTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.batchTable tbody tr:hover {
+  background: #f7fbff;
+}
+
+.batchNoCell {
+  font-weight: 700;
+  color: #1976d2;
+}
+
+/* ======================================
+   Row action menu
+====================================== */
+
+.menuIcon {
+  margin-right: 10px;
+  color: #666;
+}
+
+/* ======================================
+   Edit popup  themed dialog
+====================================== */
+
+.editDialogPaper {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.editDialogTitle {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #1976d2, #1565c0);
+  color: #fff;
+  padding: 16px 20px !important;
+}
+
+.editDialogTitleText {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.editDialogCloseBtn {
+  color: #fff !important;
+}
+
+.editDialogContent {
+  padding: 22px 24px 6px 24px !important;
+  background: #fbfcfe;
+}
+
+.editSectionLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #1976d2;
+  font-weight: 700;
+  margin: 18px 0 10px 0;
+}
+
+.editSectionLabel:first-of-type {
+  margin-top: 0;
+}
+
+.editFormGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.editField :global(.MuiOutlinedInput-root) {
+  border-radius: 8px;
+  background: #fff;
+}
+
+.editField :global(.MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline) {
+  border-color: #dde3ea;
+}
+
+.editField :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+  border-color: #1976d2;
+  border-width: 2px;
+}
+
+.editField :global(.MuiInputLabel-root.Mui-focused) {
+  color: #1976d2;
+}
+
+.editError {
+  margin: 14px 0 6px 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #fdecea;
+  color: #d32f2f;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.editDialogActions {
+  padding: 14px 24px !important;
+  border-top: 1px solid #eef0f3;
+  background: #fafbfc;
+}
+
+/* ======================================
+   Empty state
+====================================== */
+
+.emptyState {
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.emptyStateIcon {
+  font-size: 32px;
+  opacity: 0.5;
+}
+
+/* ======================================
+   Responsive Breakpoints
+====================================== */
+
+@media (max-width: 900px) {
+  .searchCard {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .searchFieldsGroup {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .batchFilterField {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 14px;
+  }
+
+  .headerTitle {
+    font-size: 19px;
+  }
+
+  .batchTable th,
+  .batchTable td {
+    font-size: 12px;
+    padding: 10px 10px;
+  }
+
+  .editFormGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .editDialogContent {
+    padding: 18px 16px 4px 16px !important;
+  }
+
+  .editDialogActions {
+    padding: 12px 16px !important;
+  }
+}
+.splitLayout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.leftPanel {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.checkboxCell {
+  width: 40px;
+  text-align: center;
+}
+
+.selectedRow {
+  background-color: #EEF4FF;
+}
+
+.proceedBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.proceedBarActions {
+  display: flex;
+  gap: 8px;
+}
+
+.selectionCount {
+  color: #555;
+}
+
+.rightPanel {
+  flex: 0 0 320px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  padding: 12px;
+  position: sticky;
+  top: 12px;
+}
+
+.rightPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.rightPanelTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.maRightList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.maRightListItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+}
+
+.maRightListMaNo {
+  font-weight: 600;
+}
+
+.maRightListMeta {
+  color: #777;
+  font-size: 12px;
+}
+
+.maRightListActions {
+  display: flex;
+  gap: 2px;
+}
+
+.maListItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 4px;
+}

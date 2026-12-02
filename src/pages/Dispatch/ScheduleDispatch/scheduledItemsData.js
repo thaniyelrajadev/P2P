@@ -1,0 +1,70 @@
+// scheduledItemsData.js  replace file
+
+// Static data for the "Scheduled Items" view.
+// Kept separate from invoiceStaticData.js since this view has its own
+// source of truth (already-scheduled dispatch items) and its own shape
+// (no approved/scheduled action flags needed here - it's view only).
+export const scheduledItemsData = [
+  {
+    poNumber: "SVPC-880/25-26",
+    orderDate: "2025-12-11",
+    orderId: "DP-12/25-0366",
+    customer: "North Paper Co",
+    product: "Duplex Board Nano Regular",
+    isSaved: true,
+    gsm: 260,
+    modeOfPacking: "Sheet",
+    uom: "CM",
+    sizeA1: 82,
+    sizeB1: 64,
+    fgStockQty: 4300,
+    fgStockReorderLevel: 1000,
+    dispatchDate: "2025-12-18",
+  },
+  {
+    poNumber: "SVPC-311/25-26",
+    orderDate: "2025-12-12",
+    orderId: "DP-12/25-0455",
+    customer: "North Paper Co",
+    product: "Astral Lite",
+    gsm: 270,
+    modeOfPacking: "Reel",
+    uom: "CM",
+    sizeA1: 94.5,
+    sizeB1: 0,
+    fgStockQty: 4750,
+    fgStockReorderLevel: 1200,
+    dispatchDate: "2025-12-19",
+  },
+  {
+    poNumber: "SVPC-877/25-26",
+    orderDate: "2025-12-10",
+    orderId: "DP-12/25-0324",
+    customer: "Global Papers",
+    product: "Duplex Board Nano Regular",
+    gsm: 260,
+    modeOfPacking: "Reel",
+    uom: "CM",
+    sizeA1: 94.5,
+    sizeB1: 0,
+    fgStockQty: 620,
+    fgStockReorderLevel: 800,
+    dispatchDate: "2025-12-15",
+  },
+  {
+    poNumber: "SVPC-894/25-26",
+    orderDate: "2025-12-12",
+    orderId: "DP-12/25-0467",
+    customer: "City Print House",
+    product: "Duplex Board Nano Deluxe",
+    gsm: 320,
+    modeOfPacking: "Sheet",
+    uom: "CM",
+    sizeA1: 88,
+    sizeB1: 67,
+    fgStockQty: 2600,
+    fgStockReorderLevel: 1000,
+    dispatchDate: "2025-12-20",
+  },
+];
+export default scheduledItemsData;

@@ -1,0 +1,29 @@
+.filterContainer {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 1rem;
+  position: relative;
+  right: 26px;
+  bottom: 7px;
+}
+
+.customDatepicker {
+  padding: 8px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 14px;
+  min-width: 160px;
+  height: 38px;
+}
+
+.selectWrapper {
+  min-width: 180px;
+}
+
+.highZIndex {
+  z-index: 9999 !important;
+}
+
+

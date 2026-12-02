@@ -1,0 +1,15 @@
+.container{
+    width:100%;
+    padding-right: 0em;
+    margin: 0em 0em 1em 0em;
+    padding: 0em 0em 1em 0em;
+    display: inline-block;
+  }
+  .btn{
+    
+    width:max-content;
+    display: flex;
+    margin-top:10px;
+    margin-bottom:10px;
+    margin-left: .1rem;
+  }

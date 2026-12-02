@@ -1,0 +1,384 @@
+.gt-container {
+  width: 100%;
+  background-color: #f5f7fa;
+  padding: 20px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  min-height: 100vh;
+  position: relative;
+}
+
+.gt-header {
+  margin-bottom: 20px;
+}
+
+.gt-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f4c89;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.5px;
+}
+
+.gt-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.gt-table-wrapper {
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.gt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 1200px;
+}
+
+.gt-table-head {
+  background-color: #1a3a52;
+  color: #ffffff;
+  position: sticky;
+  top: 0;
+}
+
+.gt-th {
+  padding: 16px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  border-right: 1px solid #0f4c89;
+}
+
+.gt-tr {
+  border-bottom: 1px solid #e5e7eb;
+  transition: background-color 0.4s ease;
+}
+
+.gt-tr:hover {
+  background-color: #f9fafb;
+}
+
+.gt-tr-flash {
+  background-color: #ecfdf5;
+}
+
+.gt-td {
+  padding: 14px 12px;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.gt-td-strong {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.gt-ref-badge {
+  background-color: #fef9c3;
+  color: #713f12;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.gt-act-wgt {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 4px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.gt-status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #c6f6d5;
+  color: #22543d;
+  border: 1px solid #9ae6b4;
+}
+
+.gt-action-cell {
+  text-align: center;
+}
+
+.gt-transfer-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  background-color: #10b981;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.gt-transfer-btn:hover {
+  background-color: #0ea271;
+  transform: translateY(-1px);
+}
+/* ================= Popup ================= */
+
+.gt-popup-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+    animation:fadeIn .25s ease;
+}
+
+.gt-popup{
+    width:760px;
+    max-width:92%;
+    max-height:88vh;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+    animation:popupScale .28s ease;
+}
+
+.gt-popup-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding:18px 22px;
+    border-bottom:1px solid #e5e7eb;
+    background:#f8fafc;
+}
+
+.gt-popup-title{
+    margin:0;
+    font-size:20px;
+    font-weight:700;
+    color:#1f2937;
+}
+
+.gt-popup-subtitle{
+    margin-top:5px;
+    font-size:13px;
+    color:#6b7280;
+}
+
+.gt-popup-close{
+    width:36px;
+    height:36px;
+    border:none;
+    background:#eef2f7;
+    border-radius:8px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.25s;
+    font-size:16px;
+}
+
+.gt-popup-close:hover{
+    background:#e5e7eb;
+}
+
+.gt-popup-body{
+    padding:20px;
+    max-height:70vh;
+    overflow:auto;
+}
+
+.gt-order-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    gap:14px;
+}
+
+.gt-order-card{
+    width:100%;
+    text-align:left;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    background:#fff;
+    padding:14px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.gt-order-card:hover{
+    border-color:#10b981;
+    transform:translateY(-3px);
+    box-shadow:0 8px 22px rgba(16,185,129,.18);
+}
+
+.gt-order-select{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-top:10px;
+    color:#10b981;
+    font-weight:600;
+    font-size:13px;
+}
+
+@keyframes popupScale{
+
+    from{
+        transform:scale(.85);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+.gt-current-card {
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+}
+
+.gt-current-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #1e40af;
+}
+
+.gt-current-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.gt-current-product {
+  font-weight: 700;
+  color: #1e3a8a;
+  font-size: 15px;
+}
+
+.gt-current-gsm {
+  font-size: 13px;
+  color: #1e40af;
+  font-weight: 600;
+}
+
+.gt-list-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
+}
+
+.gt-empty-state {
+  padding: 30px 10px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 13px;
+  border: 1px dashed #e5e7eb;
+  border-radius: 8px;
+}
+
+.gt-order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gt-order-card {
+  text-align: left;
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.18s ease;
+  position: relative;
+}
+
+.gt-order-card:hover {
+  border-color: #10b981;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.15);
+  transform: translateY(-1px);
+}
+
+.gt-order-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.gt-order-product {
+  font-weight: 700;
+  color: #1f2937;
+  font-size: 14px;
+}
+
+.gt-order-gsm {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f4c89;
+  background-color: #dbeafe;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.gt-order-card-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: #6b7280;
+  flex-wrap: wrap;
+}
+
+.gt-order-select {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #10b981;
+  margin-top: 8px;
+}
+
+.gt-order-card:hover .gt-order-select {
+  display: inline-flex;
+}

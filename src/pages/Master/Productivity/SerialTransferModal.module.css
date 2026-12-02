@@ -1,0 +1,570 @@
+/* ===================== Overlay & Modal Shell ===================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+  z-index: 2000;
+}
+
+.modal {
+  width: 1280px;
+  max-width: 96vw;
+  height: 82vh;
+  max-height: 88vh;
+  min-height: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 1;
+}
+
+/* ===================== Header ===================== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  flex: 0 0 auto;
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.closeIcon {
+  color: #64748b;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 6px;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.closeIcon:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* ===================== Body / Panels ===================== */
+.body {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  padding: 20px 24px;
+  background: #f8fafc;
+
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+
+  /* The lists scroll, not the entire modal body */
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.panel {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.panelHeader {
+  flex: 0 0 auto;
+  padding: 12px 16px;
+  background: #eff6ff;
+  border-bottom: 1px solid #dbeafe;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+/* ===================== Search Box ===================== */
+.searchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 12px;
+  margin: 10px 12px 6px;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+
+  flex: 0 0 auto;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.searchBox input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.searchBox input[type="text"]::placeholder {
+  color: #94a3b8;
+}
+
+.searchIcon {
+  color: #2563eb;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+/* ===================== Available Batch Filters ===================== */
+/* These rules also apply to the inline-styled filter container. */
+.panel > div[style*="flex-direction: column"] {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+/* ===================== Batch Lists ===================== */
+.list {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+
+  /* Remove fixed height limits so the list uses all remaining space */
+  height: 0;
+  max-height: none;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 4px 8px 12px;
+  scrollbar-gutter: stable;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+
+/* Visible scrollbar for long batch lists */
+.list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.list::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 6px;
+}
+
+.list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 6px;
+  border: 2px solid #f1f5f9;
+}
+
+.list::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Firefox */
+.list {
+  scrollbar-width: auto;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+/* ===================== Individual Batch Row ===================== */
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 9px 10px;
+  border-radius: 6px;
+
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1e293b;
+
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.item span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.item:hover {
+  background: #f1f5f9;
+}
+
+.item input[type="checkbox"] {
+  accent-color: #2563eb;
+  width: 16px;
+  height: 16px;
+
+  margin-top: 3px;
+  flex: 0 0 16px;
+
+  cursor: pointer;
+}
+
+.checked {
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.checked:hover {
+  background: #bfdbfe;
+}
+
+/* ===================== Middle Transfer Controls ===================== */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 0 4px;
+  flex: 0 0 42px;
+  min-height: 0;
+}
+
+.controls button {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+  border: 1px solid #93c5fd;
+
+  background: #ffffff;
+  color: #2563eb;
+
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.controls button:hover:not(:disabled) {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.controls button:disabled {
+  border-color: #e2e8f0;
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* ===================== Footer ===================== */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+
+  padding: 16px 24px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+
+.cancelBtn {
+  padding: 10px 20px;
+  border-radius: 8px;
+
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: background 0.15s ease;
+}
+
+.cancelBtn:hover {
+  background: #f1f5f9;
+}
+
+.applyBtn {
+  padding: 10px 22px;
+  border-radius: 8px;
+
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: background 0.15s ease;
+}
+
+.applyBtn:hover {
+  background: #1d4ed8;
+}
+
+/* ===================== Smaller Desktop / Laptop ===================== */
+@media (max-width: 1000px) {
+  .modal {
+    width: 96vw;
+    height: 84vh;
+  }
+
+  .body {
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .controls {
+    flex-basis: 34px;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .controls button {
+    width: 32px;
+    height: 34px;
+  }
+
+  .item {
+    font-size: 13px;
+  }
+}
+
+/* ===================== Mobile ===================== */
+@media (max-width: 600px) {
+  .overlay {
+    padding: 6px;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    height: 94vh;
+    max-height: 94vh;
+    border-radius: 9px;
+  }
+
+  .header {
+    padding: 12px 14px;
+  }
+
+  .header h3 {
+    font-size: 17px;
+  }
+
+  .body {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .panelHeader {
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+
+  .searchBox {
+    margin: 8px 6px 4px;
+    padding: 8px 6px;
+    gap: 5px;
+  }
+
+  .searchBox input[type="text"] {
+    font-size: 12px;
+  }
+
+  .item {
+    gap: 6px;
+    padding: 8px 5px;
+    font-size: 11px;
+  }
+
+  .item input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    flex-basis: 14px;
+  }
+
+  .controls {
+    flex-basis: 26px;
+    gap: 6px;
+  }
+
+  .controls button {
+    width: 26px;
+    height: 30px;
+    font-size: 11px;
+  }
+
+  .footer {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .cancelBtn,
+  .applyBtn {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+}
+
+/* ===================== Filter Toggle ===================== */
+.filterToggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  padding: 8px 12px;
+  flex: 0 0 auto;
+  min-width: 0;
+
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.filterTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.filterToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 6px 10px;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+
+  background: #eff6ff;
+  color: #1d4ed8;
+
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition: background 0.15s ease;
+}
+
+.filterToggleBtn:hover {
+  background: #dbeafe;
+}
+
+/* ===================== Expandable Filter Section ===================== */
+.filterSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 10px 12px;
+  flex: 0 0 auto;
+  min-width: 0;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-sizing: border-box;
+}
+
+.filterField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.filterLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.filterSelect {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+
+  color: #0f172a;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.filterSelect:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.12);
+}
+
+.filterSearchButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  width: 100%;
+  padding: 9px 12px;
+
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filterSearchButton:hover {
+  background: #1d4ed8;
+}

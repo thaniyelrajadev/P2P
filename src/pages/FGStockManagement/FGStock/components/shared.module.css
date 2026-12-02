@@ -1,0 +1,141 @@
+/* components/shared.module.css — small cell/chip styles reused across
+   RackTable, InlineDetailTable, CheckoutPage, DispatchPage & GsmBoxGrid */
+
+.prodCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prodSwatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.prodName {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prodMeta {
+  font-size: 11px;
+  color: var(--text-soft);
+  margin-top: 1px;
+}
+
+.cellval {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.rackTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 8px;
+  border: 1.5px dashed var(--steel-dark);
+  border-radius: 7px;
+  background: #EAF3F8;
+}
+
+.rackTag svg {
+  width: 13px;
+  height: 13px;
+  color: var(--steel-dark);
+  flex-shrink: 0;
+}
+
+.rackTag b {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  letter-spacing: .02em;
+}
+
+.rackTagClickable {
+  cursor: pointer;
+  transition: border-color .12s ease, background .12s ease;
+}
+
+.rackTagClickable:hover {
+  border-color: var(--steel);
+  background: #DDEEF5;
+}
+
+.custChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.custChip svg {
+  width: 12px;
+  height: 12px;
+}
+
+.badgeOrder {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  letter-spacing: .02em;
+}
+
+.badgeLocal {
+  background: #E6F0E9;
+  color: #2C6B41;
+}
+
+.badgeExport {
+  background: #E9EFF7;
+  color: #2A4E86;
+}
+
+.badgeBulk {
+  background: #F6EEE0;
+  color: #8A5A16;
+}
+
+.badgeReplacement {
+  background: #F3E8F2;
+  color: #7A2E72;
+}
+
+.checkoutBtn {
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--steel-dark);
+  border: 1px solid var(--steel-dark);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .12s ease;
+}
+
+.checkoutBtn:hover {
+  background: var(--ink-3);
+}
+
+.checkoutBtnOrder {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.checkoutBtnOrder:hover {
+  background: var(--ink-3);
+}
