@@ -1,9 +1,4 @@
-import React, {
-  useState,
-  useEffect,
-  useCallback,
-  useRef,
-} from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { createPortal } from "react-dom";
 import classes from "./ReassignRejectedJumbo.module.css";
 import { useForm, Controller } from "react-hook-form";
@@ -222,8 +217,7 @@ const ReassignRejectedJumbo = () => {
   // ACTUAL WEIGHT STATES
   // ============================================================
 
-  const [editingWeightJumboId, setEditingWeightJumboId] =
-    useState(null);
+  const [editingWeightJumboId, setEditingWeightJumboId] = useState(null);
 
   const [weightInput, setWeightInput] = useState("");
   const [weightSaving, setWeightSaving] = useState(false);
@@ -231,8 +225,6 @@ const ReassignRejectedJumbo = () => {
   // ============================================================
   // ROLL ITEM WEIGHT STATES
   // ============================================================
-
-  
 
   // ============================================================
   // FILTER STATES
@@ -278,10 +270,7 @@ const ReassignRejectedJumbo = () => {
     register: registerStatus,
     handleSubmit: handleSubmitStatus,
     control: statusControl,
-    formState: {
-      isSubmitting: isStatusSubmitting,
-      errors: statusErrors,
-    },
+    formState: { isSubmitting: isStatusSubmitting, errors: statusErrors },
   } = useForm({
     defaultValues: {
       jumboId: null,
@@ -294,7 +283,6 @@ const ReassignRejectedJumbo = () => {
   // FORM: ROLL WEIGHT
   // ============================================================
 
-  
   // ============================================================
   // FORM: DEFECT
   // ============================================================
@@ -305,10 +293,7 @@ const ReassignRejectedJumbo = () => {
     reset: resetDefectForm,
     setValue: setDefectValue,
     watch: watchDefect,
-    formState: {
-      errors: defectErrors,
-      isSubmitting: isDefectSubmitting,
-    },
+    formState: { errors: defectErrors, isSubmitting: isDefectSubmitting },
   } = useForm({
     defaultValues: {
       defectLengthId: null,
@@ -329,7 +314,6 @@ const ReassignRejectedJumbo = () => {
 
   const editingDefectId = watchDefect("defectLengthId");
 
- 
   // ============================================================
   // CLICK OUTSIDE: FILTER POPUP
   // ============================================================
@@ -359,10 +343,7 @@ const ReassignRejectedJumbo = () => {
     if (!activeMenuItem) return;
 
     const handleOutsideClick = (e) => {
-      if (
-        menuRef.current &&
-        !menuRef.current.contains(e.target)
-      ) {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
         setActiveMenuItem(null);
       }
     };
@@ -394,8 +375,7 @@ const ReassignRejectedJumbo = () => {
     const getItemKey = (i) => i?.jumboId ?? i?.rollNo;
 
     setActiveMenuItem((prev) => {
-      const isSame =
-        prev && getItemKey(prev) === getItemKey(item);
+      const isSame = prev && getItemKey(prev) === getItemKey(item);
 
       if (isSame) return null;
 
@@ -449,12 +429,9 @@ const ReassignRejectedJumbo = () => {
 
   const fetchStatusOptions = useCallback(async () => {
     try {
-      const res = await post(
-        "/statusMaster/loadOptionsActive",
-        {
-          statusType: "comApp",
-        }
-      );
+      const res = await post("/statusMaster/loadOptionsActive", {
+        statusType: "comApp",
+      });
 
       if (Array.isArray(res)) {
         setStatusOptions(res);
@@ -473,47 +450,36 @@ const ReassignRejectedJumbo = () => {
   // ROLL WEIGHT: FETCH PRODUCT OPTIONS
   // ============================================================
 
- 
   // ============================================================
   // ROLL WEIGHT: OPEN POPUP
   // ============================================================
 
   const handleOpenWeightPopup = (item) => {
     if (!item || !item.jumboId) return;
-  
+
     setCurrentJumbo(item);
     setIsWeightOpen(true);
   };
-  
+
   // ============================================================
   // FILTERED JUMBO ROLLS
   // ============================================================
 
   const filteredProductionLogs = React.useMemo(() => {
-    const {
-      rollNo,
-      fromDate,
-      toDate,
-    } = appliedFilters;
+    const { rollNo, fromDate, toDate } = appliedFilters;
 
     return productionLogs.filter((item) => {
       const itemRollNo = String(
-        item.jumboNumber || item.rollNo || ""
+        item.jumboNumber || item.rollNo || "",
       ).toLowerCase();
 
-      const rollMatch =
-        !rollNo ||
-        itemRollNo.includes(rollNo.toLowerCase());
+      const rollMatch = !rollNo || itemRollNo.includes(rollNo.toLowerCase());
 
       const itemDate = getJumboDate(item);
 
-      const fromMatch =
-        !fromDate ||
-        (itemDate && itemDate >= fromDate);
+      const fromMatch = !fromDate || (itemDate && itemDate >= fromDate);
 
-      const toMatch =
-        !toDate ||
-        (itemDate && itemDate <= toDate);
+      const toMatch = !toDate || (itemDate && itemDate <= toDate);
 
       return rollMatch && fromMatch && toMatch;
     });
@@ -565,10 +531,7 @@ const ReassignRejectedJumbo = () => {
         defectReason: formData.defectReason || "",
       };
 
-      const res = await post(
-        "/jumbo/update-status",
-        payload
-      );
+      const res = await post("/jumbo/update-status", payload);
 
       if (response.ok || res !== undefined) {
         setIsStatusOpen(false);
@@ -588,11 +551,7 @@ const ReassignRejectedJumbo = () => {
 
     const currentWeight = getJumboActualWeight(item);
 
-    setWeightInput(
-      currentWeight != null
-        ? String(currentWeight)
-        : ""
-    );
+    setWeightInput(currentWeight != null ? String(currentWeight) : "");
   };
 
   // ============================================================
@@ -604,10 +563,7 @@ const ReassignRejectedJumbo = () => {
 
     const enteredWeight = Number(weightInput);
 
-    if (
-      !Number.isFinite(enteredWeight) ||
-      enteredWeight < 0
-    ) {
+    if (!Number.isFinite(enteredWeight) || enteredWeight < 0) {
       alert("Please enter a valid actual weight.");
       return;
     }
@@ -620,10 +576,7 @@ const ReassignRejectedJumbo = () => {
         actWeightMt: enteredWeight,
       };
 
-      const res = await post(
-        "/jumbo/update-actual-weight",
-        payload
-      );
+      const res = await post("/jumbo/update-actual-weight", payload);
 
       if (response.ok || res !== undefined) {
         setProductionLogs((prev) =>
@@ -633,8 +586,8 @@ const ReassignRejectedJumbo = () => {
                   ...row,
                   actWeightMt: enteredWeight,
                 }
-              : row
-          )
+              : row,
+          ),
         );
 
         setEditingWeightJumboId(null);
@@ -656,7 +609,7 @@ const ReassignRejectedJumbo = () => {
 
     try {
       const res = await get(
-        `/rolldefects/by-jumbo/${jumboId}?_t=${new Date().getTime()}`
+        `/rolldefects/by-jumbo/${jumboId}?_t=${new Date().getTime()}`,
       );
 
       if (Array.isArray(res)) {
@@ -677,9 +630,7 @@ const ReassignRejectedJumbo = () => {
   // ============================================================
 
   const handleBookRoll = async (item) => {
-    const confirmed = window.confirm(
-      "Do you want to book the roll?"
-    );
+    const confirmed = window.confirm("Do you want to book the roll?");
 
     if (!confirmed) return;
 
@@ -688,10 +639,7 @@ const ReassignRejectedJumbo = () => {
         jumboId: item.jumboId,
       };
 
-      const res = await post(
-        "/jumbo/book-roll",
-        payload
-      );
+      const res = await post("/jumbo/book-roll", payload);
 
       if (response.ok || res !== undefined) {
         await fetchJumboRolls();
@@ -737,42 +685,34 @@ const ReassignRejectedJumbo = () => {
         endLength: Number(formData.endLength),
 
         calWeight:
-          formData.calWeight !== "" &&
-          formData.calWeight != null
+          formData.calWeight !== "" && formData.calWeight != null
             ? Number(formData.calWeight)
             : null,
 
         avgGsm:
-          formData.avgGsm !== "" &&
-          formData.avgGsm != null
+          formData.avgGsm !== "" && formData.avgGsm != null
             ? Number(formData.avgGsm)
             : null,
 
         avgCaliper:
-          formData.avgCaliper !== "" &&
-          formData.avgCaliper != null
+          formData.avgCaliper !== "" && formData.avgCaliper != null
             ? Number(formData.avgCaliper)
             : null,
 
         brightness:
-          formData.brightness !== "" &&
-          formData.brightness != null
+          formData.brightness !== "" && formData.brightness != null
             ? Number(formData.brightness)
             : null,
 
         noOfHole:
-          formData.noOfHole !== "" &&
-          formData.noOfHole != null
+          formData.noOfHole !== "" && formData.noOfHole != null
             ? Number(formData.noOfHole)
             : null,
 
         remarks: formData.remarks || "",
       };
 
-      const res = await post(
-        "/rolldefects/save",
-        payload
-      );
+      const res = await post("/rolldefects/save", payload);
 
       if (response.ok || res !== undefined) {
         resetDefectForm({
@@ -800,27 +740,15 @@ const ReassignRejectedJumbo = () => {
   // ============================================================
 
   const handleEditDefect = (entry) => {
-    setDefectValue(
-      "defectLengthId",
-      entry.defectLengthId
-    );
+    setDefectValue("defectLengthId", entry.defectLengthId);
 
     setDefectValue("jumboId", entry.jumboId);
 
-    setDefectValue(
-      "startLength",
-      entry.startLength ?? ""
-    );
+    setDefectValue("startLength", entry.startLength ?? "");
 
-    setDefectValue(
-      "endLength",
-      entry.endLength ?? ""
-    );
+    setDefectValue("endLength", entry.endLength ?? "");
 
-    setDefectValue(
-      "calWeight",
-      entry.calWeight ?? entry.actualWeight ?? ""
-    );
+    setDefectValue("calWeight", entry.calWeight ?? entry.actualWeight ?? "");
 
     setDefectValue("avgGsm", entry.avgGsm ?? "");
     setDefectValue("avgCaliper", entry.avgCaliper ?? "");
@@ -836,10 +764,7 @@ const ReassignRejectedJumbo = () => {
 
   const handleDeleteDefect = async (defectLengthId) => {
     try {
-      const res = await post(
-        `/rolldefects/delete/${defectLengthId}`,
-        {}
-      );
+      const res = await post(`/rolldefects/delete/${defectLengthId}`, {});
 
       if (response.ok || res !== undefined) {
         if (editingDefectId === defectLengthId) {
@@ -870,20 +795,11 @@ const ReassignRejectedJumbo = () => {
 
   const getRollStickerData = (item) => {
     const firstItem =
-      Array.isArray(item?.items) && item.items.length > 0
-        ? item.items[0]
-        : {};
+      Array.isArray(item?.items) && item.items.length > 0 ? item.items[0] : {};
 
-    const rollNo =
-      item?.jumboNumber ||
-      item?.rollNo ||
-      "-";
+    const rollNo = item?.jumboNumber || item?.rollNo || "-";
 
-    const lotNo =
-      item?.batchNo ||
-      item?.lotNo ||
-      firstItem?.batchNo ||
-      "-";
+    const lotNo = item?.batchNo || item?.lotNo || firstItem?.batchNo || "-";
 
     const date = item?.jumboDate
       ? String(item.jumboDate).substring(0, 10)
@@ -927,10 +843,7 @@ const ReassignRejectedJumbo = () => {
 
     const stickerData = getRollStickerData(item);
 
-    if (
-      !stickerData.parentRollNo ||
-      stickerData.parentRollNo === "-"
-    ) {
+    if (!stickerData.parentRollNo || stickerData.parentRollNo === "-") {
       alert("Roll number is not available.");
       return;
     }
@@ -946,10 +859,7 @@ const ReassignRejectedJumbo = () => {
       try {
         printRollSticker(rollStickerRef.current);
       } catch (error) {
-        console.error(
-          "Failed to print Roll Sticker:",
-          error
-        );
+        console.error("Failed to print Roll Sticker:", error);
       } finally {
         setRollStickerData(null);
       }
@@ -1011,9 +921,7 @@ const ReassignRejectedJumbo = () => {
     {
       key: "shift",
       label: "Shift",
-      render: (item) => (
-        <strong>{item.shift || "A"}</strong>
-      ),
+      render: (item) => <strong>{item.shift || "A"}</strong>,
     },
 
     {
@@ -1048,9 +956,7 @@ const ReassignRejectedJumbo = () => {
               min="0"
               autoFocus
               value={weightInput}
-              onChange={(e) =>
-                setWeightInput(e.target.value)
-              }
+              onChange={(e) => setWeightInput(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
                   e.preventDefault();
@@ -1069,10 +975,7 @@ const ReassignRejectedJumbo = () => {
 
             <button
               type="button"
-              disabled={
-                weightSaving ||
-                weightInput === ""
-              }
+              disabled={weightSaving || weightInput === ""}
               onClick={() => handleSaveWeight(item)}
               title="Enter"
               style={{
@@ -1103,15 +1006,10 @@ const ReassignRejectedJumbo = () => {
               padding: "2px 6px",
               borderRadius: "4px",
               border: "1px dashed #ccc",
-              color:
-                actualWeight != null
-                  ? "inherit"
-                  : "#999",
+              color: actualWeight != null ? "inherit" : "#999",
             }}
           >
-            {actualWeight != null
-              ? actualWeight
-              : "Click to enter"}
+            {actualWeight != null ? actualWeight : "Click to enter"}
           </span>
         );
       },
@@ -1133,8 +1031,7 @@ const ReassignRejectedJumbo = () => {
       key: "status",
       label: "Status",
       render: (item) => {
-        const canBookRoll =
-          Number(item.isAllBatchAccessible) === 1;
+        const canBookRoll = Number(item.isAllBatchAccessible) === 1;
 
         return (
           <span
@@ -1163,7 +1060,7 @@ const ReassignRejectedJumbo = () => {
             // }}
 
             style={{
-              cursor:  "pointer",
+              cursor: "pointer",
               opacity: 1,
             }}
             title={
@@ -1172,9 +1069,7 @@ const ReassignRejectedJumbo = () => {
                 : "Booking disabled: one or more batches are not scheduled"
             }
           >
-            {item.statusMaster?.statusName ||
-              item.status ||
-              "OPEN"}
+            {item.statusMaster?.statusName || item.status || "OPEN"}
           </span>
         );
       },
@@ -1195,9 +1090,7 @@ const ReassignRejectedJumbo = () => {
         <button
           type="button"
           className={classes["dot-menu-btn"] || ""}
-          onClick={(e) =>
-            handleToggleActionMenu(e, item)
-          }
+          onClick={(e) => handleToggleActionMenu(e, item)}
           title="Actions"
           style={{
             background: "none",
@@ -1276,9 +1169,7 @@ const ReassignRejectedJumbo = () => {
             type="button"
             className={`${classes["icon-btn"]} ${classes["danger"]}`}
             title="Delete"
-            onClick={() =>
-              handleDeleteDefect(entry.defectLengthId)
-            }
+            onClick={() => handleDeleteDefect(entry.defectLengthId)}
           >
             <FiTrash />
           </button>
@@ -1287,12 +1178,9 @@ const ReassignRejectedJumbo = () => {
     },
   ];
 
-
   return (
     <div className={classes["jumbo-dashboard"]}>
-      <div
-        className={`${classes["master-panel"]} ${classes["panel-full"]}`}
-      >
+      <div className={`${classes["master-panel"]} ${classes["panel-full"]}`}>
         {/* ======================================================
             HEADER
         ====================================================== */}
@@ -1311,20 +1199,11 @@ const ReassignRejectedJumbo = () => {
 
           {/* FILTER BUTTON */}
 
-          <div
-            ref={filterPopupRef}
-            style={{ position: "relative" }}
-          >
+          <div ref={filterPopupRef} style={{ position: "relative" }}>
             <button
               type="button"
-              onClick={() =>
-                setIsFilterOpen((prev) => !prev)
-              }
-              title={
-                isFilterOpen
-                  ? "Hide filters"
-                  : "Show filters"
-              }
+              onClick={() => setIsFilterOpen((prev) => !prev)}
+              title={isFilterOpen ? "Hide filters" : "Show filters"}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -1333,12 +1212,8 @@ const ReassignRejectedJumbo = () => {
                 height: "36px",
                 border: "1px solid #dee2e6",
                 borderRadius: "6px",
-                background: isFilterOpen
-                  ? "#e7f1ff"
-                  : "#fff",
-                color: isFilterOpen
-                  ? "#0d6efd"
-                  : "#495057",
+                background: isFilterOpen ? "#e7f1ff" : "#fff",
+                color: isFilterOpen ? "#0d6efd" : "#495057",
                 cursor: "pointer",
               }}
             >
@@ -1360,8 +1235,7 @@ const ReassignRejectedJumbo = () => {
                   border: "1px solid #dee2e6",
                   borderRadius: "8px",
                   background: "#fff",
-                  boxShadow:
-                    "0 10px 28px rgba(0, 0, 0, 0.16)",
+                  boxShadow: "0 10px 28px rgba(0, 0, 0, 0.16)",
                   display: "flex",
                   flexDirection: "column",
                   gap: "12px",
@@ -1387,9 +1261,7 @@ const ReassignRejectedJumbo = () => {
                     type="text"
                     placeholder="Search Roll No"
                     value={rollNoFilter}
-                    onChange={(e) =>
-                      setRollNoFilter(e.target.value)
-                    }
+                    onChange={(e) => setRollNoFilter(e.target.value)}
                     style={{
                       padding: "8px 10px",
                       borderRadius: "4px",
@@ -1418,9 +1290,7 @@ const ReassignRejectedJumbo = () => {
                   <input
                     type="date"
                     value={fromDateFilter}
-                    onChange={(e) =>
-                      setFromDateFilter(e.target.value)
-                    }
+                    onChange={(e) => setFromDateFilter(e.target.value)}
                     style={{
                       padding: "8px 10px",
                       borderRadius: "4px",
@@ -1449,9 +1319,7 @@ const ReassignRejectedJumbo = () => {
                   <input
                     type="date"
                     value={toDateFilter}
-                    onChange={(e) =>
-                      setToDateFilter(e.target.value)
-                    }
+                    onChange={(e) => setToDateFilter(e.target.value)}
                     style={{
                       padding: "8px 10px",
                       borderRadius: "4px",
@@ -1507,11 +1375,12 @@ const ReassignRejectedJumbo = () => {
         ====================================================== */}
 
         <DataTable
-          columns={mainColumns}
+          columns={mainColumns.filter(
+            (c) => !["batchNo", "startTime", "endTime"].includes(c.key),
+          )}
+          // columns={mainColumns}
           data={filteredProductionLogs}
-          rowKey={(item) =>
-            item.jumboId || item.jumboNumber
-          }
+          rowKey={(item) => item.jumboId || item.jumboNumber}
           emptyMessage={
             productionLogs.length === 0
               ? "No Jumbo Rolls found."
@@ -1568,8 +1437,7 @@ const ReassignRejectedJumbo = () => {
               background: "#fff",
               border: "1px solid #e0e0e0",
               borderRadius: 8,
-              boxShadow:
-                "0 4px 14px rgba(0,0,0,0.12)",
+              boxShadow: "0 4px 14px rgba(0,0,0,0.12)",
               minWidth: 190,
               overflow: "hidden",
             }}
@@ -1630,7 +1498,7 @@ const ReassignRejectedJumbo = () => {
               );
             })()}
           </div>,
-          document.body
+          document.body,
         )}
 
       {/* ======================================================
@@ -1650,8 +1518,7 @@ const ReassignRejectedJumbo = () => {
             <div className={classes["popup-header"]}>
               <strong>
                 Update Status {" "}
-                {currentJumbo?.jumboNumber ||
-                  currentJumbo?.rollNo}
+                {currentJumbo?.jumboNumber || currentJumbo?.rollNo}
               </strong>
 
               <button
@@ -1674,15 +1541,10 @@ const ReassignRejectedJumbo = () => {
                 onSubmit={handleSubmitStatus(onSaveStatus)}
                 className={classes["status-form"]}
               >
-                <input
-                  type="hidden"
-                  {...registerStatus("jumboId")}
-                />
+                <input type="hidden" {...registerStatus("jumboId")} />
 
                 <div className={classes["form-group"]}>
-                  <label className={classes["form-label"]}>
-                    Status
-                  </label>
+                  <label className={classes["form-label"]}>Status</label>
 
                   <Controller
                     name="rollStatusId"
@@ -1696,15 +1558,10 @@ const ReassignRejectedJumbo = () => {
                         value={field.value ?? ""}
                         className={classes["form-select"]}
                       >
-                        <option value="">
-                          Select Status
-                        </option>
+                        <option value="">Select Status</option>
 
                         {statusOptions.map((st) => (
-                          <option
-                            key={st.value}
-                            value={String(st.value)}
-                          >
+                          <option key={st.value} value={String(st.value)}>
                             {st.label}
                           </option>
                         ))}
@@ -1720,9 +1577,7 @@ const ReassignRejectedJumbo = () => {
                 </div>
 
                 <div className={classes["form-group"]}>
-                  <label className={classes["form-label"]}>
-                    Defect Reason
-                  </label>
+                  <label className={classes["form-label"]}>Defect Reason</label>
 
                   <textarea
                     rows={3}
@@ -1746,9 +1601,7 @@ const ReassignRejectedJumbo = () => {
                     disabled={isStatusSubmitting}
                     className={classes["btn-save"]}
                   >
-                    {isStatusSubmitting
-                      ? "Saving..."
-                      : "Save Changes"}
+                    {isStatusSubmitting ? "Saving..." : "Save Changes"}
                   </button>
                 </div>
               </form>
@@ -1771,15 +1624,12 @@ const ReassignRejectedJumbo = () => {
           WEIGHT POPUP
       ====================================================== */}
 
-     
-
-<RollWeightPopup
-  isOpen={isWeightOpen}
-  onClose={() => setIsWeightOpen(false)}
-  currentJumbo={currentJumbo}
-  onChanged={fetchJumboRolls}
-/>
-      
+      <RollWeightPopup
+        isOpen={isWeightOpen}
+        onClose={() => setIsWeightOpen(false)}
+        currentJumbo={currentJumbo}
+        onChanged={fetchJumboRolls}
+      />
     </div>
   );
 };

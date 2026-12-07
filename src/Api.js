@@ -1,11 +1,16 @@
 export const appType = "DigitalFactory"; //  DigitalFactory or "CustomerPortal"
-export const deployment = "TEST";        //  PROD | TEST | DEV | LOCAL
+export const deployment = "LOCAL"; //  PROD | TEST | DEV | LOCAL
 // Test Code 25
 const configs = {
   DigitalFactory: {
+    // PROD: {
+    //   api: "/PlanToProc",
+    //   ui: "/P2P",
+    //   proxy: "https://app.rytways.com:9080/",
+    // },
     PROD: {
-      api: "/PlanToProc",
-      ui: "/P2P",
+      api: "/PlanToProcNew",
+      ui: "/P2PNEW",
       proxy: "https://app.rytways.com:9080/",
     },
     TEST: {
@@ -20,9 +25,9 @@ const configs = {
     },
     LOCAL: {
       // api: "/SRIPATHIBACKEND",
-      api:"SRIPATHIBACKEND",
+      api: "",
       ui: "/SripathiDigitalFactoryNew",
-      proxy: "http://localhost:8081/",
+      proxy: "http://localhost:8080/",
     },
   },
   CustomerPortal: {
@@ -41,7 +46,7 @@ const configs = {
       ui: "/SripathiCustomerPortal",
       proxy: "http://demo2.rytways.com:9090/",
     },
-     LOCAL: {
+    LOCAL: {
       api: "",
       ui: "/SripathiCustomerPortal",
       proxy: "http://localhost:8080/",
@@ -61,8 +66,6 @@ export const proxy = selectedConfig.proxy;
 export const liveStatus = 100;
 export const downloadLink = "http://demo2.rytways.com/downloads/SRIPATHI";
 
-
-
 // //const api = 'SRIPATHIPurchaseLive'
 // //const api = 'SRIPATHIPurchaseLive'
 // // const api ="/SripathiDeVPortal"
@@ -71,7 +74,6 @@ export const downloadLink = "http://demo2.rytways.com/downloads/SRIPATHI";
 // //"homepage": "http://demo2.rytways.com:9090/SripathiDigitalFactory/",
 // //"homepage": "http://app.sripathi.net/SripathiDigitalFactory/",
 // export default api
-
 
 // //export const ui = '/VJPFrontEnd'
 // export const ui = '/SripathiDigitalFactoryLive'
@@ -86,12 +88,11 @@ export const downloadLink = "http://demo2.rytways.com/downloads/SRIPATHI";
 // //"proxy": "http://app.sripathi.net/",
 // //"proxy": "http://localhost:8082/",
 // //"proxy" : "http://172.20.0.124:8080/"
-    
+
 // //"proxy": "http://demo2.rytways.com:9090/",
 // //bui
-  
-//  //npm,///un 
+
+//  //npm,///un
 
 //  //"homepage": "http://demo2.rytways.com:9090/VJPFrontEnd/",
 //  //"homepage": "http://app.sripathi.net/SripathiDigitalFactory/",
-  

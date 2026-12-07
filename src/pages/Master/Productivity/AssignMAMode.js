@@ -1,23 +1,32 @@
-
 import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import {
-  FaSpinner,
-  FaPlus,
-  FaEllipsisV,
-} from "react-icons/fa";
+import { FaSpinner, FaPlus, FaEllipsisV } from "react-icons/fa";
 import {
   FiEye,
   FiRotateCcw,
   FiSliders,
+  FiInfo,
+  FiFilePlus,
 } from "react-icons/fi";
 import DataTable from "./DataTable";
 import classes from "./jumbo.module.css";
 
 const labelStyle = {
   display: "block",
-  minHeight: "34px",
+  minHeight: "auto",
+  marginBottom: "4px",
   lineHeight: "17px",
+};
+
+const capsuleStyle = {
+  display: "inline-block",
+  padding: "6px 14px",
+  borderRadius: "999px",
+  background: "#eff6ff",
+  color: "#1d4ed8",
+  border: "1px solid #bfdbfe",
+  fontSize: "13px",
+  fontWeight: 600,
 };
 
 const AssignMAMode = ({
@@ -46,7 +55,8 @@ const AssignMAMode = ({
 
   rollItemWeights = [],
   weightLoading = false,
-
+  gsmOptions = [],
+  fetchGsmByType,
   maNumberOptions,
   maFormData,
   setMaFormData,
@@ -59,9 +69,13 @@ const AssignMAMode = ({
 
   // Weight row action handlers
   onAddWeightRow,
+  selectedRollWghtId,
   onCarryForwardWeightRow,
   onAdjustOverAllocationWeightRow,
-
+  hideWeightActions = false,
+  // onCreateAndAssignMix,
+  onStartMixCreate,
+  onViewMaDetails,
   // Other handlers
   handleMaSubmit,
   setIsDefectPopupOpen,
@@ -76,16 +90,79 @@ const AssignMAMode = ({
   // WEIGHT ACTION MENU STATES
   // =====================================================
 
-  const [openWeightActionId, setOpenWeightActionId] =
-    useState(null);
+  const [openWeightActionId, setOpenWeightActionId] = useState(null);
 
-  const [weightActionMenuPos, setWeightActionMenuPos] =
-    useState({
-      top: 0,
-      left: 0,
-    });
+  const [weightActionMenuPos, setWeightActionMenuPos] = useState({
+    top: 0,
+    left: 0,
+  });
 
   const weightActionMenuRef = useRef(null);
+
+  // const [mixCreate, setMixCreate] = useState(null);
+  // const [mixSaving, setMixSaving] = useState(false);
+
+  // const mixGsmChoices = gsmOptions;
+  // const STD_LENGTH = 2800;
+
+  // useEffect(() => {
+  //   setMixCreate(null);
+  // }, [selectedMaId, maType]);
+
+  // const submitMixCreate = async () => {
+  //   // const sets = Number(mixCreate.totalSets);
+  //   // const assigned = Number(mixCreate.assignedSet);
+  //   const rowLen =
+  //     Number(mixCreate.row.lengthTo) - Number(mixCreate.row.lengthFrom);
+  //   const sets = rowLen > 0 ? Math.ceil(rowLen / STD_LENGTH) : 0;
+  //   const assigned = Number(mixCreate.assignedSet);
+  //   if (!mixCreate.gsm) {
+  //     window.alert("Please select GSM.");
+  //     return;
+  //   }
+  //   if (!Number.isInteger(sets) || sets < 1) {
+  //     window.alert("No. of Sets must be a whole number, 1 or more.");
+  //     return;
+  //   }
+  //   const rowItemLen =
+  //     Number(mixCreate.row.lengthTo) - Number(mixCreate.row.lengthFrom);
+  //   const calcTotal =
+  //     rowItemLen > 0 && Number(mixCreate.gsm) > 0
+  //       ? (rowItemLen *
+  //           Number(mixCreate.row.deckleWidth) *
+  //           Number(mixCreate.gsm)) /
+  //         100000000
+  //       : 0;
+  //   const maxWeight = Number(mixCreate.row.calWeight);
+  //   if (
+  //     Number.isFinite(maxWeight) &&
+  //     maxWeight > 0 &&
+  //     calcTotal > maxWeight + 0.0005
+  //   ) {
+  //     window.alert(
+  //       `Calculated weight (${calcTotal.toFixed(3)} MT) exceeds the Weight Details limit (${maxWeight.toFixed(3)} MT). Please select a lower GSM.`,
+  //     );
+  //     return;
+  //   }
+  //   if (!(assigned > 0)) {
+  //     window.alert("Assigned Set must be greater than 0.");
+  //     return;
+  //   }
+  //   if (assigned > sets) {
+  //     window.alert("Assigned Set cannot exceed No. of Sets.");
+  //     return;
+  //   }
+  //   setMixSaving(true);
+  //   const ok = await onCreateAndAssignMix({
+  //     weightRow: mixCreate.row,
+  //     gsm: mixCreate.gsm,
+  //     totalSets: sets,
+  //     assignedSet: assigned,
+  //     shift: mixCreate.shift,
+  //   });
+  //   setMixSaving(false);
+  //   if (ok) setMixCreate(null);
+  // };
 
   // Get a consistent key for each weight row.
   const getWeightActionKey = (entry) =>
@@ -101,14 +178,12 @@ const AssignMAMode = ({
 
     const availableLength =
       Number.isFinite(fromLength) &&
-        Number.isFinite(toLength) &&
-        toLength > fromLength
+      Number.isFinite(toLength) &&
+      toLength > fromLength
         ? toLength - fromLength
         : parseFloat(entry.itemLenght);
 
-    const assignedLength = parseFloat(
-      entry.totalAssignedLength || 0
-    );
+    const assignedLength = parseFloat(entry.totalAssignedLength || 0);
 
     if (
       !Number.isFinite(availableLength) ||
@@ -118,11 +193,9 @@ const AssignMAMode = ({
       return null;
     }
 
-    const percentage =
-      (assignedLength / availableLength) * 100;
+    const percentage = (assignedLength / availableLength) * 100;
 
-    const overAllocated =
-      assignedLength > availableLength + 0.001;
+    const overAllocated = assignedLength > availableLength + 0.001;
 
     return {
       percent: percentage,
@@ -158,10 +231,7 @@ const AssignMAMode = ({
 
     left = Math.max(
       padding,
-      Math.min(
-        left,
-        window.innerWidth - menuWidth - padding
-      )
+      Math.min(left, window.innerWidth - menuWidth - padding),
     );
 
     // Vertical positioning
@@ -180,10 +250,7 @@ const AssignMAMode = ({
       // Use the available viewport space
       top = Math.max(
         padding,
-        Math.min(
-          rect.bottom + gap,
-          window.innerHeight - menuHeight - padding
-        )
+        Math.min(rect.bottom + gap, window.innerHeight - menuHeight - padding),
       );
     }
 
@@ -192,9 +259,7 @@ const AssignMAMode = ({
       left,
     });
 
-    setOpenWeightActionId((prev) =>
-      prev === actionKey ? null : actionKey
-    );
+    setOpenWeightActionId((prev) => (prev === actionKey ? null : actionKey));
   };
 
   // =====================================================
@@ -209,9 +274,7 @@ const AssignMAMode = ({
       // Ignore clicks on another weight action trigger.
       if (
         e.target instanceof Element &&
-        e.target.closest(
-          '[data-weight-action-trigger="true"]'
-        )
+        e.target.closest('[data-weight-action-trigger="true"]')
       ) {
         return;
       }
@@ -228,40 +291,18 @@ const AssignMAMode = ({
       setOpenWeightActionId(null);
     };
 
-    document.addEventListener(
-      "click",
-      handleOutsideClick,
-      true
-    );
+    document.addEventListener("click", handleOutsideClick, true);
 
-    window.addEventListener(
-      "scroll",
-      handleScrollOrResize,
-      true
-    );
+    window.addEventListener("scroll", handleScrollOrResize, true);
 
-    window.addEventListener(
-      "resize",
-      handleScrollOrResize
-    );
+    window.addEventListener("resize", handleScrollOrResize);
 
     return () => {
-      document.removeEventListener(
-        "click",
-        handleOutsideClick,
-        true
-      );
+      document.removeEventListener("click", handleOutsideClick, true);
 
-      window.removeEventListener(
-        "scroll",
-        handleScrollOrResize,
-        true
-      );
+      window.removeEventListener("scroll", handleScrollOrResize, true);
 
-      window.removeEventListener(
-        "resize",
-        handleScrollOrResize
-      );
+      window.removeEventListener("resize", handleScrollOrResize);
     };
   }, [openWeightActionId]);
 
@@ -288,42 +329,30 @@ const AssignMAMode = ({
     {
       key: "lengthFrom",
       label: "Length From",
-      render: (entry) =>
-        entry.lengthFrom != null
-          ? entry.lengthFrom
-          : "-",
+      render: (entry) => (entry.lengthFrom != null ? entry.lengthFrom : "-"),
     },
     {
       key: "lengthTo",
       label: "Length To",
-      render: (entry) =>
-        entry.lengthTo != null
-          ? entry.lengthTo
-          : "-",
+      render: (entry) => (entry.lengthTo != null ? entry.lengthTo : "-"),
     },
     {
       key: "itemLenght",
       label: "Item Length",
       render: (entry) =>
-        entry.itemLenght != null
-          ? Number(entry.itemLenght).toFixed(2)
-          : "-",
+        entry.itemLenght != null ? Number(entry.itemLenght).toFixed(2) : "-",
     },
     {
       key: "deckleWidth",
       label: "Width (CM)",
       render: (entry) =>
-        entry.deckleWidth != null
-          ? Number(entry.deckleWidth).toFixed(2)
-          : "-",
+        entry.deckleWidth != null ? Number(entry.deckleWidth).toFixed(2) : "-",
     },
     {
       key: "calWeight",
       label: "Cal. Weight (MT)",
       render: (entry) =>
-        entry.calWeight != null
-          ? Number(entry.calWeight).toFixed(3)
-          : "-",
+        entry.calWeight != null ? Number(entry.calWeight).toFixed(3) : "-",
     },
     {
       key: "totalAssignedLength",
@@ -351,12 +380,8 @@ const AssignMAMode = ({
               fontSize: "12px",
               fontWeight: 700,
               whiteSpace: "nowrap",
-              color: progress.overAllocated
-                ? "#dc2626"
-                : "#047857",
-              backgroundColor: progress.overAllocated
-                ? "#fee2e2"
-                : "#d1fae5",
+              color: progress.overAllocated ? "#dc2626" : "#047857",
+              backgroundColor: progress.overAllocated ? "#fee2e2" : "#d1fae5",
             }}
           >
             {progress.percent.toFixed(2)}%
@@ -375,9 +400,7 @@ const AssignMAMode = ({
           type="button"
           className={classes["dot-menu-btn"]}
           data-weight-action-trigger="true"
-          onClick={(e) =>
-            handleToggleWeightActionMenu(e, entry)
-          }
+          onClick={(e) => handleToggleWeightActionMenu(e, entry)}
           title="Actions"
         >
           <FaEllipsisV color="blue" />
@@ -396,25 +419,24 @@ const AssignMAMode = ({
     if (openWeightActionId === null) return null;
 
     const activeWeightActionRow = rollItemWeights.find(
-      (row) =>
-        getWeightActionKey(row) === openWeightActionId
+      (row) => getWeightActionKey(row) === openWeightActionId,
     );
 
     if (!activeWeightActionRow) return null;
 
     // Calculate selected weight row progress
-    const activeWeightProgress = getWeightRowProgress(
-      activeWeightActionRow
-    );
+    const activeWeightProgress = getWeightRowProgress(activeWeightActionRow);
 
     // Enable actions based on percentage
     const canFitToLength =
-      !!activeWeightProgress &&
-      activeWeightProgress.percent < 100;
+      !!activeWeightProgress && activeWeightProgress.percent < 100;
 
     const canAdjustOverAllocation =
-      !!activeWeightProgress &&
-      activeWeightProgress.percent > 100;
+      !!activeWeightProgress && activeWeightProgress.percent > 100;
+
+    const canAssign =
+      !activeWeightProgress || activeWeightProgress.percent < 100 - 0.001;
+    const assignDisabledTitle = "Progress is 100%. Assign is not allowed";
 
     const menuItemStyle = {
       display: "flex",
@@ -458,22 +480,62 @@ const AssignMAMode = ({
         {/* 1. ASSIGN MA */}
         <button
           type="button"
+          disabled={!canAssign}
+          title={canAssign ? "Assign MA" : assignDisabledTitle}
           style={{
             ...menuItemStyle,
-            color: "#2563eb",
-            cursor: "pointer",
+            color: canAssign ? "#2563eb" : "#9ca3af",
+            cursor: canAssign ? "pointer" : "not-allowed",
+            opacity: canAssign ? 1 : 0.45,
           }}
           onClick={() => {
+            if (!canAssign) return;
             closeMenu();
 
             if (onAddWeightRow) {
+              // setMixCreate(null);
               onAddWeightRow(activeWeightActionRow);
             }
           }}
         >
-          <FaPlus size={13} />
+          <FaPlus size={13} color={canAssign ? "#2563eb" : "#9ca3af"} />
           <span>Assign MA</span>
         </button>
+
+        {String(activeWeightActionRow.itemType || "").toLowerCase() ===
+          "mix" && (
+          <button
+            type="button"
+            disabled={!canAssign}
+            title={canAssign ? "Create & Assign MA" : assignDisabledTitle}
+            style={{
+              ...menuItemStyle,
+              color: canAssign ? "#7c3aed" : "#9ca3af",
+              cursor: canAssign ? "pointer" : "not-allowed",
+              opacity: canAssign ? 1 : 0.45,
+            }}
+            onClick={() => {
+              if (!canAssign) return;
+              closeMenu();
+              onStartMixCreate?.(activeWeightActionRow);
+            }}
+            // onClick={() => {
+            //   closeMenu();
+            //   fetchGsmByType?.("Mix");
+            //   setMixCreate({
+            //     row: activeWeightActionRow,
+            //     gsm: "",
+            //     totalSets: "",
+            //     assignedSet: "",
+            //     shift: "A",
+            //   });
+            //   if (onStartMixCreate) onStartMixCreate(activeWeightActionRow);
+            // }}
+          >
+            <FiFilePlus size={13} color={canAssign ? "#7c3aed" : "#9ca3af"} />
+            <span>Create & Assign MA</span>
+          </button>
+        )}
 
         {/* 2. Extend to Fit - ENABLE ONLY BELOW 100% */}
         <button
@@ -500,7 +562,11 @@ const AssignMAMode = ({
               : "Available only when progress is below 100%"
           }
         >
-          <FiRotateCcw size={15} />
+          <FiRotateCcw
+            size={15}
+            color={canFitToLength ? "#059669" : "#9ca3af"}
+            stroke={canFitToLength ? "#059669" : "#9ca3af"}
+          />
           <span>Extend to Fit</span>
         </button>
 
@@ -520,9 +586,7 @@ const AssignMAMode = ({
             closeMenu();
 
             if (onAdjustOverAllocationWeightRow) {
-              onAdjustOverAllocationWeightRow(
-                activeWeightActionRow
-              );
+              onAdjustOverAllocationWeightRow(activeWeightActionRow);
             }
           }}
           title={
@@ -531,11 +595,15 @@ const AssignMAMode = ({
               : "Available only when progress is above 100%"
           }
         >
-          <FiSliders size={15} />
+          <FiSliders
+            size={15}
+            color={canAdjustOverAllocation ? "#d97706" : "#9ca3af"}
+            stroke={canAdjustOverAllocation ? "#d97706" : "#9ca3af"}
+          />
           <span>Cut Shot to Fit</span>
         </button>
       </div>,
-      document.body
+      document.body,
     );
   };
 
@@ -559,8 +627,9 @@ const AssignMAMode = ({
       {/* ================= LEFT SIDE ================= */}
 
       <div
-        className={`${classes["ma-table-col"]} ${!showMaForm ? classes["expanded"] : ""
-          }`}
+        className={`${classes["ma-table-col"]} ${
+          !showMaForm ? classes["expanded"] : ""
+        }`}
         style={{
           flex: showMaForm ? "1 1 58%" : "1 1 100%",
           minWidth: "340px",
@@ -591,8 +660,7 @@ const AssignMAMode = ({
             <span style={{ color: "#334155" }}>
               Assigned Length Progress:{" "}
               <strong style={{ color: lengthBarColor }}>
-                {totalAssignedLength.toFixed(2)} m /{" "}
-                {bookedLength.toFixed(2)} m
+                {totalAssignedLength.toFixed(2)} m / {bookedLength.toFixed(2)} m
               </strong>
             </span>
 
@@ -625,34 +693,24 @@ const AssignMAMode = ({
                 width: `${Math.min(lengthPercentage, 100)}%`,
                 backgroundColor: lengthBarColor,
                 borderRadius: "999px",
-                transition:
-                  "width 0.4s ease, background-color 0.3s ease",
+                transition: "width 0.4s ease, background-color 0.3s ease",
               }}
             />
 
             {bookedLength > 0 &&
               rollDefects.map((defect, index) => {
-                const sLen = Number(
-                  defect.startLength || 0
-                );
-                const eLen = Number(
-                  defect.endLength || sLen
-                );
+                const sLen = Number(defect.startLength || 0);
+                const eLen = Number(defect.endLength || sLen);
 
                 const leftPercent = Math.min(
-                  Math.max(
-                    (sLen / bookedLength) * 100,
-                    0
-                  ),
-                  100
+                  Math.max((sLen / bookedLength) * 100, 0),
+                  100,
                 );
 
                 return (
                   <div
                     key={defect.defectLengthId || index}
-                    className={
-                      classes["defect-pin-wrapper"]
-                    }
+                    className={classes["defect-pin-wrapper"]}
                     style={{
                       left: `${leftPercent}%`,
                       position: "absolute",
@@ -671,31 +729,17 @@ const AssignMAMode = ({
                         borderRadius: "50%",
                         backgroundColor: "#ef4444",
                         border: "2px solid #ffffff",
-                        boxShadow:
-                          "0 0 0 2px rgba(239, 68, 68, 0.45)",
+                        boxShadow: "0 0 0 2px rgba(239, 68, 68, 0.45)",
                       }}
                     />
 
-                    <div
-                      className={
-                        classes["defect-pin-tooltip"]
-                      }
-                    >
-                      <div
-                        className={
-                          classes["defect-pin-title"]
-                        }
-                      >
+                    <div className={classes["defect-pin-tooltip"]}>
+                      <div className={classes["defect-pin-title"]}>
                         Defect: {sLen}m - {eLen}m
                       </div>
 
-                      <div
-                        className={
-                          classes["defect-pin-remarks"]
-                        }
-                      >
-                        {defect.remarks &&
-                          defect.remarks.trim()
+                      <div className={classes["defect-pin-remarks"]}>
+                        {defect.remarks && defect.remarks.trim()
                           ? defect.remarks
                           : "No remarks available"}
                       </div>
@@ -715,12 +759,8 @@ const AssignMAMode = ({
             }}
           >
             <span>0 m</span>
-            <span>
-              Target 80%: {targetLength.toFixed(2)} m
-            </span>
-            <span>
-              100%: {bookedLength.toFixed(2)} m
-            </span>
+            <span>Target 80%: {targetLength.toFixed(2)} m</span>
+            <span>100%: {bookedLength.toFixed(2)} m</span>
           </div>
         </div>
 
@@ -1005,10 +1045,7 @@ const AssignMAMode = ({
             marginBottom: "12px",
           }}
         >
-          <h4
-            className={classes["ma-col-heading"]}
-            style={{ margin: 0 }}
-          >
+          <h4 className={classes["ma-col-heading"]} style={{ margin: 0 }}>
             Assigned MA Summary
           </h4>
 
@@ -1029,7 +1066,7 @@ const AssignMAMode = ({
               gap: "6px",
             }}
           >
-            <FiEye /> View Defect
+            <FiEye color="#2563eb" /> View Defect
           </button>
         </div>
 
@@ -1072,11 +1109,14 @@ const AssignMAMode = ({
             </div>
           ) : (
             <DataTable
-              columns={weightColumns}
-              data={rollItemWeights}
-              rowKey={(row, index) =>
-                row.rollWghtId || row.id || index
+              // columns={weightColumns}
+              columns={
+                hideWeightActions
+                  ? weightColumns.filter((c) => c.key !== "action")
+                  : weightColumns
               }
+              data={rollItemWeights}
+              rowKey={(row, index) => row.rollWghtId || row.id || index}
               rowProgress={getWeightRowProgress}
               emptyMessage="No weight records available for this Jumbo."
               compact
@@ -1098,9 +1138,202 @@ const AssignMAMode = ({
             paddingLeft: "32px",
           }}
         >
+          {/* {mixCreate &&
+            (() => {
+              const row = mixCreate.row;
+              const itemLen = Number(row.lengthTo) - Number(row.lengthFrom);
+              const gsmNum = Number(mixCreate.gsm);
+              const total =
+                itemLen > 0 && gsmNum > 0 && Number(row.deckleWidth) > 0
+                  ? (itemLen * Number(row.deckleWidth) * gsmNum) / 100000000
+                  : 0;
+              const sets = itemLen > 0 ? Math.ceil(itemLen / STD_LENGTH) : 0;
+              const perSet = total > 0 && sets >= 1 ? total / sets : 0;
+              // const sets = Number(mixCreate.totalSets);
+              // const perSet = total > 0 && sets >= 1 ? total / sets : 0;
+
+              return (
+                <div className={classes["ma-inline-form"]}>
+                  <h5
+                    className={classes["form-status-indicator"]}
+                    style={{ marginBottom: "16px", letterSpacing: "0.5px" }}
+                  >
+                    MODE: CREATE & ASSIGN MIX MA
+                  </h5>
+
+                  <div
+                    className={classes["form-grid"]}
+                    style={{
+                      gridTemplateColumns: "repeat(3, 1fr)",
+                      gap: "16px",
+                      marginBottom: "16px",
+                      alignItems: "end",
+                    }}
+                  >
+                    <div
+                      className={classes["form-group"]}
+                      style={{ gridColumn: "span 3" }}
+                    >
+                      <label style={labelStyle}>Product</label>
+                      <input type="text" value="Mix Product" disabled />
+                    </div>
+
+                    <div
+                      className={classes["form-group"]}
+                      style={{ gridColumn: "span 3" }}
+                    >
+                      <label style={labelStyle}>GSM</label>
+                      <select
+                        value={mixCreate.gsm}
+                        onChange={(e) =>
+                          setMixCreate({ ...mixCreate, gsm: e.target.value })
+                        }
+                      >
+                        <option value="">Select GSM</option>
+                        {mixGsmChoices.map((g) => (
+                          <option key={g} value={g}>
+                            {g}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className={classes["form-group"]}>
+                      <label style={labelStyle}>Length From</label>
+                      <input
+                        type="text"
+                        value={row.lengthFrom ?? ""}
+                        disabled
+                      />
+                    </div>
+                    <div className={classes["form-group"]}>
+                      <label style={labelStyle}>Length To</label>
+                      <input type="text" value={row.lengthTo ?? ""} disabled />
+                    </div>
+                    <div className={classes["form-group"]}>
+                      <label style={labelStyle}>Item Length</label>
+                      <input
+                        type="text"
+                        value={itemLen > 0 ? itemLen.toFixed(2) : ""}
+                        disabled
+                      />
+                    </div>
+
+                    <div className={classes["form-group"]}>
+                      <label style={labelStyle}>Total Weight (MT)</label>
+                      <input
+                        type="text"
+                        value={total ? total.toFixed(3) : ""}
+                        disabled
+                      />
+                    </div>
+                    <div className={classes["form-group"]}>
+                      <label style={labelStyle}>No. of Sets</label>
+                      <input type="number" value={sets || ""} disabled />
+                      <input
+                        type="number"
+                        min="1"
+                        step="1"
+                        value={mixCreate.totalSets}
+                        onChange={(e) =>
+                          setMixCreate({
+                            ...mixCreate,
+                            totalSets: e.target.value,
+                          })
+                        }
+                      />
+                    </div>
+                    {Number(row.calWeight) > 0 &&
+                      total > Number(row.calWeight) + 0.0005 && (
+                        <div
+                          style={{
+                            gridColumn: "span 3",
+                            color: "#dc2626",
+                            fontSize: "12px",
+                            fontWeight: 600,
+                          }}
+                        >
+                          Total weight exceeds the limit (
+                          {Number(row.calWeight).toFixed(3)} MT). Select a lower
+                          GSM.
+                        </div>
+                      )}
+                    <div className={classes["form-group"]}>
+                      <label style={labelStyle}>Weight / Set (MT)</label>
+                      <input
+                        type="text"
+                        value={perSet ? perSet.toFixed(3) : ""}
+                        disabled
+                      />
+                    </div>
+
+                    <div
+                      className={classes["form-group"]}
+                      style={{ gridColumn: "span 3" }}
+                    >
+                      <label style={labelStyle}>Assigned Set</label>
+                      <input
+                        type="number"
+                        min="0.01"
+                        step="any"
+                        value={mixCreate.assignedSet}
+                        onChange={(e) =>
+                          setMixCreate({
+                            ...mixCreate,
+                            assignedSet: e.target.value,
+                          })
+                        }
+                      />
+                    </div>
+
+                    <div
+                      className={classes["form-group"]}
+                      style={{ gridColumn: "span 2" }}
+                    >
+                      <label style={labelStyle}>Shift</label>
+                      <select
+                        value={mixCreate.shift}
+                        onChange={(e) =>
+                          setMixCreate({ ...mixCreate, shift: e.target.value })
+                        }
+                      >
+                        <option value="A">Shift A</option>
+                        <option value="B">Shift B</option>
+                        <option value="C">Shift C</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div
+                    style={{ display: "flex", gap: "8px", marginTop: "20px" }}
+                  >
+                    <button
+                      type="button"
+                      disabled={mixSaving}
+                      className={classes["btn-add-ma"]}
+                      style={{ flex: 1, padding: "14px" }}
+                      onClick={submitMixCreate}
+                    >
+                      {mixSaving ? <FaSpinner className="fa-spin" /> : null}{" "}
+                      Create & Assign MA
+                    </button>
+                    <button
+                      type="button"
+                      disabled={mixSaving}
+                      className={classes["btn-cancel-mini"]}
+                      onClick={() => setMixCreate(null)}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              );
+            })()} */}
+
           <form
             onSubmit={handleMaSubmit}
             className={classes["ma-inline-form"]}
+            // style={{ display: mixCreate ? "none" : undefined }}
           >
             <h5
               className={classes["form-status-indicator"]}
@@ -1109,9 +1342,7 @@ const AssignMAMode = ({
                 letterSpacing: "0.5px",
               }}
             >
-              {selectedMaId
-                ? "MODE: EDITING ENTRY"
-                : "MODE: ADDING NEW ENTRY"}
+              {selectedMaId ? "MODE: EDITING ENTRY" : "MODE: ADDING NEW ENTRY"}
             </h5>
 
             {/* PRIME / MIX TABS */}
@@ -1129,10 +1360,7 @@ const AssignMAMode = ({
                 style={{
                   flex: 1,
                   padding: "12px",
-                  background:
-                    maType === "Prime"
-                      ? "#198754"
-                      : "#6c757d",
+                  background: maType === "Prime" ? "#198754" : "#6c757d",
                 }}
                 onClick={async () => {
                   setMaType("Prime");
@@ -1149,7 +1377,8 @@ const AssignMAMode = ({
 
                   if (maFormData.product) {
                     await fetchMaNumbersByProduct(
-                      maFormData.product
+                      maFormData.product,
+                      maFormData.rowGsm,
                     );
                   }
                 }}
@@ -1163,10 +1392,7 @@ const AssignMAMode = ({
                 style={{
                   flex: 1,
                   padding: "12px",
-                  background:
-                    maType === "Mix"
-                      ? "#3f709bff"
-                      : "#6c757d",
+                  background: maType === "Mix" ? "#3f709bff" : "#6c757d",
                 }}
                 onClick={async () => {
                   setMaType("Mix");
@@ -1190,29 +1416,46 @@ const AssignMAMode = ({
               </button>
             </div>
 
+            {/* SELECTED PRODUCT + GSM */}
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                gap: "12px",
+                marginBottom: "12px",
+              }}
+            >
+              <span style={capsuleStyle}>
+                {maFormData.rowProduct || maFormData.product || "Product"}
+              </span>
+              <span style={capsuleStyle}>
+                {maFormData.rowGsm || maFormData.gsm || "GSM"}
+              </span>
+            </div>
+
             {/* FORM FIELDS */}
 
             <div
               className={classes["form-grid"]}
               style={{
-                gridTemplateColumns: "repeat(3, 1fr)",
-                gap: "16px",
-                marginBottom: "16px",
+                gridTemplateColumns: "repeat(2, 1fr)",
+                gap: "10px",
+                marginBottom: "10px",
                 alignItems: "end",
               }}
             >
               {/* PRIME PRODUCT */}
 
-              {maType === "Prime" && (
+              {/* {maType === "Prime" && (
                 <div
                   className={classes["form-group"]}
                   style={{
                     gridColumn: "span 3",
                   }}
                 >
-                  <label style={labelStyle}>
-                    Selected Product
-                  </label>
+                  <label style={labelStyle}>Selected Product</label>
+
+                  <span style={capsuleStyle}>{maFormData.product || "-"}</span>
 
                   <input
                     type="text"
@@ -1221,20 +1464,115 @@ const AssignMAMode = ({
                     placeholder="Select a Prime weight row"
                   />
                 </div>
-              )}
+              )} */}
 
               {/* MA NUMBER */}
 
               <div
                 className={classes["form-group"]}
+                style={{ gridColumn: "span 2", position: "relative" }}
+              >
+                <label style={labelStyle}>
+                  {maType === "Prime" ? "MA Prime Number" : "MA Mix Number"}
+                </label>
+
+                {(() => {
+                  const hasOptions =
+                    (selectedRollWghtId != null || !!selectedMaId) &&
+                    Array.isArray(maNumberOptions) &&
+                    maNumberOptions.length > 0;
+
+                  return (
+                    <button
+                      type="button"
+                      disabled={!hasOptions}
+                      title={
+                        hasOptions
+                          ? "Select MA Number"
+                          : "Select a weight row (Assign MA) first"
+                      }
+                      onClick={() => onViewMaDetails && onViewMaDetails()}
+                      style={{
+                        width: "100%",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        padding: "8px 10px",
+                        background: hasOptions ? "#fff" : "#f1f5f9",
+                        border: "1px solid #cbd5e1",
+                        borderRadius: "6px",
+                        cursor: hasOptions ? "pointer" : "not-allowed",
+                        fontSize: "13px",
+                        textAlign: "left",
+                        opacity: hasOptions ? 1 : 0.7,
+                      }}
+                    >
+                      <span>{maFormData.maNumber || "Select MA Number"}</span>
+                      <FaEllipsisV
+                        color={hasOptions ? "blue" : "#999"}
+                        size={12}
+                      />
+                    </button>
+                  );
+                })()}
+
+                {/* Keeps the "required" validation of the old dropdown */}
+                <input
+                  tabIndex={-1}
+                  required
+                  value={maFormData.maNumber || ""}
+                  onChange={() => {}}
+                  style={{
+                    position: "absolute",
+                    opacity: 0,
+                    height: 0,
+                    width: 0,
+                    pointerEvents: "none",
+                  }}
+                />
+              </div>
+
+              {/* <div
+                className={classes["form-group"]}
                 style={{
                   gridColumn: "span 3",
                 }}
               >
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                  }}
+                >
+                  <label style={labelStyle}>
+                    {maType === "Prime" ? "MA Prime Number" : "MA Mix Number"}
+                  </label>
+
+                  <button
+                    type="button"
+                    className={classes["dot-menu-btn"]}
+                    title="View MA Details"
+                    disabled={!maNumberOptions || maNumberOptions.length === 0}
+                    onClick={() => onViewMaDetails && onViewMaDetails()}
+                    style={{
+                      cursor:
+                        maNumberOptions && maNumberOptions.length > 0
+                          ? "pointer"
+                          : "not-allowed",
+                    }}
+                  >
+                    <FiInfo
+                      color={
+                        maNumberOptions && maNumberOptions.length > 0
+                          ? "blue"
+                          : "#999"
+                      }
+                    />
+                  </button>
+                </div>
                 <label style={labelStyle}>
-                  {maType === "Prime"
-                    ? "MA Prime Number"
-                    : "MA Mix Number"}
+                  {maType === "Prime" ? "MA Prime Number" : "MA Mix Number"}
                 </label>
 
                 <select
@@ -1248,27 +1586,20 @@ const AssignMAMode = ({
                   }
                   required
                 >
-                  <option value="">
-                    Select MA Number
-                  </option>
+                  <option value="">Select MA Number</option>
 
                   {maNumberOptions.map((opt) => (
-                    <option
-                      key={opt.value}
-                      value={opt.value}
-                    >
+                    <option key={opt.value} value={opt.value}>
                       {opt.label}
                     </option>
                   ))}
                 </select>
-              </div>
+              </div> */}
 
               {/* BALANCE SETS */}
 
               <div className={classes["form-group"]}>
-                <label style={labelStyle}>
-                  Balance Sets
-                </label>
+                <label style={labelStyle}>Balance Sets</label>
 
                 <input
                   type="text"
@@ -1280,23 +1611,19 @@ const AssignMAMode = ({
 
               {/* GSM */}
 
-              <div className={classes["form-group"]}>
+              {/* <div className={classes["form-group"]}>
                 <label style={labelStyle}>GSM</label>
 
-                <input
-                  type="text"
-                  name="gsm"
-                  value={maFormData.gsm}
-                  disabled
-                />
-              </div>
+                <input type="text" name="gsm" value={maFormData.gsm} disabled />
+                <span style={capsuleStyle}>
+                  {maFormData.rowGsm || maFormData.gsm || "-"}
+                </span>
+              </div> */}
 
               {/* ASSIGNED SET */}
 
               <div className={classes["form-group"]}>
-                <label style={labelStyle}>
-                  Assigned Set
-                </label>
+                <label style={labelStyle}>Assigned Set</label>
 
                 <input
                   type="number"
@@ -1313,12 +1640,10 @@ const AssignMAMode = ({
                   required
                   onInvalid={(e) =>
                     e.target.setCustomValidity(
-                      "Assigned Set must be greater than 0."
+                      "Assigned Set must be greater than 0.",
                     )
                   }
-                  onInput={(e) =>
-                    e.target.setCustomValidity("")
-                  }
+                  onInput={(e) => e.target.setCustomValidity("")}
                 />
               </div>
 
@@ -1367,7 +1692,7 @@ const AssignMAMode = ({
               <div
                 className={classes["form-group"]}
                 style={{
-                  gridColumn: "span 3",
+                  gridColumn: "span 2",
                 }}
               >
                 <label style={labelStyle}>Shift</label>
@@ -1395,7 +1720,7 @@ const AssignMAMode = ({
               style={{
                 display: "flex",
                 gap: "8px",
-                marginTop: "20px",
+                marginTop: "12px",
                 flexWrap: "wrap",
               }}
             >
@@ -1408,12 +1733,8 @@ const AssignMAMode = ({
                   padding: "14px",
                 }}
               >
-                {loading ? (
-                  <FaSpinner className="fa-spin" />
-                ) : null}{" "}
-                {selectedMaId
-                  ? "Save MA Updates"
-                  : "Add MA Entry"}
+                {loading ? <FaSpinner className="fa-spin" /> : null}{" "}
+                {selectedMaId ? "Save MA Updates" : "Add MA Entry"}
               </button>
 
               {selectedMaId && (
@@ -1441,6 +1762,141 @@ const AssignMAMode = ({
       ===================================================== */}
 
       {renderWeightActionMenu()}
+
+      {/* {mixModal &&
+        (() => {
+          const row = mixModal.row;
+          const itemLen = Number(row.lengthTo) - Number(row.lengthFrom);
+          const gsmNum = Number(mixModal.gsm);
+          const total =
+            itemLen > 0 && gsmNum > 0 && Number(row.deckleWidth) > 0
+              ? (itemLen * Number(row.deckleWidth) * gsmNum) / 100000000
+              : 0;
+          const sets = Number(mixModal.totalSets);
+          const perSet = total > 0 && sets >= 1 ? total / sets : 0;
+          const field = { width: "100%", padding: 8, boxSizing: "border-box" };
+          const lbl = {
+            fontSize: 12,
+            fontWeight: 600,
+            margin: "10px 0 4px",
+            display: "block",
+          };
+
+          return createPortal(
+            <div
+              style={{
+                position: "fixed",
+                inset: 0,
+                background: "rgba(0,0,0,0.5)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                zIndex: 100000,
+              }}
+            >
+              <div
+                style={{
+                  background: "#fff",
+                  borderRadius: 8,
+                  padding: 20,
+                  width: 380,
+                }}
+              >
+                <h4 style={{ margin: "0 0 8px" }}>Create & Assign Mix MA</h4>
+
+                <label style={lbl}>Product</label>
+                <input style={field} value="Mix Product" disabled />
+
+                <label style={lbl}>GSM *</label>
+                <select
+                  style={field}
+                  value={mixModal.gsm}
+                  onChange={(e) =>
+                    setMixModal({ ...mixModal, gsm: e.target.value })
+                  }
+                >
+                  <option value="">Select GSM</option>
+                  {mixGsmChoices.map((g) => (
+                    <option key={g} value={g}>
+                      {g}
+                    </option>
+                  ))}
+                </select>
+
+                <label style={lbl}>Length (From - To)</label>
+                <input
+                  style={field}
+                  disabled
+                  value={`${row.lengthFrom} - ${row.lengthTo}  (${itemLen.toFixed(2)})`}
+                />
+
+                <label style={lbl}>Total Weight (MT)</label>
+                <input
+                  style={field}
+                  disabled
+                  value={total ? total.toFixed(3) : "-"}
+                />
+
+                <label style={lbl}>No. of Sets *</label>
+                <input
+                  style={field}
+                  type="number"
+                  min="1"
+                  step="1"
+                  value={mixModal.totalSets}
+                  onChange={(e) =>
+                    setMixModal({ ...mixModal, totalSets: e.target.value })
+                  }
+                />
+
+                <label style={lbl}>Weight per Set (MT)</label>
+                <input
+                  style={field}
+                  disabled
+                  value={perSet ? perSet.toFixed(3) : "-"}
+                />
+
+                <label style={lbl}>Shift</label>
+                <select
+                  style={field}
+                  value={mixModal.shift}
+                  onChange={(e) =>
+                    setMixModal({ ...mixModal, shift: e.target.value })
+                  }
+                >
+                  <option value="A">Shift A</option>
+                  <option value="B">Shift B</option>
+                  <option value="C">Shift C</option>
+                </select>
+
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 8,
+                    marginTop: 16,
+                    justifyContent: "flex-end",
+                  }}
+                >
+                  <button
+                    type="button"
+                    disabled={mixSaving}
+                    onClick={() => setMixModal(null)}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    disabled={mixSaving}
+                    onClick={submitMixModal}
+                  >
+                    {mixSaving ? "Saving..." : "Create & Assign"}
+                  </button>
+                </div>
+              </div>
+            </div>,
+            document.body,
+          );
+        })()} */}
     </div>
   );
 };

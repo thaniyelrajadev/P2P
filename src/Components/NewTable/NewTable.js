@@ -152,6 +152,8 @@ const Table = ({
   handleExcelIcon,
   handlePrintIcon,
   handleUploadIcon,
+  rowStyle,
+  compactSNo,
 }) => {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(rows ? rows : 10);
@@ -582,7 +584,7 @@ const Table = ({
             }}
           >
             <h4 className={classes.title} style={{ margin: 0 }}>
-            {title || activityName || ""}
+              {title || activityName || ""}
             </h4>
           </Col>
           {/* Right: icons + filter icon */}
@@ -619,7 +621,7 @@ const Table = ({
               />
             )}
             {showTemplateIcon && (
-              <FaIcons.FaTable 
+              <FaIcons.FaTable
                 color="#000"
                 className={classes.showPlusCircle}
                 onClick={handleTemplateIcon || (() => {})}
@@ -629,16 +631,13 @@ const Table = ({
               <FaIcons.FaUpload
                 className={classes.showUploadIcon}
                 onClick={handleUploadIcon}
-                
               />
             )}
             {showDownloadIcon && (
               <FaIcons.FaDownload
-                
                 onClick={handleDownloadIcon}
                 className={classes.showDownloadIcon}
               />
-             
             )}
             {/* Filter icon */}
             <FaIcons.FaFilter
@@ -683,13 +682,26 @@ const Table = ({
                     </StyledTableCell>
                   )}
                   {!hideSNo && (
-                    <StyledTableCell align="center">S.No</StyledTableCell>
+                    <StyledTableCell
+                      align="center"
+                      style={
+                        compactSNo
+                          ? { width: "1%", padding: "6px 8px" }
+                          : undefined
+                      }
+                    >
+                      S.No
+                    </StyledTableCell>
                   )}
                   {cols.map((headerItem, index) => (
                     <StyledTableCell
                       key={index}
                       align="center"
-                      style={{ cursor: "pointer", position: "relative" }}
+                      style={{
+                        cursor: "pointer",
+                        position: "relative",
+                        ...(headerItem.headerStyle || {}),
+                      }}
                     >
                       <div
                         style={{
@@ -744,9 +756,23 @@ const Table = ({
                         page * rowsPerPage + rowsPerPage,
                       )
                   ).map((item, index) => (
-                    <StyledTableRow key={index}>
+                    <StyledTableRow
+                      key={index}
+                      style={rowStyle ? rowStyle(item) : undefined}
+                    >
                       {!hideSNo && (
-                        <StyledTableCell style={{ textAlign: "center" }}>
+                        <StyledTableCell
+                          style={
+                            compactSNo
+                              ? {
+                                  textAlign: "center",
+                                  width: "1%",
+                                  padding: "4px 8px",
+                                  whiteSpace: "nowrap",
+                                }
+                              : { textAlign: "center" }
+                          }
+                        >
                           {page * rowsPerPage + index + 1}
                         </StyledTableCell>
                       )}
@@ -755,6 +781,7 @@ const Table = ({
                         <StyledTableCell
                           key={key}
                           align={col.align}
+                          style={col.cellStyle}
                           className={col.hover && classes.hoverclass}
                         >
                           {col.render(item)}

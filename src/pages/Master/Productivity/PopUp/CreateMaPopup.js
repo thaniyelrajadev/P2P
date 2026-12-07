@@ -9,7 +9,9 @@ import {
   FaClone,
   FaExclamationTriangle,
   FaEye,
+  FaRegCopy,
   FaTimesCircle,
+  FaTrash,
 } from "react-icons/fa";
 
 const extractProducts = (res) => {
@@ -314,15 +316,17 @@ function CreateMaPopup(props) {
 
   const [productOptions, setProductOptions] = useState([]);
   const [gsmOptions, setGsmOptions] = useState([]);
-  const [selProduct, setSelProduct] = useState("");
+  const [selProduct, setSelProduct] = useState(props.mixRow ? "Mix" : "");
   const [selGsm, setSelGsm] = useState("");
   const [weightList, setWeightList] = useState([]);
   const [targetWeight, setTargetWeight] = useState("");
   const [allocatedWeight, setAllocatedWeight] = useState(0);
   const [allocError, setAllocError] = useState("");
-  const [isMix, setIsMix] = useState(false);
+  const mixRow = props.mixRow;
+  const [isMix, setIsMix] = useState(!!mixRow);
+  // const isMix = false;
 
-  const handleModeChange = (mix) => {
+  const handleModeChange = async (mix) => {
     if (mix === isMix) return;
     setIsMix(mix);
     oldMaNoRef.current = "";
@@ -331,14 +335,27 @@ function CreateMaPopup(props) {
     setMaError("");
     setGenError("");
     setAllocError("");
+    setAllocatedWeight(0);
     setTargetWeight("");
-    setSelProduct("");
+    setSelProduct(mix ? "Mix" : "");
     setSelGsm("");
     setWeightList([]);
     setWeightLoaded(false);
     setAvailableMaList([]);
-    setPrefLength(STANDARD_LENGTH);
-    setMaDetails({});
+    setPrefLength(2800);
+    setMaDetails({ product: mix ? "Mix" : "" });
+    try {
+      const g = mix
+        ? await post(api + "/product-catalog/gsm-options", { type: "Mix" })
+        : await post(api + "/machineOrder/options/gsms/all", {
+            plantId: Number(props?.plantId || 1),
+            product: "",
+          });
+      setGsmOptions(toStrings(g));
+    } catch (err) {
+      console.error("API Error:", err);
+      setGsmOptions([]);
+    }
   };
 
   useEffect(() => {
@@ -357,7 +374,7 @@ function CreateMaPopup(props) {
     const m = findAlloc(weightList, selProduct, selGsm);
     if (m) {
       setAllocatedWeight(Number(m.weight));
-      setTargetWeight(String(m.weight));
+      // setTargetWeight(String(m.weight));
       setAllocError("");
     } else {
       setAllocatedWeight(0);
@@ -367,6 +384,10 @@ function CreateMaPopup(props) {
   }, [selProduct, selGsm, weightList, weightLoaded, isMix]);
 
   const [prefLength, setPrefLength] = useState(2800);
+  const [roundMode, setRoundMode] = useState(null);
+  useEffect(() => {
+    setRoundMode(null);
+  }, [targetWeight, prefLength, maDetails?.combinationDetail, selGsm]);
 
   // const [moRows, setMoRows] = useState([]);
   // const [generated, setGenerated] = useState([]);
@@ -445,10 +466,14 @@ function CreateMaPopup(props) {
   const [childReels, setChildReels] = useState([]);
 
   const handleGenerate = () => {
-    if (!oldMaNoRef.current) {
+    if (!isMix && !oldMaNoRef.current) {
       setGenError("Please clone data first (select Plan Date and clone an MA)");
       return;
     }
+    // if (needsRound) {
+    //   setGenError("Round the sets using Ceil or Floor");
+    //   return;
+    // }
     setGenError("");
     const err = validateCombination(
       maDetails?.combinationDetail,
@@ -466,8 +491,10 @@ function CreateMaPopup(props) {
           cutNo: p.cutNo,
           gsm: maDetails?.gsm ?? "",
           // X1 -> auto fill, X2+ -> user enters
-          sizeA: p.rows === 1 ? p.sizeA : "",
-          sizeB: p.rows === 1 ? p.sizeB : "",
+          sizeA: p.sizeA,
+          sizeB: p.sizeB,
+          // sizeA: p.rows === 1 ? p.sizeA : "",
+          // sizeB: p.rows === 1 ? p.sizeB : "",
           modeOfPacking: maDetails?.modeOfPacking ?? "",
         });
       }
@@ -476,7 +503,7 @@ function CreateMaPopup(props) {
   };
 
   const handleAddChild = () => {
-    if (!oldMaNoRef.current) {
+    if (!isMix && !oldMaNoRef.current) {
       setGenError("Please clone data first (select Plan Date and clone an MA)");
       return;
     }
@@ -492,6 +519,25 @@ function CreateMaPopup(props) {
       },
     ]);
     setMaDetails((prev) => ({ ...prev, combinationDetail: "", deckle: "" }));
+  };
+
+  const handleDeleteLastChild = () => {
+    const next = childReels.slice(0, -1);
+    setChildReels(next);
+    setGenError("");
+    if (!next.length) {
+      setMaDetails((prev) => ({ ...prev, combinationDetail: "", deckle: "" }));
+      return;
+    }
+    const allFilled = next.every((r) => r.cutNo !== "" && r.sizeA !== "");
+    const cutsOk = next.every((_, i) => !getCutError(next, i));
+    if (allFilled && cutsOk) {
+      setMaDetails((prev) => ({
+        ...prev,
+        combinationDetail: buildCombination(next),
+        deckle: buildDeckleFromReels(next),
+      }));
+    }
   };
 
   const handleReelChange = (idx, key, val) => {
@@ -783,6 +829,13 @@ function CreateMaPopup(props) {
   useEffect(() => {
     (async () => {
       try {
+        if (props.mixRow) {
+          const m = await post(api + "/product-catalog/gsm-options", {
+            type: "Mix",
+          });
+          setGsmOptions(toStrings(m));
+          return;
+        }
         const [p, g] = await Promise.all([
           post(api + "/machineOrder/options/products/all", {
             ...optPayload(),
@@ -961,19 +1014,23 @@ function CreateMaPopup(props) {
   // );
 
   const handleSubmit = () => {
-    if (!maDetails?.manufacturingAdviceNo?.toString().trim()) {
+    if (!isMix && !maDetails?.manufacturingAdviceNo?.toString().trim()) {
       setMaError("MA Number is Required");
       return;
     }
-    if (!oldMaNoRef.current) {
+    if (!isMix && !oldMaNoRef.current) {
       setMaError("Enter a valid existing MA number");
       return;
     }
     if (!selProduct || !selGsm) return setMaError("Select Product and GSM");
-    if (!allocatedWeight) return setMaError("Selected combo is not allocated");
-    if (Math.abs(target - allocatedWeight) > 0.0005)
-      return setMaError(`Prime needs allocated weight (${allocatedWeight} MT)`);
+    if (!isMix && !allocatedWeight)
+      return setMaError("Selected combo is not allocated");
+    if (weightError) return setMaError(weightError);
+    if (!(target > 0)) return setMaError("Weight is required");
+    // if (Math.abs(target - allocatedWeight) > 0.0005)
+    //   return setMaError(`Prime needs allocated weight (${allocatedWeight} MT)`);
     if (derivedLenError) return setMaError(derivedLenError);
+    if (needsRound) return setMaError("Round the sets using Ceil or Floor");
     // const newSets = Number(maDetails.noOfSets);
     const newSets = sets;
     if (!newSets || newSets < 1) {
@@ -1036,13 +1093,50 @@ function CreateMaPopup(props) {
     // });
   };
 
+  const handleMixSave = () => {
+    const max = Number(mixRow.calWeight);
+    const err =
+      (!selGsm && "Select GSM") ||
+      (!(target > 0) && "Weight is invalid") ||
+      (max > 0 && target > max + 0.0005 && `Weight cannot exceed ${max} MT`) ||
+      (needsRound && "Round the sets using Ceil or Floor") ||
+      derivedLenError ||
+      (!maDetails.combinationDetail && "Combination is required") ||
+      comboError ||
+      (!childReels.length && "Add child reels or click Generate") ||
+      (childReels.some((r) => r.cutNo === "" || r.sizeA === "") &&
+        "Enter Cut No and Size A") ||
+      (childReels.some((_, i) => getCutError(childReels, i)) &&
+        "Cut No must be in order") ||
+      widthError;
+    if (err) return setMaError(err);
+    setMaError("");
+    props.onMixSave({
+      gsm: String(selGsm),
+      noOfSets: sets,
+      weightMt: target,
+      combinationDetail: maDetails.combinationDetail,
+      deckle: maDetails.deckle,
+      reels: [...childReels]
+        .sort((a, b) => Number(a.cutNo) - Number(b.cutNo))
+        .map((r) => ({
+          cutNo: Number(r.cutNo),
+          sizeA: Number(r.sizeA),
+          sizeB: Number(r.sizeB) || 0,
+        })),
+    });
+  };
+
   const handleCreatePrime = () => {
     setTypeOpen(false);
     props.saveDetails({
       oldMaNo: oldMaNoRef.current,
       product: selProduct,
       gsm: selGsm,
+      // planDate: maDetails.planDate,
       planDate: maDetails.planDate,
+      maType: isMix ? "Mix" : "Prime",
+      product: isMix ? "Mix" : selProduct,
       noOfSets: sets,
       weightMt: Number(target.toFixed(3)),
       combinationDetail: maDetails.combinationDetail,
@@ -1066,11 +1160,13 @@ function CreateMaPopup(props) {
     // if (!(target > 0)) return setMaError("Target weight is required");
     if (!selProduct || !selGsm) return setMaError("Select Product and GSM");
     if (!(target > 0)) return setMaError("Weight is required");
+    if (weightError) return setMaError(weightError);
     if (!maDetails.combinationDetail)
       return setMaError("Combination is required");
     if (derivedLenError) return setMaError(derivedLenError);
     if (comboError) return setMaError(comboError);
     if (lenError) return setMaError(lenError);
+    if (needsRound) return setMaError("Round the sets using Ceil or Floor");
     if (!sets) return setMaError("No. of Sets is invalid");
     setMaError("");
     props.saveMix({
@@ -1245,6 +1341,20 @@ function CreateMaPopup(props) {
       );
     }
 
+    if (isMix && field.name === "product") {
+      return (
+        <div className={styles.field} key={field.name}>
+          <label className={styles.label}>{field.label}</label>
+          <input
+            className={styles.input}
+            type="text"
+            value="Mix Product"
+            readOnly
+          />
+        </div>
+      );
+    }
+
     if (field.name === "product" || field.name === "gsm") {
       const isP = field.name === "product";
       return (
@@ -1256,13 +1366,28 @@ function CreateMaPopup(props) {
             onChange={isP ? handleProductChange : handleGsmChange}
             disabled={isP ? false : !selProduct}
           >
-            <option value="">Select {field.label}</option>
+            {/* <option value="">Select {field.label}</option> */}
+            <option value="">
+              {isMix && !isP ? "Select" : `Select ${field.label}`}
+            </option>
             {(isP ? productOptions : gsmOptions).map((o) => (
               <option key={o} value={o}>
                 {o}
               </option>
             ))}
           </select>
+        </div>
+      );
+    }
+    if (mixRow && field.name === "weightMt") {
+      return (
+        <div className={styles.field} key={field.name}>
+          <label className={styles.label}>{field.label}</label>
+          <input
+            className={styles.input}
+            value={target ? target.toFixed(3) : ""}
+            readOnly
+          />
         </div>
       );
     }
@@ -1275,9 +1400,13 @@ function CreateMaPopup(props) {
             type="number"
             value={targetWeight}
             onChange={(e) => setTargetWeight(e.target.value)}
+            placeholder={allocatedWeight ? `Max ${allocatedWeight}` : ""}
             disabled={!selProduct || !selGsm}
           />
-          {allocError && <span className={styles.errMsg}>{allocError}</span>}
+          {/* {allocError && <span className={styles.errMsg}>{allocError}</span>} */}
+          {(allocError || weightError) && (
+            <span className={styles.errMsg}>{allocError || weightError}</span>
+          )}
         </div>
       );
     }
@@ -1296,8 +1425,57 @@ function CreateMaPopup(props) {
     // if (field.name === "weightMt") {
     //   value = derivedWeight ? derivedWeight.toFixed(2) : "";
     // }
+    // if (field.name === "noOfSets") {
+    //   value = sets || "";
+    // }
+
     if (field.name === "noOfSets") {
-      value = sets || "";
+      const btn = (label, mode, ok) => (
+        <button
+          type="button"
+          disabled={!ok}
+          title={ok ? label : `${label} not allowed for ${rawFixed}`}
+          onClick={() => setRoundMode(roundMode === mode ? null : mode)}
+          style={{
+            padding: "4px 8px",
+            borderRadius: 6,
+            border: "1px solid #1976d2",
+            background: roundMode === mode ? "#1976d2" : "#fff",
+            color: roundMode === mode ? "#fff" : "#1976d2",
+            opacity: ok ? 1 : 0.4,
+            cursor: ok ? "pointer" : "not-allowed",
+            fontSize: 12,
+            fontWeight: 600,
+          }}
+        >
+          {label}
+        </button>
+      );
+      return (
+        <div className={styles.field} key={field.name}>
+          <label className={styles.label}>{field.label}</label>
+          <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+            <input
+              className={styles.input}
+              type="text"
+              value={sets || ""}
+              readOnly
+            />
+            {!whole && rawSets > 0 && (
+              <>
+                {(!mixRow || canCeil) && btn("Ceil", "ceil", canCeil)}
+                {(!mixRow || canFloor) && btn("Floor", "floor", canFloor)}
+                {mixRow && !canCeil && !canFloor && (
+                  <span className={styles.errMsg}>
+                    No set option within 2600-3000 m
+                    {lengthSuggestion ? `. Try length ${lengthSuggestion}` : ""}
+                  </span>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      );
     }
 
     if (field.name === "combinationDetail") {
@@ -1310,6 +1488,66 @@ function CreateMaPopup(props) {
             value={value}
             onChange={handleComboChange}
           />
+          {mixRow && (
+            <div
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: 8,
+                marginTop: 4,
+                fontSize: 12,
+                color: "#64748b",
+                width: "100%",
+                maxWidth: "100%",
+                minWidth: 0,
+                boxSizing: "border-box",
+              }}
+            >
+              <span
+                style={{
+                  flex: "1 1 0",
+                  minWidth: 0,
+                  overflowWrap: "anywhere",
+                  wordBreak: "break-word",
+                }}
+              >
+                Example: <code>(92X1)/63+(92X1)/63+(92X1)/63</code>
+              </span>
+              {!value && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const ex = "(92X1)/63+(92X1)/63+(92X1)/63";
+                    setMaDetails((prev) => ({
+                      ...prev,
+                      combinationDetail: ex,
+                      deckle: buildDeckleFromCombination(ex),
+                    }));
+                    setChildReels([]);
+                    setGenError("");
+                  }}
+                  title="Copy example"
+                  aria-label="Copy example"
+                  style={{
+                    flexShrink: 0,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 4,
+                    background: "transparent",
+                    color: "#1976d2",
+                    border: "1px solid #1976d2",
+                    borderRadius: 6,
+                    padding: "2px 8px",
+                    fontSize: 12,
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  <FaRegCopy color="blue" />
+                </button>
+              )}
+            </div>
+          )}
           {comboError && <span className={styles.errMsg}>{comboError}</span>}
           {!comboError && comboWarn && (
             <span style={{ color: "#c58a00", fontSize: 12, fontWeight: 600 }}>
@@ -1406,7 +1644,26 @@ function CreateMaPopup(props) {
   //     : 0;
   // const totalReelWeight = childReels.reduce((s, r) => s + reelWeight(r), 0);
 
-  const target = Number(targetWeight) || 0;
+  const mixLen = mixRow
+    ? Number(mixRow.lengthTo) - Number(mixRow.lengthFrom)
+    : 0;
+  const target = mixRow
+    ? Number(
+        (
+          (mixLen * Number(mixRow.deckleWidth) * (Number(selGsm) || 0)) /
+          1e8
+        ).toFixed(3),
+      )
+    : Number(targetWeight) || 0;
+  const MIN_WEIGHT = 0.001;
+  const weightError =
+    targetWeight === ""
+      ? ""
+      : target < MIN_WEIGHT
+        ? `Weight must be at least ${MIN_WEIGHT} MT`
+        : allocatedWeight && target > allocatedWeight
+          ? `Weight cannot exceed allocated ${allocatedWeight} MT`
+          : "";
   const widthM = sizeASumOf(maDetails?.combinationDetail) / 100;
   const gsmNum = Number(selGsm);
 
@@ -1414,10 +1671,40 @@ function CreateMaPopup(props) {
     !comboError && !lenError && gsmNum > 0
       ? setWeightMt(prefLength, maDetails?.combinationDetail, gsmNum)
       : 0;
+  // const sets =
+  //   setWt > 0 && target > 0 ? Math.max(1, Math.round(target / setWt)) : 0;
+  const rawSets = mixRow
+    ? mixLen / STANDARD_LENGTH
+    : setWt > 0 && target > 0
+      ? target / setWt
+      : 0;
+  const rawFixed = Number(rawSets.toFixed(2));
+  const whole = rawFixed === Math.round(rawFixed);
+  const frac = rawFixed - Math.floor(rawFixed);
+  const inRange = (n) =>
+    n >= 1 && mixLen / n >= MIN_LEN && mixLen / n <= MAX_LEN;
+  const canCeil = mixRow
+    ? !whole && inRange(Math.ceil(rawFixed))
+    : rawSets > 0 && !whole && frac > 0.4;
+  const canFloor = mixRow
+    ? !whole && inRange(Math.floor(rawFixed))
+    : rawSets > 0 && !whole && frac < 0.5 && Math.floor(rawFixed) >= 1;
+  const needsRound = rawSets > 0 && !whole && !roundMode;
   const sets =
-    setWt > 0 && target > 0 ? Math.max(1, Math.round(target / setWt)) : 0;
-  const derivedSetLength =
-    sets > 0 && widthM > 0 && gsmNum > 0
+    rawSets <= 0
+      ? 0
+      : whole
+        ? Math.round(rawFixed)
+        : roundMode === "ceil"
+          ? Math.ceil(rawFixed)
+          : roundMode === "floor"
+            ? Math.floor(rawFixed)
+            : rawFixed;
+  const derivedSetLength = mixRow
+    ? sets > 0
+      ? mixLen / sets
+      : 0
+    : sets > 0 && widthM > 0 && gsmNum > 0
       ? (target * 1e6) / (sets * widthM * gsmNum)
       : 0;
   const derivedLenError =
@@ -1426,6 +1713,23 @@ function CreateMaPopup(props) {
       ? `Derived length ${derivedSetLength.toFixed(2)} is outside ${MIN_LEN} to ${MAX_LEN}`
       : "";
   const derivedWeight = target;
+  const lengthSuggestion = (() => {
+    if (!mixRow || mixLen <= 0 || whole || canCeil || canFloor) return "";
+    const base = Math.max(1, Math.floor(mixLen / STANDARD_LENGTH));
+    const opts = [];
+    for (let n = Math.max(1, base - 1); n <= base + 2; n++) {
+      const lo = n * MIN_LEN;
+      const hi = n * MAX_LEN;
+      const L = mixLen < lo ? lo : mixLen > hi ? hi : mixLen;
+      opts.push({ n, L, d: Math.abs(L - mixLen) });
+    }
+    opts.sort((a, b) => a.d - b.d);
+    return opts
+      .slice(0, 2)
+      .sort((a, b) => a.L - b.L)
+      .map((o) => `${o.L} m (${o.n} sets)`)
+      .join(" or ");
+  })();
   const reelWeight = (r) =>
     allSizeAFilled && totalSizeA > 0
       ? (target * (Number(r.sizeA) || 0)) / totalSizeA
@@ -1445,11 +1749,13 @@ function CreateMaPopup(props) {
           >
             <FaArrowLeft />
           </button>
-          <div className={styles.title}>Create Manual MA</div>
+          <div className={styles.title}>
+            {mixRow ? "Create Mix MA" : "Create Manual MA"}
+          </div>
           <div
             style={{
               position: "relative",
-              display: "inline-flex",
+              display: mixRow ? "none" : "inline-flex",
               marginLeft: 16,
               padding: 3,
               borderRadius: 999,
@@ -1585,7 +1891,13 @@ function CreateMaPopup(props) {
         <div className={styles.grid}>
           {FIELDS.filter(
             (f) => !isMix || !["grain", "ccDate"].includes(f.name),
-          ).map(renderField)}
+          ).map((f) =>
+            renderField(
+              isMix && f.name === "gsm"
+                ? { ...f, label: "Choose average GSM to calculate weight" }
+                : f,
+            ),
+          )}
 
           {/* <div className={styles.field}>
             <label className={styles.label}>Standard Length (m)</label>
@@ -1803,19 +2115,14 @@ function CreateMaPopup(props) {
           </div>
         </div> */}
 
-        <div
-          style={{ width: "100%", display: isMix ? "none" : undefined }}
-          className={styles.childWrap}
-        >
+        <div style={{ width: "100%" }} className={styles.childWrap}>
           <div className={styles.sectionTitle}>
             <span>Child Reels</span>
             {childReels.length > 0 && (
               <span className={styles.childMeta}>
                 <span className={styles.chip}>{childReels.length} reels</span>
                 <span className={styles.chip}>Sets: {sets}</span>
-                <span className={styles.chip}>
-                  Total Sets: {sets * childReels.length}
-                </span>
+                <span className={styles.chip}>Total Sets: {sets}</span>
               </span>
             )}
             <div
@@ -1846,6 +2153,16 @@ function CreateMaPopup(props) {
               })}
             </div>
           </div>
+          {mixRow &&
+            widthM > 0 &&
+            r2(widthM * 100) !== Number(mixRow.deckleWidth) && (
+              <span style={{ color: "#c58a00", fontSize: 12, fontWeight: 600 }}>
+                Your deckle width is {Number(mixRow.deckleWidth)} given in
+                weight details, but this combination gives {r2(widthM * 100)}{" "}
+                (difference{" "}
+                {r2(Math.abs(widthM * 100 - Number(mixRow.deckleWidth)))})
+              </span>
+            )}
           {genError && <span className={styles.errMsg}>{genError}</span>}
           {widthError && <span className={styles.errMsg}>{widthError}</span>}
           {!widthError && widthWarn && (
@@ -1864,6 +2181,7 @@ function CreateMaPopup(props) {
                   <th style={{ textAlign: "center" }}>Weight (MT)</th>
                   <th style={{ textAlign: "center" }}>No. of Sets</th>
                   <th style={{ textAlign: "center" }}>Mode of Packing</th>
+                  <th style={{ textAlign: "center" }}>Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -1930,6 +2248,23 @@ function CreateMaPopup(props) {
                         <td style={{ textAlign: "center" }}>
                           {r.modeOfPacking}
                         </td>
+                        <td style={{ textAlign: "center" }}>
+                          {i === childReels.length - 1 && (
+                            <button
+                              type="button"
+                              onClick={handleDeleteLastChild}
+                              title="Delete last reel"
+                              aria-label="Delete last reel"
+                              style={{
+                                background: "none",
+                                border: "none",
+                                cursor: "pointer",
+                              }}
+                            >
+                              <FaTrash color="red" />
+                            </button>
+                          )}
+                        </td>
                       </tr>
                     );
                   })
@@ -1943,9 +2278,8 @@ function CreateMaPopup(props) {
                     <td style={{ textAlign: "center" }}>
                       {derivedWeight.toFixed(3)}
                     </td>
-                    <td style={{ textAlign: "center" }}>
-                      {sets * childReels.length}
-                    </td>
+                    <td style={{ textAlign: "center" }}>{sets}</td>
+                    <td></td>
                     <td></td>
                   </tr>
                 )}
@@ -1968,11 +2302,13 @@ function CreateMaPopup(props) {
           <button
             type="button"
             className={`${styles.btn} ${styles.save}`}
-            onClick={isMix ? handleCreateMix : handleSubmit}
+            // onClick={isMix ? handleCreateMix : handleSubmit}
+            onClick={() => (mixRow ? handleMixSave() : handleSubmit())}
           >
-            Save
+            {mixRow ? "Save & Next" : "Save"}
+            {/* <FaChevronDown style={{ fontSize: 12, marginLeft: 4 }} /> */}
           </button>
-          {false && (
+          {typeOpen && (
             <div
               style={{
                 position: "absolute",

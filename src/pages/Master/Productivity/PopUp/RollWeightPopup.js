@@ -1,20 +1,10 @@
-
 import React, { useState, useEffect, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import useFetch from "use-http";
 
-import {
-  FiX,
-  FiLoader,
-  FiPlus,
-  FiInfo,
-} from "react-icons/fi";
+import { FiX, FiLoader, FiPlus, FiInfo } from "react-icons/fi";
 
-import {
-  FaBalanceScale,
-  FaEdit,
-  FaTrash,
-} from "react-icons/fa";
+import { FaBalanceScale, FaEdit, FaTrash } from "react-icons/fa";
 
 import api from "../../../../Api";
 import DataTable from "../DataTable";
@@ -24,10 +14,7 @@ import classes from "../ReassignRejectedJumbo.module.css";
 // COMPONENT
 // ============================================================
 
-const getExpectedLengthFrom = (
-  rows,
-  currentRollWghtId = null
-) => {
+const getExpectedLengthFrom = (rows, currentRollWghtId = null) => {
   const currentId =
     currentRollWghtId != null && currentRollWghtId !== ""
       ? Number(currentRollWghtId)
@@ -39,24 +26,14 @@ const getExpectedLengthFrom = (
 
       const id = Number(entry.rollWghtId);
 
-      return (
-        Number.isFinite(id) &&
-        (currentId === null || id < currentId)
-      );
+      return Number.isFinite(id) && (currentId === null || id < currentId);
     })
-    .sort(
-      (a, b) =>
-        Number(a.rollWghtId) - Number(b.rollWghtId)
-    );
+    .sort((a, b) => Number(a.rollWghtId) - Number(b.rollWghtId));
 
   const previousRow =
-    previousRows.length > 0
-      ? previousRows[previousRows.length - 1]
-      : null;
+    previousRows.length > 0 ? previousRows[previousRows.length - 1] : null;
 
-  return previousRow?.lengthTo != null
-    ? String(previousRow.lengthTo)
-    : "0";
+  return previousRow?.lengthTo != null ? String(previousRow.lengthTo) : "0";
 };
 
 const RollWeightPopup = ({
@@ -64,6 +41,7 @@ const RollWeightPopup = ({
   onClose,
   currentJumbo,
   onChanged,
+  readOnly = false,
 }) => {
   const { get, post, response } = useFetch(api, {
     cachePolicy: "no-cache",
@@ -93,10 +71,7 @@ const RollWeightPopup = ({
     setValue,
     getValues,
     watch,
-    formState: {
-      errors,
-      isSubmitting,
-    },
+    formState: { errors, isSubmitting },
   } = useForm({
     defaultValues: {
       rollWghtId: null,
@@ -119,9 +94,9 @@ const RollWeightPopup = ({
   const selectedProduct = watch("product");
   const selectedWeightId = watch("rollWghtId");
   const isEditMode =
-  selectedWeightId !== null &&
-  selectedWeightId !== undefined &&
-  selectedWeightId !== "";
+    selectedWeightId !== null &&
+    selectedWeightId !== undefined &&
+    selectedWeightId !== "";
 
   const isMix = selectedType === "Mix";
 
@@ -132,15 +107,15 @@ const RollWeightPopup = ({
   const resetAddForm = useCallback(
     (jumbo = currentJumbo, existingWeights = []) => {
       if (!jumbo) return;
-  
+
       reset({
         rollWghtId: null,
         jumboId: jumbo.jumboId,
         itemType: "Prime",
-  
+
         // Automatically use previous row's Length To.
         lengthFrom: getExpectedLengthFrom(existingWeights),
-  
+
         lengthTo: "",
         itemLenght: "",
         deckleWidth: jumbo.deckleWidth ?? "",
@@ -148,14 +123,14 @@ const RollWeightPopup = ({
         product: "",
         gsm: "",
         batchNo: jumbo.batchNo || "",
-  
+
         speed: "",
         theoreticalDraw: "",
       });
-  
+
       setGsmOptions([]);
     },
-    [currentJumbo, reset]
+    [currentJumbo, reset],
   );
 
   // ============================================================
@@ -168,16 +143,16 @@ const RollWeightPopup = ({
         setWeightList([]);
         return [];
       }
-  
+
       setWeightLoading(true);
-  
+
       try {
         const res = await get(
-          `/rollitemweight/by-jumbo/${jumboId}?_t=${new Date().getTime()}`
+          `/rollitemweight/by-jumbo/${jumboId}?_t=${new Date().getTime()}`,
         );
-  
+
         let list = [];
-  
+
         if (Array.isArray(res)) {
           list = res;
         } else if (Array.isArray(res?.data)) {
@@ -185,24 +160,21 @@ const RollWeightPopup = ({
         } else if (Array.isArray(res?.result)) {
           list = res.result;
         }
-  
+
         setWeightList(list);
-  
+
         return list;
       } catch (err) {
-        console.error(
-          "Failed to load roll item weights:",
-          err
-        );
-  
+        console.error("Failed to load roll item weights:", err);
+
         setWeightList([]);
-  
+
         return [];
       } finally {
         setWeightLoading(false);
       }
     },
-    [get]
+    [get],
   );
 
   // ============================================================
@@ -217,12 +189,9 @@ const RollWeightPopup = ({
       }
 
       try {
-        const res = await post(
-          "/machineOrder/options/products/all",
-          {
-            plantId: Number(plantId),
-          }
-        );
+        const res = await post("/machineOrder/options/products/all", {
+          plantId: Number(plantId),
+        });
 
         let list = [];
 
@@ -240,7 +209,7 @@ const RollWeightPopup = ({
         setProductOptions([]);
       }
     },
-    [post]
+    [post],
   );
 
   // ============================================================
@@ -257,13 +226,10 @@ const RollWeightPopup = ({
       setGsmOptionsLoading(true);
 
       try {
-        const res = await post(
-          "/machineOrder/options/gsms/all",
-          {
-            plantId: Number(plantId),
-            product: product,
-          }
-        );
+        const res = await post("/machineOrder/options/gsms/all", {
+          plantId: Number(plantId),
+          product: product,
+        });
 
         let list = [];
 
@@ -283,7 +249,7 @@ const RollWeightPopup = ({
         setGsmOptionsLoading(false);
       }
     },
-    [post]
+    [post],
   );
 
   // ============================================================
@@ -317,14 +283,10 @@ const RollWeightPopup = ({
   const handleTypeChange = (e) => {
     const type = e.target.value;
 
-    setValue(
-      "product",
-      type === "Mix" ? "Mix Product" : "",
-      {
-        shouldValidate: true,
-        shouldDirty: true,
-      }
-    );
+    setValue("product", type === "Mix" ? "Mix Product" : "", {
+      shouldValidate: true,
+      shouldDirty: true,
+    });
 
     setValue("gsm", "", {
       shouldValidate: true,
@@ -423,8 +385,7 @@ const RollWeightPopup = ({
     }
 
     // Weight in MT.
-    const calculatedWeight =
-      (itemLength * deckleWidth * gsm) / 100000000;
+    const calculatedWeight = (itemLength * deckleWidth * gsm) / 100000000;
 
     setValue("calWeight", calculatedWeight.toFixed(3), {
       shouldValidate: true,
@@ -438,29 +399,31 @@ const RollWeightPopup = ({
 
   useEffect(() => {
     if (!isOpen || !currentJumbo?.jumboId) return;
-  
+
     let cancelled = false;
-  
+
     const initialize = async () => {
       // Initially reset to Add mode.
       resetAddForm(currentJumbo, []);
-  
+
       setProductOptions([]);
       setGsmOptions([]);
-  
+
       const [weights] = await Promise.all([
         fetchWeightsForJumbo(currentJumbo.jumboId),
-        fetchProductOptions(currentJumbo.plantId),
+        readOnly
+          ? Promise.resolve()
+          : fetchProductOptions(currentJumbo.plantId),
       ]);
-  
+
       // Set the correct starting length using fetched rows.
       if (!cancelled) {
         resetAddForm(currentJumbo, weights);
       }
     };
-  
+
     initialize();
-  
+
     return () => {
       cancelled = true;
     };
@@ -470,6 +433,7 @@ const RollWeightPopup = ({
     resetAddForm,
     fetchWeightsForJumbo,
     fetchProductOptions,
+    readOnly,
   ]);
 
   // ============================================================
@@ -516,10 +480,7 @@ const RollWeightPopup = ({
 
         calculatedWeight = Number(formData.calWeight);
 
-        if (
-          !Number.isFinite(calculatedWeight) ||
-          calculatedWeight <= 0
-        ) {
+        if (!Number.isFinite(calculatedWeight) || calculatedWeight <= 0) {
           window.alert("Please enter a valid Mix weight.");
           return;
         }
@@ -545,37 +506,34 @@ const RollWeightPopup = ({
         product = formData.product;
         gsm = String(formData.gsm);
 
-        calculatedWeight =
-          (itemLength * deckleWidth * gsmValue) / 100000000;
+        calculatedWeight = (itemLength * deckleWidth * gsmValue) / 100000000;
       }
 
       const payload = {
-        rollWghtId: formData.rollWghtId
-          ? Number(formData.rollWghtId)
-          : null,
-      
+        rollWghtId: formData.rollWghtId ? Number(formData.rollWghtId) : null,
+
         jumboId: Number(currentJumbo.jumboId),
-      
+
         itemType: itemType,
-      
+
         lengthFrom: lengthFrom,
-      
+
         lengthTo: lengthTo,
-      
+
         itemLenght: Number(itemLength.toFixed(2)),
-      
+
         deckleWidth: deckleWidth,
-      
+
         calWeight: Number(calculatedWeight.toFixed(3)),
-      
+
         product: product,
-      
+
         gsm: gsm,
-      
+
         batchNo: currentJumbo.batchNo || "",
-      
+
         speed: formData.speed || null,
-      
+
         theoreticalDraw: formData.theoreticalDraw || null,
       };
 
@@ -583,9 +541,9 @@ const RollWeightPopup = ({
 
       if (response.ok || res !== undefined) {
         const refreshedWeights = await fetchWeightsForJumbo(
-          currentJumbo.jumboId
+          currentJumbo.jumboId,
         );
-        
+
         // Reset to Add mode using the latest saved row.
         resetAddForm(currentJumbo, refreshedWeights);
 
@@ -614,113 +572,88 @@ const RollWeightPopup = ({
       entry.product &&
       currentJumbo?.plantId != null
     ) {
-      fetchGsmOptions(
-        currentJumbo.plantId,
-        entry.product
-      );
+      fetchGsmOptions(currentJumbo.plantId, entry.product);
     } else {
       setGsmOptions([]);
     }
 
     reset({
       rollWghtId: entry.rollWghtId ?? null,
-    
-      jumboId:
-        entry.jumboId ?? currentJumbo?.jumboId,
-    
+
+      jumboId: entry.jumboId ?? currentJumbo?.jumboId,
+
       itemType: itemType,
-    
+
       lengthFrom: entry.lengthFrom ?? "",
-    
+
       lengthTo: entry.lengthTo ?? "",
-    
+
       itemLenght: entry.itemLenght ?? "",
-    
-      deckleWidth:
-        entry.deckleWidth ??
-        currentJumbo?.deckleWidth ??
-        "",
-    
+
+      deckleWidth: entry.deckleWidth ?? currentJumbo?.deckleWidth ?? "",
+
       calWeight: entry.calWeight ?? "",
-    
-      product:
-        itemType === "Mix"
-          ? "Mix Product"
-          : entry.product ?? "",
-    
-      gsm:
-        itemType === "Mix"
-          ? ""
-          : entry.gsm ?? "",
-    
-      batchNo:
-        entry.batchNo ??
-        currentJumbo?.batchNo ??
-        "",
-    
+
+      product: itemType === "Mix" ? "Mix Product" : (entry.product ?? ""),
+
+      gsm: itemType === "Mix" ? "" : (entry.gsm ?? ""),
+
+      batchNo: entry.batchNo ?? currentJumbo?.batchNo ?? "",
+
       speed: entry.speed ?? "",
-    
+
       theoreticalDraw: entry.theoreticalDraw ?? "",
     });
   };
 
-  
   // ============================================================
   // DELETE WEIGHT ROW
   // ============================================================
 
   // ============================================================
-// DELETE WEIGHT ROW
-// ============================================================
+  // DELETE WEIGHT ROW
+  // ============================================================
 
-const handleDeleteWeightRow = async (rollWghtId) => {
-  if (!rollWghtId || !currentJumbo?.jumboId) return;
+  const handleDeleteWeightRow = async (rollWghtId) => {
+    if (!rollWghtId || !currentJumbo?.jumboId) return;
 
-  const confirmed = window.confirm(
-    "Do you want to delete this weight entry?"
-  );
-
-  if (!confirmed) return;
-
-  try {
-    const res = await post(
-      `/rollitemweight/delete/${rollWghtId}`,
-      {}
+    const confirmed = window.confirm(
+      "Do you want to delete this weight entry?",
     );
 
-    if (response.ok || res !== undefined) {
+    if (!confirmed) return;
 
-      // Check which row is currently being edited.
-      const currentFormWeightId = getValues("rollWghtId");
+    try {
+      const res = await post(`/rollitemweight/delete/${rollWghtId}`, {});
 
-      // Fetch updated weight entries after deletion.
-      const refreshedWeights = await fetchWeightsForJumbo(
-        currentJumbo.jumboId
-      );
+      if (response.ok || res !== undefined) {
+        // Check which row is currently being edited.
+        const currentFormWeightId = getValues("rollWghtId");
 
-      // Reset form only when:
-      // 1. Form is in Add mode, OR
-      // 2. The currently edited row was deleted.
-      if (
-        !currentFormWeightId ||
-        Number(currentFormWeightId) === Number(rollWghtId)
-      ) {
-        resetAddForm(currentJumbo, refreshedWeights);
+        // Fetch updated weight entries after deletion.
+        const refreshedWeights = await fetchWeightsForJumbo(
+          currentJumbo.jumboId,
+        );
+
+        // Reset form only when:
+        // 1. Form is in Add mode, OR
+        // 2. The currently edited row was deleted.
+        if (
+          !currentFormWeightId ||
+          Number(currentFormWeightId) === Number(rollWghtId)
+        ) {
+          resetAddForm(currentJumbo, refreshedWeights);
+        }
+
+        // Refresh parent component data.
+        if (onChanged) {
+          await onChanged();
+        }
       }
-
-      // Refresh parent component data.
-      if (onChanged) {
-        await onChanged();
-      }
+    } catch (err) {
+      console.error("Failed to delete roll item weight:", err);
     }
-
-  } catch (err) {
-    console.error(
-      "Failed to delete roll item weight:",
-      err
-    );
-  }
-};
+  };
 
   // ============================================================
   // WEIGHT TABLE COLUMNS
@@ -741,57 +674,40 @@ const handleDeleteWeightRow = async (rollWghtId) => {
       key: "product",
       label: "Product",
       render: (entry) =>
-        entry.itemType === "Mix"
-          ? "Mix Product"
-          : entry.product || "-",
+        entry.itemType === "Mix" ? "Mix Product" : entry.product || "-",
     },
     {
       key: "gsm",
       label: "GSM",
-      render: (entry) =>
-        entry.itemType === "Mix"
-          ? "-"
-          : entry.gsm || "-",
+      render: (entry) => (entry.itemType === "Mix" ? "-" : entry.gsm || "-"),
     },
     {
       key: "lengthFrom",
       label: "Length From",
-      render: (entry) =>
-        entry.lengthFrom != null
-          ? entry.lengthFrom
-          : "-",
+      render: (entry) => (entry.lengthFrom != null ? entry.lengthFrom : "-"),
     },
     {
       key: "lengthTo",
       label: "Length To",
-      render: (entry) =>
-        entry.lengthTo != null
-          ? entry.lengthTo
-          : "-",
+      render: (entry) => (entry.lengthTo != null ? entry.lengthTo : "-"),
     },
     {
       key: "itemLenght",
       label: "Item Length",
       render: (entry) =>
-        entry.itemLenght != null
-          ? Number(entry.itemLenght).toFixed(2)
-          : "-",
+        entry.itemLenght != null ? Number(entry.itemLenght).toFixed(2) : "-",
     },
     {
       key: "deckleWidth",
       label: "Width (CM)",
       render: (entry) =>
-        entry.deckleWidth != null
-          ? Number(entry.deckleWidth).toFixed(2)
-          : "-",
+        entry.deckleWidth != null ? Number(entry.deckleWidth).toFixed(2) : "-",
     },
     {
       key: "calWeight",
       label: "Weight (MT)",
       render: (entry) =>
-        entry.calWeight != null
-          ? Number(entry.calWeight).toFixed(3)
-          : "-",
+        entry.calWeight != null ? Number(entry.calWeight).toFixed(3) : "-",
     },
     {
       key: "action",
@@ -823,6 +739,10 @@ const handleDeleteWeightRow = async (rollWghtId) => {
     },
   ];
 
+  const visibleWeightColumns = readOnly
+    ? weightColumns.filter((c) => c.key !== "action")
+    : weightColumns;
+
   // ============================================================
   // RETURN NULL WHEN CLOSED
   // ============================================================
@@ -836,10 +756,7 @@ const handleDeleteWeightRow = async (rollWghtId) => {
   // ============================================================
 
   return (
-    <div
-      className={classes["popup-overlay"]}
-      onClick={onClose}
-    >
+    <div className={classes["popup-overlay"]} onClick={onClose}>
       <div
         className={classes["popup-box"]}
         style={{
@@ -863,11 +780,10 @@ const handleDeleteWeightRow = async (rollWghtId) => {
 
             <strong>
               Weight Details {" "}
-              {currentJumbo.jumboNumber ||
-                currentJumbo.rollNo ||
-                "-"} / {currentJumbo.deckleWidth != null
-                  ? `Deckle - ${currentJumbo.deckleWidth} CM`
-                  : "-"}
+              {currentJumbo.jumboNumber || currentJumbo.rollNo || "-"} /{" "}
+              {currentJumbo.deckleWidth != null
+                ? `Deckle - ${currentJumbo.deckleWidth} CM`
+                : "-"}
             </strong>
           </div>
 
@@ -891,30 +807,21 @@ const handleDeleteWeightRow = async (rollWghtId) => {
         {/* POPUP BODY */}
 
         <div className={classes["popup-body"]}>
-
           {/* ADD / EDIT WEIGHT FORM */}
+          {!readOnly && (
+            <form
+              onSubmit={handleSubmit(onSaveWeight)}
+              className={classes["weight-entry-form"]}
+            >
+              <input type="hidden" {...register("rollWghtId")} />
 
-          <form
-            onSubmit={handleSubmit(onSaveWeight)}
-            className={classes["weight-entry-form"]}
-          >
-            <input
-              type="hidden"
-              {...register("rollWghtId")}
-            />
+              <input type="hidden" {...register("jumboId")} />
 
-            <input
-              type="hidden"
-              {...register("jumboId")}
-            />
+              {/* FORM HEADER */}
 
-            {/* FORM HEADER */}
+              {/* PARENT JUMBO INFORMATION */}
 
-            
-
-            {/* PARENT JUMBO INFORMATION */}
-
-            {/* <div className={classes["weight-parent-info"]}>
+              {/* <div className={classes["weight-parent-info"]}>
               <div>
                 <span>Roll Number</span>
                 <strong>
@@ -941,65 +848,94 @@ const handleDeleteWeightRow = async (rollWghtId) => {
               </div>
             </div>
  */}
-            {/* ENTRY DETAILS */}
+              {/* ENTRY DETAILS */}
 
-            <div className={classes["weight-section"]}>
-              <div className={classes["weight-section-heading"]}>
-                
+              <div className={classes["weight-section"]}>
+                <div className={classes["weight-section-heading"]}></div>
 
-                
-              </div>
+                <div className={classes["weight-fields-grid"]}>
+                  {/* TYPE */}
 
-              <div className={classes["weight-fields-grid"]}>
+                  <div className={classes["weight-field"]}>
+                    <label>
+                      Type <span>*</span>
+                    </label>
 
-                {/* TYPE */}
+                    <select
+                      {...register("itemType", {
+                        required: "Type is required",
+                        onChange: handleTypeChange,
+                      })}
+                    >
+                      <option value="Prime">Prime</option>
+                      <option value="Mix">Mix</option>
+                    </select>
 
-                <div className={classes["weight-field"]}>
-                  <label>
-                    Type <span>*</span>
-                  </label>
+                    {errors.itemType && (
+                      <small className={classes["weight-field-error"]}>
+                        {errors.itemType.message}
+                      </small>
+                    )}
+                  </div>
 
-                  <select
-                    {...register("itemType", {
-                      required: "Type is required",
-                      onChange: handleTypeChange,
-                    })}
-                  >
-                    <option value="Prime">Prime</option>
-                    <option value="Mix">Mix</option>
-                  </select>
+                  {/* PRODUCT */}
 
-                  {errors.itemType && (
-                    <small className={classes["weight-field-error"]}>
-                      {errors.itemType.message}
-                    </small>
-                  )}
-                </div>
+                  <div className={classes["weight-field"]}>
+                    <label>
+                      Product <span>*</span>
+                    </label>
 
-                {/* PRODUCT */}
+                    {isMix ? (
+                      <input type="text" value="Mix Product" readOnly />
+                    ) : (
+                      <>
+                        <select
+                          {...register("product", {
+                            required: "Product is required",
+                            onChange: handleProductChange,
+                          })}
+                        >
+                          <option value="">Select Product</option>
 
-                <div className={classes["weight-field"]}>
-                  <label>
-                    Product <span>*</span>
-                  </label>
+                          {productOptions.map((option, index) => (
+                            <option
+                              key={option.value || index}
+                              value={option.value}
+                            >
+                              {option.label}
+                            </option>
+                          ))}
+                        </select>
 
-                  {isMix ? (
-                    <input
-                      type="text"
-                      value="Mix Product"
-                      readOnly
-                    />
-                  ) : (
-                    <>
+                        {errors.product && (
+                          <small className={classes["weight-field-error"]}>
+                            {errors.product.message}
+                          </small>
+                        )}
+                      </>
+                    )}
+                  </div>
+
+                  {/* GSM - PRIME ONLY */}
+
+                  {!isMix && (
+                    <div className={classes["weight-field"]}>
+                      <label>
+                        GSM <span>*</span>
+                      </label>
+
                       <select
-                        {...register("product", {
-                          required: "Product is required",
-                          onChange: handleProductChange,
+                        {...register("gsm", {
+                          required: "GSM is required",
+                          onChange: calculateWeightValues,
                         })}
+                        disabled={!selectedProduct || gsmOptionsLoading}
                       >
-                        <option value="">Select Product</option>
+                        <option value="">
+                          {gsmOptionsLoading ? "Loading GSM..." : "Select GSM"}
+                        </option>
 
-                        {productOptions.map((option, index) => (
+                        {gsmOptions.map((option, index) => (
                           <option
                             key={option.value || index}
                             value={option.value}
@@ -1009,359 +945,298 @@ const handleDeleteWeightRow = async (rollWghtId) => {
                         ))}
                       </select>
 
-                      {errors.product && (
+                      {errors.gsm && (
                         <small className={classes["weight-field-error"]}>
-                          {errors.product.message}
+                          {errors.gsm.message}
                         </small>
                       )}
-                    </>
+                    </div>
                   )}
-                </div>
 
-                {/* GSM - PRIME ONLY */}
+                  {/* SPEED */}
 
-                {!isMix && (
+                  <div className={classes["weight-field"]}>
+                    <label>Speed</label>
+
+                    <input
+                      type="text"
+                      placeholder="Enter speed"
+                      {...register("speed")}
+                    />
+                  </div>
+
+                  {/* THEORETICAL DRAW */}
+
+                  <div className={classes["weight-field"]}>
+                    <label>Theoretical Draw</label>
+
+                    <input
+                      type="text"
+                      placeholder="Enter theoretical draw"
+                      {...register("theoreticalDraw")}
+                    />
+                  </div>
+
+                  {/* LENGTH FROM */}
+
                   <div className={classes["weight-field"]}>
                     <label>
-                      GSM <span>*</span>
+                      Length From <span>*</span>
                     </label>
 
-                    <select
-                      {...register("gsm", {
-                        required: "GSM is required",
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      placeholder="Automatically assigned"
+                      readOnly={!isEditMode}
+                      title={
+                        isEditMode
+                          ? "Editable in Edit mode"
+                          : "Automatically taken from previous weight entry"
+                      }
+                      style={{
+                        background: isEditMode ? "#ffffff" : "#f1f5f9",
+                        cursor: isEditMode ? "text" : "not-allowed",
+                      }}
+                      {...register("lengthFrom", {
+                        required: "Length From is required",
+                        min: {
+                          value: 0,
+                          message: "Length cannot be negative",
+                        },
                         onChange: calculateWeightValues,
                       })}
-                      disabled={
-                        !selectedProduct ||
-                        gsmOptionsLoading
-                      }
-                    >
-                      <option value="">
-                        {gsmOptionsLoading
-                          ? "Loading GSM..."
-                          : "Select GSM"}
-                      </option>
+                    />
 
-                      {gsmOptions.map((option, index) => (
-                        <option
-                          key={option.value || index}
-                          value={option.value}
-                        >
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
+                    <small>
+                      {isEditMode
+                        ? "Must match the previous entry's Length To"
+                        : "Automatically assigned from the previous entry"}
+                    </small>
 
-                    {errors.gsm && (
+                    {errors.lengthFrom && (
                       <small className={classes["weight-field-error"]}>
-                        {errors.gsm.message}
+                        {errors.lengthFrom.message}
                       </small>
                     )}
                   </div>
-                )}
 
-{/* SPEED */}
+                  {/* LENGTH TO */}
 
-<div className={classes["weight-field"]}>
-  <label>Speed</label>
+                  {/* LENGTH TO */}
 
-  <input
-    type="text"
-    placeholder="Enter speed"
-    {...register("speed")}
-  />
-</div>
+                  <div className={classes["weight-field"]}>
+                    <label>
+                      Length To <span>*</span>
+                    </label>
 
-{/* THEORETICAL DRAW */}
-
-<div className={classes["weight-field"]}>
-  <label>Theoretical Draw</label>
-
-  <input
-    type="text"
-    placeholder="Enter theoretical draw"
-    {...register("theoreticalDraw")}
-  />
-</div>
-
-                {/* LENGTH FROM */}
-
-             
-<div className={classes["weight-field"]}>
-  <label>
-    Length From <span>*</span>
-  </label>
-
-  <input
-    type="number"
-    step="0.01"
-    min="0"
-    placeholder="Automatically assigned"
-    readOnly={!isEditMode}
-    title={
-      isEditMode
-        ? "Editable in Edit mode"
-        : "Automatically taken from previous weight entry"
-    }
-    style={{
-      background: isEditMode ? "#ffffff" : "#f1f5f9",
-      cursor: isEditMode ? "text" : "not-allowed",
-    }}
-    {...register("lengthFrom", {
-      required: "Length From is required",
-      min: {
-        value: 0,
-        message: "Length cannot be negative",
-      },
-      onChange: calculateWeightValues,
-    })}
-  />
-
-  <small>
-    {isEditMode
-      ? "Must match the previous entry's Length To"
-      : "Automatically assigned from the previous entry"}
-  </small>
-
-  {errors.lengthFrom && (
-    <small className={classes["weight-field-error"]}>
-      {errors.lengthFrom.message}
-    </small>
-  )}
-</div>
-
-                {/* LENGTH TO */}
-
-                {/* LENGTH TO */}
-
-<div className={classes["weight-field"]}>
-  <label>
-    Length To <span>*</span>
-  </label>
-
-  <input
-    type="number"
-    step="0.01"
-    min="0"
-    placeholder="Enter end length"
-    {...register("lengthTo", {
-      required: "Length To is required",
-      min: {
-        value: 0,
-        message: "Length cannot be negative",
-      },
-      validate: (value) => {
-        const from = Number(getValues("lengthFrom"));
-        const to = Number(value);
-
-        return (
-          to >= from ||
-          "Length To cannot be less than Length From"
-        );
-      },
-      onChange: calculateWeightValues,
-    })}
-  />
-
-  <small>
-    {isEditMode
-      ? "Edit the ending length"
-      : "Enter the ending length for this new entry"}
-  </small>
-
-  {errors.lengthTo && (
-    <small className={classes["weight-field-error"]}>
-      {errors.lengthTo.message}
-    </small>
-  )}
-</div>
-
-              </div>
-            </div>
-
-            {/* CALCULATED DETAILS */}
-
-            <div className={classes["weight-section"]}>
-              <div className={classes["weight-section-heading"]}>
-                
-              </div>
-
-              <div className={classes["weight-calculation-grid"]}>
-
-                {/* ITEM LENGTH */}
-
-                <div className={classes["weight-calculation-card"]}>
-                  <div className={classes["weight-calculation-label"]}>
-                    Item Length
-                  </div>
-
-                  <div className={classes["weight-calculation-value"]}>
                     <input
                       type="number"
                       step="0.01"
-                      readOnly
-                      placeholder="0.00"
-                      {...register("itemLenght")}
-                    />
-
-                    <span>CM</span>
-                  </div>
-
-                  <small>Length To - Length From</small>
-                </div>
-
-                {/* PARENT WIDTH */}
-
-                <div className={classes["weight-calculation-card"]}>
-                  <div className={classes["weight-calculation-label"]}>
-                    Deckle Width
-                  </div>
-
-                  <div className={classes["weight-calculation-value"]}>
-                    <input
-                      type="number"
-                      step="0.01"
-                      readOnly
-                      {...register("deckleWidth")}
-                    />
-
-                    <span>CM</span>
-                  </div>
-
-                  <small>From Jumbo Roll</small>
-                </div>
-
-                {/* WEIGHT */}
-
-                <div
-                  className={`${classes["weight-calculation-card"]} ${classes["weight-calculation-highlight"]}`}
-                >
-                  <div className={classes["weight-calculation-label"]}>
-                    {isMix ? "Mix Weight" : "Calculated Weight"}
-                  </div>
-
-                  <div className={classes["weight-calculation-value"]}>
-                    <input
-                      type="number"
-                      step="0.001"
-                      min="0.001"
-                      placeholder="0.000"
-                      readOnly={!isMix}
-                      {...register("calWeight", {
-                        required: "Weight is required",
+                      min="0"
+                      placeholder="Enter end length"
+                      {...register("lengthTo", {
+                        required: "Length To is required",
                         min: {
-                          value: 0.001,
-                          message: "Weight must be greater than zero",
+                          value: 0,
+                          message: "Length cannot be negative",
                         },
+                        validate: (value) => {
+                          const from = Number(getValues("lengthFrom"));
+                          const to = Number(value);
+
+                          return (
+                            to >= from ||
+                            "Length To cannot be less than Length From"
+                          );
+                        },
+                        onChange: calculateWeightValues,
                       })}
                     />
 
-                    <span>MT</span>
+                    <small>
+                      {isEditMode
+                        ? "Edit the ending length"
+                        : "Enter the ending length for this new entry"}
+                    </small>
+
+                    {errors.lengthTo && (
+                      <small className={classes["weight-field-error"]}>
+                        {errors.lengthTo.message}
+                      </small>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* CALCULATED DETAILS */}
+
+              <div className={classes["weight-section"]}>
+                <div className={classes["weight-section-heading"]}></div>
+
+                <div className={classes["weight-calculation-grid"]}>
+                  {/* ITEM LENGTH */}
+
+                  <div className={classes["weight-calculation-card"]}>
+                    <div className={classes["weight-calculation-label"]}>
+                      Item Length
+                    </div>
+
+                    <div className={classes["weight-calculation-value"]}>
+                      <input
+                        type="number"
+                        step="0.01"
+                        readOnly
+                        placeholder="0.00"
+                        {...register("itemLenght")}
+                      />
+
+                      <span>CM</span>
+                    </div>
+
+                    <small>Length To - Length From</small>
                   </div>
 
-                  <small>
-                    {isMix
-                      ? "Enter Mix weight manually"
-                      : "Automatically calculated using Length × Width × GSM"}
-                  </small>
+                  {/* PARENT WIDTH */}
 
-                  {errors.calWeight && (
-                    <small className={classes["weight-field-error"]}>
-                      {errors.calWeight.message}
+                  <div className={classes["weight-calculation-card"]}>
+                    <div className={classes["weight-calculation-label"]}>
+                      Deckle Width
+                    </div>
+
+                    <div className={classes["weight-calculation-value"]}>
+                      <input
+                        type="number"
+                        step="0.01"
+                        readOnly
+                        {...register("deckleWidth")}
+                      />
+
+                      <span>CM</span>
+                    </div>
+
+                    <small>From Jumbo Roll</small>
+                  </div>
+
+                  {/* WEIGHT */}
+
+                  <div
+                    className={`${classes["weight-calculation-card"]} ${classes["weight-calculation-highlight"]}`}
+                  >
+                    <div className={classes["weight-calculation-label"]}>
+                      {isMix ? "Mix Weight" : "Calculated Weight"}
+                    </div>
+
+                    <div className={classes["weight-calculation-value"]}>
+                      <input
+                        type="number"
+                        step="0.001"
+                        min="0.001"
+                        placeholder="0.000"
+                        readOnly={!isMix}
+                        {...register("calWeight", {
+                          required: "Weight is required",
+                          min: {
+                            value: 0.001,
+                            message: "Weight must be greater than zero",
+                          },
+                        })}
+                      />
+
+                      <span>MT</span>
+                    </div>
+
+                    <small>
+                      {isMix
+                        ? "Enter Mix weight manually"
+                        : "Automatically calculated using Length × Width × GSM"}
                     </small>
-                  )}
+
+                    {errors.calWeight && (
+                      <small className={classes["weight-field-error"]}>
+                        {errors.calWeight.message}
+                      </small>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* FORM FOOTER */}
+
+              <div className={classes["weight-entry-footer"]}>
+                <div className={classes["weight-entry-note"]}>
+                  <FiInfo size={16} />
+
+                  <span>
+                    {isMix
+                      ? "For Mix, enter the weight manually. Length is calculated automatically."
+                      : "Prime weight is calculated using Length × Width × GSM."}
+                  </span>
                 </div>
 
-              </div>
-            </div>
-
-            {/* FORM FOOTER */}
-
-            <div className={classes["weight-entry-footer"]}>
-              <div className={classes["weight-entry-note"]}>
-                <FiInfo size={16} />
-
-                <span>
-                  {isMix
-                    ? "For Mix, enter the weight manually. Length is calculated automatically."
-                    : "Prime weight is calculated using Length × Width × GSM."}
-                </span>
-              </div>
-
-              <div className={classes["weight-entry-actions"]}>
-                {selectedWeightId && (
-                  <button
-                    type="button"
-                    className={classes["weight-reset-btn"]}
-                    onClick={() =>
-                      resetAddForm(currentJumbo, weightList)
-                    }
-                  >
-                    Cancel Edit
-                  </button>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={
-                    saving ||
-                    isSubmitting ||
-                    gsmOptionsLoading
-                  }
-                  className={classes["weight-submit-btn"]}
-                >
-                  {selectedWeightId ? (
-                    <FaEdit size={14} />
-                  ) : (
-                    <FiPlus size={15} />
+                <div className={classes["weight-entry-actions"]}>
+                  {selectedWeightId && (
+                    <button
+                      type="button"
+                      className={classes["weight-reset-btn"]}
+                      onClick={() => resetAddForm(currentJumbo, weightList)}
+                    >
+                      Cancel Edit
+                    </button>
                   )}
 
-                  {saving || isSubmitting
-                    ? "Saving..."
-                    : selectedWeightId
-                    ? "Update Entry"
-                    : "Add Weight Entry"}
-                </button>
-              </div>
-            </div>
-          </form>
+                  <button
+                    type="submit"
+                    disabled={saving || isSubmitting || gsmOptionsLoading}
+                    className={classes["weight-submit-btn"]}
+                  >
+                    {selectedWeightId ? (
+                      <FaEdit size={14} />
+                    ) : (
+                      <FiPlus size={15} />
+                    )}
 
+                    {saving || isSubmitting
+                      ? "Saving..."
+                      : selectedWeightId
+                        ? "Update Entry"
+                        : "Add Weight Entry"}
+                  </button>
+                </div>
+              </div>
+            </form>
+          )}
           {/* SAVED WEIGHT ENTRIES */}
 
           <div className={classes["weight-table-section"]}>
-            <div className={classes["weight-table-heading"]}>
-              <div>
-                <h4>Saved Weight Entries</h4>
+            {!readOnly && (
+              <div className={classes["weight-table-heading"]}>
+                <div>
+                  <h4>Saved Weight Entries</h4>
 
-                <p>
-                  {weightList.length}{" "}
-                  {weightList.length === 1
-                    ? "entry"
-                    : "entries"}{" "}
-                  added to this roll
-                </p>
+                  <p>
+                    {weightList.length}{" "}
+                    {weightList.length === 1 ? "entry" : "entries"} added to
+                    this roll
+                  </p>
+                </div>
               </div>
-            </div>
-
+            )}
             {weightLoading ? (
               <div className={classes["popup-loading"]}>
-                <FiLoader
-                  size={16}
-                  className={classes["spin-icon"]}
-                />
-
+                <FiLoader size={16} className={classes["spin-icon"]} />
                 Fetching weight details...
               </div>
             ) : (
               <DataTable
-                columns={weightColumns}
+                columns={visibleWeightColumns}
                 data={weightList}
                 rowKey={(entry) => entry.rollWghtId}
                 emptyMessage="No weight details added yet. Add one above."
               />
             )}
           </div>
-
         </div>
       </div>
     </div>

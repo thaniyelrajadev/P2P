@@ -1,16 +1,9 @@
-
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useDispatch } from "react-redux";
 import useFetch from "use-http";
 import { useReactToPrint } from "react-to-print";
 
-import {
-  FaPrint,
-  FaSearch,
-  FaEye,
-  FaArrowLeft,
-  FaTimes,
-} from "react-icons/fa";
+import { FaPrint, FaSearch, FaEye, FaArrowLeft, FaTimes } from "react-icons/fa";
 
 import classes from "./BookChildReel.module.css";
 import DataTable from "./DataTable";
@@ -25,7 +18,8 @@ import { generateToken } from "../../../Components/GenerateToken";
 // CONFIGURATION
 // --------------------------------------------------
 
-const LOGO_SRC = "/logo.png";
+// const LOGO_SRC = "/logo.png";
+const LOGO_SRC = `${process.env.PUBLIC_URL}/sreepathylogo.jpg`;
 
 // --------------------------------------------------
 // HELPER FUNCTIONS
@@ -45,11 +39,7 @@ const getResponseData = (res) => {
 
 // Map actual RollChildReel API response to ReelSticker
 const toReelStickerData = (row) => {
-
-  const qcType =
-    row.jumboMixItemId != null
-      ? "Mix"
-      : "Prime";
+  const qcType = row.jumboMixItemId != null ? "Mix" : "Prime";
 
   const location =
     row.locationMaster?.locationName ||
@@ -114,7 +104,6 @@ const toRollStickerData = (item) => ({
 // --------------------------------------------------
 
 const BookChildReel = () => {
-
   const dispatch = useDispatch();
 
   const { get, post, loading } = useFetch(api, {
@@ -150,7 +139,7 @@ const BookChildReel = () => {
         showAlert: true,
         alertMessage: message,
         alertVariant: type,
-      })
+      }),
     );
   };
 
@@ -166,7 +155,6 @@ const BookChildReel = () => {
 
   const fetchMaList = async () => {
     try {
-
       const res = await post("/jumbo/map-items", {
         mapStatusId: 101,
       });
@@ -174,9 +162,7 @@ const BookChildReel = () => {
       const list = getResponseData(res);
 
       setMaList(list);
-
     } catch (error) {
-
       console.error("Failed to fetch MA mapping records", error);
 
       showAlert("Failed to load MA mapping records.", "danger");
@@ -188,7 +174,6 @@ const BookChildReel = () => {
   // --------------------------------------------------
 
   const handleViewChildReels = async (item) => {
-
     if (!item?.jumboItemId) {
       showAlert("Jumbo Item ID is missing.", "danger");
       return;
@@ -201,21 +186,20 @@ const BookChildReel = () => {
     setChildLoading(true);
 
     try {
-
-        const res = await post("/jumbo/child-reels", {jumboItemId: item.jumboItemId, itemMapId: item?.itemMapId, "random" : generateToken()});
+      const res = await post("/jumbo/child-reels", {
+        jumboItemId: item.jumboItemId,
+        itemMapId: item?.itemMapId,
+        random: generateToken(),
+      });
 
       const data = getResponseData(res);
 
       setChildReels(data);
-
     } catch (error) {
-
       console.error("Failed to fetch child reels", error);
 
       showAlert("Failed to load child reels.", "danger");
-
     } finally {
-
       setChildLoading(false);
     }
   };
@@ -225,13 +209,11 @@ const BookChildReel = () => {
   // --------------------------------------------------
 
   const handleBackToList = () => {
-
     setSelectedMap(null);
 
     setChildReels([]);
 
     setSearchInput("");
-
   };
 
   // --------------------------------------------------
@@ -239,7 +221,6 @@ const BookChildReel = () => {
   // --------------------------------------------------
 
   const filteredMaList = useMemo(() => {
-
     const term = searchInput.trim().toLowerCase();
 
     if (!term) {
@@ -247,27 +228,21 @@ const BookChildReel = () => {
     }
 
     return maList.filter((item) => {
-
       return (
         String(item.jumboNumber || "")
           .toLowerCase()
           .includes(term) ||
-
         String(item.manufacturingAdviceNo || "")
           .toLowerCase()
           .includes(term) ||
-
         String(item.product || "")
           .toLowerCase()
           .includes(term) ||
-
         String(item.setNumber || "")
           .toLowerCase()
           .includes(term)
       );
-
     });
-
   }, [maList, searchInput]);
 
   // --------------------------------------------------
@@ -275,7 +250,6 @@ const BookChildReel = () => {
   // --------------------------------------------------
 
   const handlePrintRollSticker = (item) => {
-
     if (!item) {
       return;
     }
@@ -284,7 +258,6 @@ const BookChildReel = () => {
       type: "roll",
       items: [item],
     });
-
   };
 
   // --------------------------------------------------
@@ -292,7 +265,6 @@ const BookChildReel = () => {
   // --------------------------------------------------
 
   const handlePrintChildSticker = (row) => {
-
     if (!row) {
       return;
     }
@@ -301,7 +273,6 @@ const BookChildReel = () => {
       type: "reel",
       items: [row],
     });
-
   };
 
   // --------------------------------------------------
@@ -309,9 +280,7 @@ const BookChildReel = () => {
   // --------------------------------------------------
 
   const handlePrintAllChildStickers = () => {
-
     if (!childReels.length) {
-
       showAlert("No child reels available to print.", "danger");
 
       return;
@@ -321,7 +290,6 @@ const BookChildReel = () => {
       type: "reel",
       items: childReels,
     });
-
   };
 
   // --------------------------------------------------
@@ -331,10 +299,7 @@ const BookChildReel = () => {
   const handlePrint = useReactToPrint({
     contentRef: printAreaRef,
 
-    documentTitle:
-      printJob?.type === "roll"
-        ? "Roll Sticker"
-        : "Reel Stickers",
+    documentTitle: printJob?.type === "roll" ? "Roll Sticker" : "Reel Stickers",
 
     pageStyle:
       printJob?.type === "roll"
@@ -397,6 +362,14 @@ const BookChildReel = () => {
             page-break-after: auto;
             break-after: auto;
           }
+            .print-page:last-child {
+            page-break-after: auto;
+            break-after: auto;
+          }
+
+          .print-page, .print-page * {
+            visibility: visible !important;
+          }
         `,
 
     onAfterPrint: () => {
@@ -406,11 +379,8 @@ const BookChildReel = () => {
 
   // Print only after sticker DOM has rendered
   useEffect(() => {
-
     if (printJob) {
-
       handlePrint();
-
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -421,15 +391,12 @@ const BookChildReel = () => {
   // --------------------------------------------------
 
   const maColumns = [
-
     {
       key: "jumboNumber",
       label: "Roll No",
 
       render: (item) => (
-        <span className={classes["roll-badge"]}>
-          {item.jumboNumber || "-"}
-        </span>
+        <span className={classes["roll-badge"]}>{item.jumboNumber || "-"}</span>
       ),
     },
 
@@ -485,7 +452,6 @@ const BookChildReel = () => {
       label: "Action",
 
       render: (item) => (
-
         <div
           style={{
             display: "flex",
@@ -493,7 +459,6 @@ const BookChildReel = () => {
             gap: "10px",
           }}
         >
-
           {/* <button
             type="button"
             className={classes["download-btn"]}
@@ -511,11 +476,9 @@ const BookChildReel = () => {
           >
             <FaEye />
           </button>
-
         </div>
       ),
     },
-
   ];
 
   // --------------------------------------------------
@@ -523,15 +486,12 @@ const BookChildReel = () => {
   // --------------------------------------------------
 
   const childReelColumns = [
-
     {
       key: "jumboNumber",
       label: "Child Reel No",
 
       render: (row) => (
-        <span className={classes["ma-tag"]}>
-          {row.childRefNo || "-"}
-        </span>
+        <span className={classes["ma-tag"]}>{row.childRefNo || "-"}</span>
       ),
     },
 
@@ -581,22 +541,14 @@ const BookChildReel = () => {
       key: "calWeightMt",
       label: "Net Wgt",
 
-      render: (row) => (
-        <strong>
-          {row.calWeightMt ?? 0} MT
-        </strong>
-      ),
+      render: (row) => <strong>{row.calWeightMt ?? 0} MT</strong>,
     },
 
     {
       key: "actWeight",
       label: "Actual Wgt",
 
-      render: (row) => (
-        <strong>
-          {row.actWeight ?? 0} MT
-        </strong>
-      ),
+      render: (row) => <strong>{row.actWeight ?? 0} MT</strong>,
     },
 
     {
@@ -604,7 +556,6 @@ const BookChildReel = () => {
       label: "Print",
 
       render: (row) => (
-
         <button
           type="button"
           className={classes["download-btn-sm"]}
@@ -613,10 +564,8 @@ const BookChildReel = () => {
         >
           <FaPrint />
         </button>
-
       ),
     },
-
   ];
 
   // --------------------------------------------------
@@ -624,7 +573,6 @@ const BookChildReel = () => {
   // --------------------------------------------------
 
   return (
-
     <div
       className={classes["jumbo-dashboard"]}
       style={{
@@ -633,28 +581,23 @@ const BookChildReel = () => {
         height: "auto",
       }}
     >
-
       <div
         className={classes["master-panel"]}
         style={{
           width: "100%",
         }}
       >
-
         {/* ------------------------------------------ */}
         {/* HEADER */}
         {/* ------------------------------------------ */}
 
         <div className={classes["panel-header"]}>
-
           <div>
-
             <h2>
               {selectedMap
                 ? `MA NO - ${selectedMap.manufacturingAdviceNo}`
                 : "Print Reel Sticker"}
             </h2>
-
           </div>
 
           <div
@@ -664,11 +607,8 @@ const BookChildReel = () => {
               gap: "10px",
             }}
           >
-
             {selectedMap ? (
-
               <>
-
                 <button
                   type="button"
                   className={classes["download-btn-secondary"]}
@@ -697,16 +637,12 @@ const BookChildReel = () => {
                   <FaArrowLeft />
                   Back to List
                 </button>
-
               </>
-
             ) : (
-
               <form
                 onSubmit={(e) => e.preventDefault()}
                 className={classes["search-container-box"]}
               >
-
                 <input
                   type="text"
                   placeholder="Search Roll No / MA No / Product..."
@@ -715,20 +651,13 @@ const BookChildReel = () => {
                   className={classes["search-input-field"]}
                 />
 
-                <button
-                  type="button"
-                  className={classes["search-btn-trigger"]}
-                >
+                <button type="button" className={classes["search-btn-trigger"]}>
                   <FaSearch />
                   Search
                 </button>
-
               </form>
-
             )}
-
           </div>
-
         </div>
 
         {/* ------------------------------------------ */}
@@ -736,7 +665,6 @@ const BookChildReel = () => {
         {/* ------------------------------------------ */}
 
         {loading && !selectedMap && (
-
           <p
             style={{
               padding: "15px",
@@ -746,7 +674,6 @@ const BookChildReel = () => {
           >
             Loading MA mapping records...
           </p>
-
         )}
 
         {/* ------------------------------------------ */}
@@ -754,16 +681,13 @@ const BookChildReel = () => {
         {/* ------------------------------------------ */}
 
         {!selectedMap && !loading && (
-
           <div
             className={classes.previewContainer}
             style={{
               marginTop: "10px",
             }}
           >
-
             <div className={classes["table-responsive"]}>
-
               <DataTable
                 columns={maColumns}
                 data={filteredMaList}
@@ -771,7 +695,6 @@ const BookChildReel = () => {
               />
 
               {filteredMaList.length === 0 && (
-
                 <p
                   style={{
                     textAlign: "center",
@@ -781,13 +704,9 @@ const BookChildReel = () => {
                 >
                   No MA mapping records found.
                 </p>
-
               )}
-
             </div>
-
           </div>
-
         )}
 
         {/* ------------------------------------------ */}
@@ -795,16 +714,13 @@ const BookChildReel = () => {
         {/* ------------------------------------------ */}
 
         {selectedMap && (
-
           <div
             className={classes.previewContainer}
             style={{
               marginTop: "15px",
             }}
           >
-
             {childLoading ? (
-
               <p
                 style={{
                   padding: "20px",
@@ -815,21 +731,15 @@ const BookChildReel = () => {
               >
                 Loading child reels...
               </p>
-
             ) : childReels.length > 0 ? (
-
               <div className={classes["table-responsive"]}>
-
                 <DataTable
                   columns={childReelColumns}
                   data={childReels}
                   rowKey={(row) => row.rollChildId}
                 />
-
               </div>
-
             ) : (
-
               <p
                 style={{
                   padding: "20px",
@@ -839,13 +749,9 @@ const BookChildReel = () => {
               >
                 No child reels found for this MA mapping.
               </p>
-
             )}
-
           </div>
-
         )}
-
       </div>
 
       {/* -------------------------------------------- */}
@@ -860,55 +766,30 @@ const BookChildReel = () => {
           width: "max-content",
         }}
       >
-
         <div ref={printAreaRef}>
-
           {/* PARENT ROLL STICKER */}
 
           {printJob?.type === "roll" &&
-
             printJob.items.map((item) => (
-
-              <div
-                className="print-page"
-                key={`roll-${item.itemMapId}`}
-              >
-
+              <div className="print-page" key={`roll-${item.itemMapId}`}>
                 <RollSticker
                   data={toRollStickerData(item)}
                   logoSrc={LOGO_SRC}
                 />
-
               </div>
-
             ))}
 
           {/* CHILD REEL STICKERS */}
 
           {printJob?.type === "reel" &&
-
             printJob.items.map((row) => (
-
-              <div
-                className="print-page"
-                key={`reel-${row.rollChildId}`}
-              >
-
-                <ReelSticker
-                  data={toReelStickerData(row)}
-                  logoSrc={LOGO_SRC}
-                />
-
+              <div className="print-page" key={`reel-${row.rollChildId}`}>
+                <ReelSticker data={toReelStickerData(row)} logoSrc={LOGO_SRC} />
               </div>
-
             ))}
-
         </div>
-
       </div>
-
     </div>
-
   );
 };
 

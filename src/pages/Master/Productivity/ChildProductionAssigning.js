@@ -30,8 +30,8 @@ import { generateToken } from "../../../Components/GenerateToken";
 import Spinner from "../../../Components/loader/Spinner";
 import { alertActions } from "../../../store/alert-slice";
 import { saveAs } from "file-saver";
-import loadMapReportTable from "./loadMapReportTable";
-import loadMaDetailColumns from "./loadMaDetailColumns";
+import LoadMapReportTable from "./LoadMapReportTable";
+import LoadMaDetailColumns from "./LoadMaDetailColumns";
 import { motion, AnimatePresence } from "framer-motion";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import PrintIcon from "@mui/icons-material/Print";
@@ -48,6 +48,7 @@ import UnplannedHeaderPopup from "./PopUp/UnplannedHeaderPopup";
 import { unitActions } from "../../../store/unit-slice";
 import BacklogPopup from "./PopUp/BacklogPopup";
 import loadBacklogTable from "./loadBacklogTable";
+import AppToast from "../../../Components/AppToast";
 
 // const PLANT_ID = 1;
 const WEEK_DAYS_FULL = [
@@ -698,6 +699,7 @@ const ChildProductionAssigning = () => {
         product: row.product,
         gsm: row.gsm,
         maStatusId: Number(row?.maStatusId),
+        type: row.rowType === "Backlog" ? "Backlog" : null,
         random: generateToken(),
       };
 
@@ -794,7 +796,38 @@ const ChildProductionAssigning = () => {
   };
 
   const handleToggleSelect = (row) => {
-    if (Number(row.maStatusId) !== 51) {
+    const isBacklogRow = row.rowType === "Backlog";
+    const hasBacklogSelected = selectedRows.some(
+      (r) => r.rowType === "Backlog",
+    );
+    const hasPlanSelected = selectedRows.some((r) => r.rowType !== "Backlog");
+    if (isBacklogRow && hasPlanSelected) {
+      AppToast.warn(
+        "Plan rows are selected. Clear them to select backlog rows.",
+      );
+      return;
+    }
+    if (!isBacklogRow && hasBacklogSelected) {
+      AppToast.warn(
+        "Backlog rows are selected. Clear them to select plan rows.",
+      );
+      return;
+    }
+    // if (isBacklogRow && hasPlanSelected) {
+    //   AlertHandler(
+    //     "Plan rows are selected. Clear them to select backlog rows.",
+    //     "danger",
+    //   );
+    //   return;
+    // }
+    // if (!isBacklogRow && hasBacklogSelected) {
+    //   AlertHandler(
+    //     "Backlog rows are selected. Clear them to select plan rows.",
+    //     "danger",
+    //   );
+    //   return;
+    // }
+    if (!isBacklogRow && Number(row.maStatusId) !== 51) {
       AlertHandler(
         "Can't change plan date for a scheduled item. Remove MAs from the scheduled lot in manage schedule",
         "warning",
@@ -812,6 +845,19 @@ const ChildProductionAssigning = () => {
   };
 
   const handleSelectAll = () => {
+    // if (selectedRows.some((r) => r.rowType === "Backlog")) {
+    //   AlertHandler(
+    //     "Backlog rows are selected. Clear them to select plan rows.",
+    //     "danger",
+    //   );
+    //   return;
+    // }
+    if (selectedRows.some((r) => r.rowType === "Backlog")) {
+      AppToast.warn(
+        "Backlog rows are selected. Clear them to select plan rows.",
+      );
+      return;
+    }
     const selectableRows = groupedRows.filter(
       (row) => Number(row.maStatusId) === 51,
     );
@@ -841,6 +887,15 @@ const ChildProductionAssigning = () => {
     });
   };
 
+  const handleSelectAllSmart = () => {
+    if (targetSelectRows.length === 0) return;
+    if (allTargetSelected) {
+      setSelectedRows([]);
+      return;
+    }
+    setSelectedRows([...targetSelectRows]);
+  };
+
   const handleUpdatePlan = async () => {
     if (selectedRows.length === 0) {
       AlertHandler("Please select at least one production group.", "danger");
@@ -850,6 +905,104 @@ const ChildProductionAssigning = () => {
       AlertHandler("Please select the new production date.", "danger");
       return;
     }
+
+    if (selectedRows[0]?.rowType === "Backlog") {
+      setWaiting(true);
+      try {
+        const result = await post("/machineOrder/updateBacklogPlanDate", {
+          newDate: newPlanDate,
+          plantId: Number(plantId),
+          groups: selectedRows.map((r) => ({
+            prodDate: r.productionDate,
+            product: r.product,
+            gsm: r.gsm,
+          })),
+        });
+
+        if (!response.ok) {
+          AppToast.error(
+            typeof result === "string"
+              ? result
+              : "Failed to update backlog plan date.",
+          );
+          return;
+        }
+
+        AppToast.success(
+          typeof result === "string"
+            ? result
+            : "Backlog plan date updated successfully.",
+        );
+
+        // if (!response.ok) {
+        //   AlertHandler(
+        //     typeof result === "string"
+        //       ? result
+        //       : "Failed to update backlog plan date.",
+        //     "danger",
+        //   );
+        //   return;
+        // }
+
+        // AlertHandler(
+        //   typeof result === "string"
+        //     ? result
+        //     : "Backlog plan date updated successfully.",
+        //   "success",
+        // );
+        setSelectedRows([]);
+        setNewPlanDate("");
+        await fetchBacklogReport(currentFilters);
+      } catch (err) {
+        console.error("Error updating backlog plan date:", err);
+        AppToast.error("Failed to update backlog plan date.");
+        // AlertHandler("Failed to update backlog plan date.", "danger");
+      } finally {
+        setWaiting(false);
+      }
+      return;
+    }
+
+    // if (selectedRows[0]?.rowType === "Backlog") {
+    //   setWaiting(true);
+    //   try {
+    //     const result = await post("/machineOrder/updateBacklogPlanDate", {
+    //       newDate: newPlanDate,
+    //       plantId: Number(plantId),
+    //       groups: selectedRows.map((r) => ({
+    //         prodDate: r.productionDate,
+    //         product: r.product,
+    //         gsm: r.gsm,
+    //       })),
+    //     });
+
+    //     if (!response.ok) {
+    //       AlertHandler(
+    //         typeof result === "string"
+    //           ? result
+    //           : "Failed to update backlog plan date.",
+    //         "danger",
+    //       );
+    //       return;
+    //     }
+
+    //     AlertHandler(
+    //       typeof result === "string"
+    //         ? result
+    //         : "Backlog plan date updated successfully.",
+    //       "success",
+    //     );
+    //     setSelectedRows([]);
+    //     setNewPlanDate("");
+    //     await fetchBacklogReport(currentFilters);
+    //   } catch (err) {
+    //     console.error("Error updating backlog plan date:", err);
+    //     AlertHandler("Failed to update backlog plan date.", "danger");
+    //   } finally {
+    //     setWaiting(false);
+    //   }
+    //   return;
+    // }
 
     const selectedGroupsPayload = selectedRows.map((row) => ({
       plantId: row.plantId,
@@ -1068,6 +1221,12 @@ const ChildProductionAssigning = () => {
   const weekSummary = useMemo(() => aggregateStats(weekDays), [weekDays]);
 
   const todayKey = formatLocalDate(new Date());
+
+  const isTodayPlan =
+    currentFilters.fromDate === todayKey &&
+    currentFilters.toDate === todayKey &&
+    !currentFilters.product &&
+    !currentFilters.gsm;
 
   const monthWeeks = useMemo(() => {
     const rows = [];
@@ -1507,12 +1666,47 @@ const ChildProductionAssigning = () => {
     );
   };
 
+  const mergedRows = useMemo(
+    () => [
+      ...groupedRows.map((r) => ({ ...r, rowType: "Plan" })),
+      ...backlogRows.map((b) => ({
+        rowType: "Backlog",
+        plantId: Number(plantId),
+        productionDate: b.prodDate,
+        product: b.product,
+        gsm: b.gsm,
+        noOfSets: b.totalSets,
+        weightMt: b.backlogWeight,
+        maStatusId: 60,
+        consigneeName: b.consigneeName,
+        ccMinDate: b.ccMinDate,
+        ccMaxDate: b.ccMaxDate,
+        ccAvgDate: b.ccAvgDate,
+        scheduledDate: b.backlogPlanDate,
+      })),
+    ],
+    [groupedRows, backlogRows, plantId],
+  );
+
   const selectablePlanRows = groupedRows.filter(
     (r) => Number(r.maStatusId) === 51,
   );
   const allPlanRowsSelected =
     selectablePlanRows.length > 0 &&
     selectablePlanRows.every((row) =>
+      selectedRows.some((r) => getRowKey(r) === getRowKey(row)),
+    );
+  const backlogSelectRows = mergedRows.filter((r) => r.rowType === "Backlog");
+  const targetSelectRows = selectedRows.some((r) => r.rowType === "Backlog")
+    ? backlogSelectRows
+    : selectedRows.length > 0
+      ? selectablePlanRows
+      : selectablePlanRows.length > 0
+        ? selectablePlanRows
+        : backlogSelectRows;
+  const allTargetSelected =
+    targetSelectRows.length > 0 &&
+    targetSelectRows.every((row) =>
       selectedRows.some((r) => getRowKey(r) === getRowKey(row)),
     );
   const allMaRowsSelected =
@@ -1905,7 +2099,7 @@ const ChildProductionAssigning = () => {
             <div className={styles.plansToolbar}>
               <TextField
                 type="date"
-                label="New Plan Date"
+                label="Schedule Date"
                 size="small"
                 value={newPlanDate}
                 onChange={(e) => setNewPlanDate(e.target.value)}
@@ -1936,18 +2130,18 @@ const ChildProductionAssigning = () => {
               <Button
                 variant="outlined"
                 size="small"
-                onClick={handleSelectAll}
-                disabled={waiting || selectablePlanRows.length === 0}
+                onClick={handleSelectAllSmart}
+                disabled={waiting || targetSelectRows.length === 0}
                 className={cx(styles.toolbarBtn, styles.toolbarBtnOutline)}
                 startIcon={
-                  allPlanRowsSelected ? (
+                  allTargetSelected ? (
                     <CheckBoxIcon fontSize="small" />
                   ) : (
                     <CheckBoxOutlineBlankIcon fontSize="small" />
                   )
                 }
               >
-                {allPlanRowsSelected ? "Deselect" : "Select All"}
+                {allTargetSelected ? "Deselect All" : "Select All"}
               </Button>
 
               <Button
@@ -1972,15 +2166,21 @@ const ChildProductionAssigning = () => {
           {/* Table */}
           <div className={styles.planTable}>
             <NewTable
-              title="Today's plan"
+              title={isTodayPlan ? "Today's plan" : "Production Plans"}
               customTitle={true}
-              cols={loadMapReportTable(
+              compactSNo
+              cols={LoadMapReportTable(
                 selectedRows,
                 handleToggleSelect,
                 handleGroupRowClick,
                 selectedGroup ? getRowKey(selectedGroup) : null,
               )}
-              data={groupedRows}
+              data={mergedRows}
+              rowStyle={(r) =>
+                r.rowType === "Backlog"
+                  ? { backgroundColor: "rgba(220, 38, 38, 0.1)" }
+                  : undefined
+              }
               striped
               rows={20}
               showPlusCircle={false}
@@ -1994,7 +2194,7 @@ const ChildProductionAssigning = () => {
           </div>
 
           {/* Backlog table */}
-          <div className={styles.planTable} style={{ marginTop: 16 }}>
+          {/* <div className={styles.planTable} style={{ marginTop: 16 }}>
             {backlogLoading ? (
               <div className={styles.sliderLoading}>
                 <CircularProgress size={24} />
@@ -2014,7 +2214,7 @@ const ChildProductionAssigning = () => {
                 showExcelIcon={false}
               />
             )}
-          </div>
+          </div> */}
 
           {/* Full screen slider */}
           <AnimatePresence>
@@ -2039,7 +2239,58 @@ const ChildProductionAssigning = () => {
                   className={styles.sliderPanel}
                 >
                   {/* Header bar */}
-                  <div className={styles.sliderHeader}>
+                  <div
+                    className={styles.sliderHeader}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 12,
+                      padding: "4px 12px",
+                      minHeight: 0,
+                    }}
+                  >
+                    {/* <IconButton
+                      size="small"
+                      title="Back"
+                      onClick={closeSlider}
+                      className={styles.iconBtn}
+                    >
+                      <ArrowBackIosNewOutlined fontSize="small" />
+                    </IconButton> */}
+
+                    <Typography
+                      variant="subtitle1"
+                      className={styles.sliderTitle}
+                      style={{ margin: 0, fontWeight: 700 }}
+                    >
+                      MA Order Breakdown
+                    </Typography>
+
+                    <Typography
+                      variant="body2"
+                      color="textSecondary"
+                      className={styles.sliderSubtitle}
+                      style={{ margin: 0, flex: 1 }}
+                    >
+                      {selectedGroup?.product} | {selectedGroup?.gsm} GSM | Plan
+                      Date: {formatDisplayDate(selectedGroup?.productionDate)}
+                    </Typography>
+
+                    <IconButton
+                      size="small"
+                      title="Close"
+                      onClick={closeSlider}
+                      style={{
+                        color: "#ffffff",
+                        backgroundColor: "#d32f2f",
+                        borderRadius: 999,
+                        padding: 4,
+                      }}
+                    >
+                      <CloseIcon style={{ fontSize: 22 }} />
+                    </IconButton>
+                  </div>
+                  {/* <div className={styles.sliderHeader}>
                     <div>
                       <Typography variant="h5" className={styles.sliderTitle}>
                         MA Order Breakdown
@@ -2057,7 +2308,7 @@ const ChildProductionAssigning = () => {
                     <div className={styles.sliderActions}>
                       <TextField
                         type="date"
-                        label="New Plan Date"
+                        label="Schedule Date"
                         size="small"
                         disabled={!isDrawerEditable}
                         value={maPlanDate}
@@ -2150,7 +2401,7 @@ const ChildProductionAssigning = () => {
                         <CloseIcon fontSize="small" />
                       </IconButton>
                     </div>
-                  </div>
+                  </div> */}
 
                   {/* Table body */}
                   <div className={styles.sliderBody}>
@@ -2172,7 +2423,7 @@ const ChildProductionAssigning = () => {
                     ) : (
                       <div className={styles.hideDrillTableTitle}>
                         <NewTable
-                          cols={loadMaDetailColumns(
+                          cols={LoadMaDetailColumns(
                             selectedMaRows,
                             handleToggleMaSelect,
                             handleSelectAllMAs,
@@ -2180,6 +2431,7 @@ const ChildProductionAssigning = () => {
                             isDrawerEditable,
                           )}
                           data={drillDownMAs}
+                          compactSNo
                           striped
                           rows={15}
                           showPlusCircle={false}

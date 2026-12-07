@@ -1,7 +1,13 @@
 import React from "react";
 import { Checkbox } from "@mui/material";
 
-const loadMapReportTable = (
+const fmtDate = (v) => {
+  if (!v) return null;
+  const p = String(v).slice(0, 10).split("-");
+  return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : v;
+};
+
+const LoadMapReportTable = (
   selectedRows,
   onToggleSelect,
   onRowClick,
@@ -16,12 +22,14 @@ const loadMapReportTable = (
       row.maStatusId,
     ]);
 
-  return [
+  const baseCols = [
     {
       title: "Select",
       align: "center",
       render: (rowData) => {
-        const isPlanned = String(rowData.maStatusId) === "51";
+        // if (rowData.rowType === "Backlog") return null;
+        const isBacklog = rowData.rowType === "Backlog";
+        const isPlanned = isBacklog || String(rowData.maStatusId) === "51";
         return (
           <div onClick={(e) => e.stopPropagation()}>
             <Checkbox
@@ -56,7 +64,7 @@ const loadMapReportTable = (
               color: isCurrent ? "#1976d2" : "inherit",
             }}
           >
-            {rowData.productionDate}
+            {fmtDate(rowData.productionDate)}
           </span>
         );
       },
@@ -72,7 +80,7 @@ const loadMapReportTable = (
       render: (rowData) => <span>{rowData.gsm}</span>,
     },
     {
-      title: "Tot. Sets",
+      title: "Balance Sets",
       align: "center",
       render: (rowData) => (
         <span
@@ -102,7 +110,7 @@ const loadMapReportTable = (
       ),
     },
     {
-      title: "Total Wt. (MT)",
+      title: "Prod. Weight (MT)",
       align: "center",
       render: (rowData) => (
         <span style={{ fontWeight: 600 }}>
@@ -136,7 +144,25 @@ const loadMapReportTable = (
       align: "left",
       render: (rowData) => {
         const list = rowData.consignees || [];
-        if (list.length === 0) return <span>-</span>;
+        if (list.length === 0) {
+          const names = String(rowData.consigneeName || "")
+            .split(",")
+            .map((n) => n.trim())
+            .filter(Boolean);
+          if (names.length === 0)
+            return <span style={{ fontSize: "12px" }}>-</span>;
+          return (
+            <div
+              style={{ display: "flex", flexDirection: "column", gap: "2px" }}
+            >
+              {names.map((n, i) => (
+                <span key={i} style={{ fontSize: "12px" }}>
+                  {n}
+                </span>
+              ))}
+            </div>
+          );
+        }
 
         return (
           <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
@@ -149,7 +175,44 @@ const loadMapReportTable = (
         );
       },
     },
+    {
+      title: "CC Min Date",
+      align: "center",
+      render: (r) => <span>{fmtDate(r.ccMinDate) || "-"}</span>,
+    },
+    {
+      title: "CC Max Date",
+      align: "center",
+      render: (r) => <span>{fmtDate(r.ccMaxDate) || "-"}</span>,
+    },
+    {
+      title: "CC Avg Date",
+      align: "center",
+      render: (r) => <span>{fmtDate(r.ccAvgDate) || "-"}</span>,
+    },
+    {
+      title: "Scheduled Date",
+      align: "center",
+      render: (r) => (
+        <span style={{ fontWeight: 600 }}>
+          {fmtDate(r.scheduledDate) || "-"}
+        </span>
+      ),
+    },
   ];
+  return baseCols.map((c) => ({
+    ...c,
+    cellStyle:
+      c.title === "Customer"
+        ? { padding: "4px 20px", whiteSpace: "nowrap", width: "1%" }
+        : { padding: "4px 8px", whiteSpace: "nowrap", width: "1%" },
+    headerStyle: {
+      whiteSpace: "normal",
+      padding: "6px 8px",
+      lineHeight: 1.2,
+      fontSize: "13px",
+    },
+  }));
 };
 
-export default loadMapReportTable;
+export default LoadMapReportTable;

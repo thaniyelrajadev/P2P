@@ -1,0 +1,7 @@
+.appToast.appToast {
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
